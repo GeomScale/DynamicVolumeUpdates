@@ -1,0 +1,3 @@
+[submodule "PolytopeSamplerMatlab"]
+	path = PolytopeSamplerMatlab
+	url = git@github.com:ConstrainedSampler/PolytopeSamplerMatlab.git

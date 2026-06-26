@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Relative Volume Method for Metabolic Polytopes</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  
+  
+<script>
+MathJax = {
+  tex: {
+    tags: 'ams',
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: {
+      vol: '\\operatorname{vol}',
+      pdet: '\\operatorname{pdet}',
+    }
+  },
+  svg: {
+    fontCache: 'global'
+  },
+  options: {
+    enableEnrichment: false
+  }
+};
+</script>
+<script async src="./node_modules/mathjax/es5/tex-svg.js"></script>
+
+<style>
+body {
+    max-width: 48em;
+    margin: 0 auto;
+    padding: 2em 1em;
+    font-family: "Latin Modern", Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+    color: #222;
+    font-size: 1.05em;
+}
+h1 { font-size: 1.8em; margin-top: 1.2em; }
+h2 { font-size: 1.4em; margin-top: 1.3em; border-bottom: 1px solid #ddd; padding-bottom: 0.2em; }
+h3 { font-size: 1.15em; margin-top: 1.2em; }
+code { background: #f4f4f4; padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f4f4f4; padding: 1em; border-radius: 5px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+blockquote { border-left: 3px solid #ccc; margin-left: 0; padding-left: 1em; color: #555; }
+a { color: #0366d6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #ddd; padding: 0.5em 0.8em; text-align: left; }
+th { background: #f6f8fa; }
+hr { border: none; border-top: 2px solid #eee; margin: 2em 0; }
+strong { color: #111; }
+mjx-container { overflow-x: auto; overflow-y: hidden; }
+
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Relative Volume Method for Metabolic Polytopes</h1>
+</header>
+<h1
+id="computing-relative-volumes-of-metabolic-polytopes-via-simulated-annealing-and-constrained-riemannian-hamiltonian-monte-carlo">Computing
+Relative Volumes of Metabolic Polytopes via Simulated Annealing and
+Constrained Riemannian Hamiltonian Monte Carlo</h1>
+<h2 id="preliminaries">1. Preliminaries</h2>
+<h3 id="metabolic-network-polytopes">1.1 Metabolic Network
+Polytopes</h3>
+<p>A constraint-based metabolic network model at steady state is defined
+by the stoichiometric matrix <span class="math inline">\(S \in
+\mathbb{R}^{m \times d}\)</span> and a vector of lower and upper bounds
+<span class="math inline">\(\ell, u \in \mathbb{R}^d\)</span>. The
+feasible flux space is the convex polytope</p>
+<p><span class="math display">\[
+P = \{\, v \in \mathbb{R}^d \mid S v = 0,\; \ell \leq v \leq u \,\}.
+\tag{1}
+\]</span></p>
+<p>Such polytopes are typically of high dimension (up to <span
+class="math inline">\(10^5\)</span> variables) and are often highly
+ill-conditioned, with condition numbers reaching <span
+class="math inline">\(10^6\)</span> or higher [Kook et al., 2022]. A
+fundamental computational task is to determine the fraction of the
+feasible flux space that satisfies an additional linear inequality <span
+class="math inline">\(c^{\mathsf{T}}v \leq c_0\)</span> for some cost
+vector <span class="math inline">\(c \in \mathbb{R}^d\)</span> and
+threshold <span class="math inline">\(c_0 \in \mathbb{R}\)</span>.
+Formally, we wish to compute the relative volume</p>
+<p><span class="math display">\[
+\rho = \frac{\operatorname{vol}(P \cap H_0)}{\operatorname{vol}(P)},
+\qquad H_0 = \{\, v \in \mathbb{R}^d \mid c^{\mathsf{T}}v \leq c_0 \,\}.
+\tag{2}
+\]</span></p>
+<p>Since exact volume computation is #P-hard for explicit polytopes
+[Dyer &amp; Frieze, 1988], we resort to randomized approximation.
+Importantly, we do not require the absolute volume of any body; we only
+need the ratio <span class="math inline">\(\rho\)</span>.</p>
+<h3 id="notation">1.2 Notation</h3>
+<p>We denote by <span
+class="math inline">\(\operatorname{vol}(K)\)</span> the <span
+class="math inline">\(d\)</span>-dimensional Lebesgue measure of a
+full-dimensional convex body <span class="math inline">\(K \subset
+\mathbb{R}^d\)</span>. For a polytope <span
+class="math inline">\(P\)</span> defined by equalities <span
+class="math inline">\(S v = 0\)</span>, we work in the affine subspace
+<span class="math inline">\(\mathcal{A} = \{v \mid S v = 0\}\)</span> of
+dimension <span class="math inline">\(d&#39; = d -
+\operatorname{rank}(S)\)</span>; all volumes are understood as the <span
+class="math inline">\(d&#39;\)</span>-dimensional volume within <span
+class="math inline">\(\mathcal{A}\)</span>. For simplicity of notation
+we write <span class="math inline">\(d\)</span> for the effective
+dimension.</p>
+<hr />
+<h2 id="method-simulated-annealing-over-halfspace-constraints">2.
+Method: Simulated Annealing over Halfspace Constraints</h2>
+<p>Our method adapts the Multiphase Monte Carlo (MMC) framework with
+simulated annealing introduced by Chalkis et al. [2023] for general
+volume computation. The key insight is to replace the ball-based or
+H-polytope-based sequence of bodies with a sequence of parallel
+halfspaces that interpolate between the target halfspace <span
+class="math inline">\(H_0\)</span> and the full polytope <span
+class="math inline">\(P\)</span>.</p>
+<h3 id="telescopic-product-of-volume-ratios">2.1 Telescopic Product of
+Volume Ratios</h3>
+<p>Define a family of parallel halfspaces parameterized by a scalar
+<span class="math inline">\(t \in \mathbb{R}\)</span>:</p>
+<p><span class="math display">\[
+H(t) = \{\, v \in \mathbb{R}^d \mid c^{\mathsf{T}}v \leq t \,\}.
+\tag{3}
+\]</span></p>
+<p>Let <span class="math inline">\(t_0 = c_0\)</span> be the target
+threshold. Define a monotonically increasing sequence of thresholds</p>
+<p><span class="math display">\[
+t_0 &lt; t_1 &lt; t_2 &lt; \dots &lt; t_n,
+\]</span></p>
+<p>where <span class="math inline">\(t_n\)</span> is chosen sufficiently
+large so that <span class="math inline">\(P \subseteq H(t_n)\)</span>,
+i.e., <span class="math inline">\(H(t_n) \cap P = P\)</span>. Each
+threshold defines an intersection body</p>
+<p><span class="math display">\[
+P_i = P \cap H(t_i), \qquad i = 0, 1, \dots, n.
+\tag{4}
+\]</span></p>
+<p>By construction, we have the chain of inclusions</p>
+<p><span class="math display">\[
+P_0 \subset P_1 \subset \cdots \subset P_{n-1} \subset P_n = P.
+\]</span></p>
+<p>The relative volume (2) can then be expressed as the telescopic
+product</p>
+<p><span class="math display">\[
+\rho = \frac{\operatorname{vol}(P_0)}{\operatorname{vol}(P)}
+     = \frac{\operatorname{vol}(P_0)}{\operatorname{vol}(P_1)}
+       \cdot \frac{\operatorname{vol}(P_1)}{\operatorname{vol}(P_2)}
+       \cdots
+\frac{\operatorname{vol}(P_{n-1})}{\operatorname{vol}(P_n)}.
+\tag{5}
+\]</span></p>
+<p>Equivalently, setting</p>
+<p><span class="math display">\[
+r_i = \frac{\operatorname{vol}(P_i)}{\operatorname{vol}(P_{i+1})},
+\qquad i = 0, \dots, n-1,
+\tag{6}
+\]</span></p>
+<p>we have <span class="math inline">\(\rho = \prod_{i=0}^{n-1}
+r_i\)</span>.</p>
+<p>Each individual ratio <span class="math inline">\(r_i\)</span> can be
+estimated by <strong>rejection sampling</strong>: sample <span
+class="math inline">\(N\)</span> approximately uniform points from the
+larger body <span class="math inline">\(P_{i+1}\)</span> and count the
+number <span class="math inline">\(k\)</span> that fall in the smaller
+body <span class="math inline">\(P_i\)</span>. The estimator <span
+class="math inline">\(\hat{r}_i = k / N\)</span> is unbiased for <span
+class="math inline">\(r_i\)</span> and, by the Central Limit Theorem,
+asymptotically normal with variance <span
+class="math inline">\(r_i(1-r_i)/N\)</span>.</p>
+<h3 id="annealing-schedule-for-halfspace-constraints">2.2 Annealing
+Schedule for Halfspace Constraints</h3>
+<p>The key challenge is to determine the sequence <span
+class="math inline">\(\{t_i\}_{i=1}^{n-1}\)</span> such that each ratio
+<span class="math inline">\(r_i \in [r, r+\delta]\)</span> with high
+probability, where <span class="math inline">\(r\)</span> and <span
+class="math inline">\(\delta\)</span> are user-specified cooling
+parameters. We adapt the annealing schedule of Chalkis et al. [2023,
+Algorithm 5] from scaled copies of a body <span
+class="math inline">\(C\)</span> to the halfspace parameterization.</p>
+<p><strong>Step 1: Initialization.</strong> Determine <span
+class="math inline">\(t_{\min} = t_0 = c_0\)</span> (the target) and
+<span class="math inline">\(t_{\max}\)</span> such that <span
+class="math inline">\(P \subseteq H(t_{\max})\)</span>. A practical
+choice for <span class="math inline">\(t_{\max}\)</span> is</p>
+<p><span class="math display">\[
+t_{\max} = \max_{v \in P} \; c^{\mathsf{T}}v,
+\tag{7}
+\]</span></p>
+<p>which can be obtained by solving a linear program (LP):</p>
+<p><span class="math display">\[
+\max_{v} \; c^{\mathsf{T}}v \quad \text{s.t.} \quad S v = 0,\; \ell \leq
+v \leq u.
+\]</span></p>
+<p>Let <span class="math inline">\(t^*\)</span> denote the threshold of
+the <em>smallest</em> body (other than <span
+class="math inline">\(P_0\)</span>) in the MMC sequence. We determine
+<span class="math inline">\(t^*\)</span> by binary search in <span
+class="math inline">\([t_{\min}, t_{\max}]\)</span> such that the volume
+ratio</p>
+<p><span class="math display">\[
+\frac{\operatorname{vol}(P \cap H(t^*))}{\operatorname{vol}(P)} \in [r,
+r+\delta]
+\]</span></p>
+<p>with high probability. This is verified using the statistical tests
+described in Section 2.3. Set <span class="math inline">\(t_n =
+t^*\)</span> and <span class="math inline">\(P_n = P \cap
+H(t^*)\)</span> — this is the last body whose ratio to <span
+class="math inline">\(P\)</span> is directly estimable.</p>
+<p><strong>Step 2: Iterative construction.</strong> Starting from <span
+class="math inline">\(i = 0\)</span> with <span
+class="math inline">\(P_0 = P\)</span> (or equivalently, starting from
+<span class="math inline">\(i = n\)</span> and moving toward <span
+class="math inline">\(P_0\)</span>), we construct intermediate bodies.
+For each step <span class="math inline">\(i\)</span>, given <span
+class="math inline">\(P_i\)</span>, we perform binary search in the
+interval <span class="math inline">\([t^*, t_{i-1}]\)</span> (where
+<span class="math inline">\(t_0 = t_{\max}\)</span>) to find a threshold
+<span class="math inline">\(t_i\)</span> such that both the U-test and
+L-test (defined below) are satisfied for the pair <span
+class="math inline">\((P_i, P \cap H(t_i))\)</span>. That is, we
+require</p>
+<p><span class="math display">\[
+\frac{\operatorname{vol}(P \cap H(t_i))}{\operatorname{vol}(P_i)} \in
+[r, r+\delta]
+\]</span></p>
+<p>with high probability. We then set <span
+class="math inline">\(P_{i+1} = P \cap H(t_i)\)</span>.</p>
+<p><strong>Step 3: Termination.</strong> The process terminates at step
+<span class="math inline">\(k\)</span> when the L-test confirms that</p>
+<p><span class="math display">\[
+\frac{\operatorname{vol}(P_k)}{\operatorname{vol}(P_0)} \geq r
+\]</span></p>
+<p>with high probability, where <span class="math inline">\(P_0 = P \cap
+H(t_0)\)</span> is the target body. At this point we set <span
+class="math inline">\(n = k\)</span> and <span class="math inline">\(P_n
+= P_k\)</span>.</p>
+<h3 id="statistical-tests-for-volume-ratios">2.3 Statistical Tests for
+Volume Ratios</h3>
+<p>Following Chalkis et al. [2023, Section 4.1], we employ two
+one-tailed t-tests to verify that each volume ratio lies in the desired
+interval.</p>
+<p>Let <span class="math inline">\(P_A \subset P_B\)</span> be two
+nested convex bodies with unknown volume ratio <span
+class="math inline">\(\theta = \operatorname{vol}(P_A) /
+\operatorname{vol}(P_B)\)</span>. Sample <span class="math inline">\(\nu
+N\)</span> approximately uniform points from <span
+class="math inline">\(P_B\)</span> and partition them into <span
+class="math inline">\(\nu\)</span> sublists of length <span
+class="math inline">\(N\)</span>. For each sublist <span
+class="math inline">\(j = 1, \dots, \nu\)</span>, compute the empirical
+ratio</p>
+<p><span class="math display">\[
+\hat{\theta}_j = \frac{|\{ \text{points of sublist } j \text{ that lie
+in } P_A \}|}{N}.
+\tag{8}
+\]</span></p>
+<p>Under the normal approximation (valid when <span
+class="math inline">\(N \theta (1-\theta) &gt; 10\)</span>), the <span
+class="math inline">\(\hat{\theta}_j\)</span> are approximately i.i.d.
+<span class="math inline">\(\mathcal{N}(\theta,
+\theta(1-\theta)/N)\)</span>. Let <span
+class="math inline">\(\bar{\theta}\)</span> and <span
+class="math inline">\(s\)</span> denote the sample mean and standard
+deviation of <span
+class="math inline">\(\{\hat{\theta}_j\}_{j=1}^{\nu}\)</span>.</p>
+<p><strong>U-test (Upper bound test).</strong> We test the null
+hypothesis <span class="math inline">\(H_0^{\text{U}}: \theta \geq r +
+\delta\)</span> against <span class="math inline">\(H_1^{\text{U}}:
+\theta &lt; r + \delta\)</span>. The null is rejected at significance
+level <span class="math inline">\(\alpha\)</span> if</p>
+<p><span class="math display">\[
+\bar{\theta} \leq r + \delta - t_{\nu-1, \alpha} \frac{s}{\sqrt{\nu}},
+\tag{9}
+\]</span></p>
+<p>where <span class="math inline">\(t_{\nu-1,\alpha}\)</span> is the
+upper <span class="math inline">\(\alpha\)</span>-quantile of Student’s
+t-distribution with <span class="math inline">\(\nu-1\)</span> degrees
+of freedom.</p>
+<p><strong>L-test (Lower bound test).</strong> We test the null
+hypothesis <span class="math inline">\(H_0^{\text{L}}: \theta \leq
+r\)</span> against <span class="math inline">\(H_1^{\text{L}}: \theta
+&gt; r\)</span>. The null is rejected at significance level <span
+class="math inline">\(\alpha\)</span> if</p>
+<p><span class="math display">\[
+\bar{\theta} \geq r + t_{\nu-1, \alpha} \frac{s}{\sqrt{\nu}}.
+\tag{10}
+\]</span></p>
+<p>When both null hypotheses are rejected, we conclude with confidence
+<span class="math inline">\(1-\alpha\)</span> that <span
+class="math inline">\(\theta \in [r, r+\delta]\)</span>. The parameters
+recommended by Chalkis et al. [2023] are <span class="math inline">\(r =
+0.1\)</span>, <span class="math inline">\(\delta = 0.05\)</span>, <span
+class="math inline">\(\alpha = 0.10\)</span>, <span
+class="math inline">\(\nu = 10\)</span>, and <span
+class="math inline">\(N = 125\)</span> (or <span class="math inline">\(N
+= 120\)</span> when perfect uniform sampling is available).</p>
+<p><strong>Probabilistic guarantees.</strong> Under the assumption of
+perfect uniform sampling, the annealing schedule terminates with
+constant probability (Chalkis et al. [2023, Theorem 2]), and the number
+of phases <span class="math inline">\(n\)</span> satisfies</p>
+<p><span class="math display">\[
+n = O\!\left( \log_{1/r}
+\frac{\operatorname{vol}(P)}{\operatorname{vol}(P_0)} \right)
+\tag{11}
+\]</span></p>
+<p>with high probability (Chalkis et al. [2023, Propositions 3–4]). When
+the sandwiching ratio of <span class="math inline">\(P\)</span> with
+respect to the halfspace family is bounded, we have <span
+class="math inline">\(n = O(d \log d)\)</span> in the worst case. In
+practice, for metabolic polytopes with a well-chosen objective direction
+<span class="math inline">\(c\)</span>, the number of phases is often
+much smaller.</p>
+<h3 id="ratio-estimation-with-sliding-window-convergence">2.4 Ratio
+Estimation with Sliding Window Convergence</h3>
+<p>Once the sequence <span
+class="math inline">\(\{P_i\}_{i=0}^{n}\)</span> is fixed, we estimate
+each ratio <span class="math inline">\(r_i\)</span> using the rejection
+sampling procedure with the sliding window convergence test of Cousins
+&amp; Vempala [2016, Section 3.3]. For each pair <span
+class="math inline">\((P_i, P_{i+1})\)</span> with <span
+class="math inline">\(P_i \subset P_{i+1}\)</span>:</p>
+<ol type="1">
+<li>Generate a stream of approximately uniform points <span
+class="math inline">\(\{x_1, x_2, \dots\}\)</span> from <span
+class="math inline">\(P_{i+1}\)</span> using Constrained Riemannian
+Hamiltonian Monte Carlo (Section 3).</li>
+<li>For each point <span class="math inline">\(x_j\)</span>, test
+membership in <span class="math inline">\(P_i\)</span> by checking <span
+class="math inline">\(c^{\mathsf{T}}x_j \leq t_i\)</span>. Let <span
+class="math inline">\(I_j = \mathbf{1}[x_j \in P_i]\)</span> be the
+indicator.</li>
+<li>Maintain the sequence of cumulative running averages: <span
+class="math display">\[
+\hat{r}_k = \frac{1}{k} \sum_{j=1}^{k} I_j, \qquad k = 1, 2, \dots
+\tag{12}
+\]</span></li>
+<li>Store the last <span class="math inline">\(W\)</span> values of
+<span class="math inline">\(\hat{r}_k\)</span> in a sliding window. At
+each step <span class="math inline">\(k \geq W\)</span>, let <span
+class="math display">\[
+W_{\max} = \max_{k-W+1 \leq i \leq k} \hat{r}_i, \qquad
+W_{\min} = \min_{k-W+1 \leq i \leq k} \hat{r}_i.
+\tag{13}
+\]</span></li>
+<li>Declare convergence when the relative spread of the window satisfies
+<span class="math display">\[
+\frac{W_{\max} - W_{\min}}{W_{\max}} \leq \frac{\epsilon_i}{2},
+\tag{14}
+\]</span> where <span class="math inline">\(\epsilon_i\)</span> is the
+error budget allocated to the <span class="math inline">\(i\)</span>-th
+ratio.</li>
+</ol>
+<p><strong>Rationale.</strong> If the random variables <span
+class="math inline">\(I_j\)</span> were independent, then <span
+class="math inline">\(\hat{r}_k \to r_i\)</span> almost surely by the
+law of large numbers, and a standard confidence interval would determine
+the required sample size. However, the points generated by CRHMC are
+highly dependent (they form a Markov chain), and the best-known
+theoretical bounds on mixing time are far too pessimistic for practical
+use [Cousins &amp; Vempala, 2016]. The sliding window provides a
+practical heuristic: it detects when the sequence of running averages
+has stabilized to within an <span
+class="math inline">\(\epsilon_i/2\)</span> relative band, at which
+point the cumulative estimate is unlikely to change by more than <span
+class="math inline">\(\epsilon_i\)</span> with further sampling. When
+the window values are all within <span
+class="math inline">\(\epsilon_i/2\)</span> relative distance of each
+other, the current estimate <span
+class="math inline">\(\hat{r}_k\)</span> is taken as the ratio.</p>
+<p><strong>Window size.</strong> Following Cousins &amp; Vempala [2016,
+Figure 2], we set <span class="math display">\[
+W = 4d^2 + 500,
+\tag{15}
+\]</span> where <span class="math inline">\(d\)</span> is the effective
+dimension of the polytope. The quadratic term accounts for the mixing
+time of the Markov chain in higher dimensions: a larger window reduces
+the risk of false positives (premature convergence) at the cost of more
+sampling. The constant offset of 500 ensures a minimum window size in
+low dimensions. The experimental results in Cousins &amp; Vempala [2016,
+Section 4] show that this choice yields reliable convergence across a
+range of convex bodies and dimensions.</p>
+<p><strong>Trade-off.</strong> The sliding window heuristic offers a
+practical advantage: it rapidly detects convergence once the running
+averages stabilize, without requiring a priori knowledge of the mixing
+time or the ratio value <span class="math inline">\(r_i\)</span>. The
+drawback is the possibility of false positives — declaring convergence
+before the chain has truly mixed. A larger window reduces this risk but
+increases the number of points sampled per ratio. The relationship
+between window size and accuracy is empirical; Cousins &amp; Vempala
+[2016] note that it is “unclear how to obtain a good bound on the
+probability of failure with relation to the window size” and the choice
+is based on experimental validation.</p>
+<p><strong>Error splitting.</strong> By a standard error propagation
+argument for the telescopic product [Cousins &amp; Vempala, 2016], if
+each of the <span class="math inline">\(n\)</span> ratios is estimated
+with relative error <span class="math inline">\(\epsilon_i = \epsilon /
+\sqrt{n}\)</span>, then the product estimate has relative error at most
+<span class="math inline">\(\epsilon\)</span>. Formally, <span
+class="math display">\[
+\epsilon_i = \frac{\epsilon}{\sqrt{n}}, \qquad i = 0, \dots, n-1.
+\tag{16}
+\]</span></p>
+<p>To avoid numerical overflow, the final estimate is computed in
+log-space: <span class="math display">\[
+\log \rho = \sum_{i=0}^{n-1} \log \hat{r}_i.
+\tag{17}
+\]</span></p>
+<hr />
+<h2
+id="constrained-riemannian-hamiltonian-monte-carlo-for-rejection-sampling">3.
+Constrained Riemannian Hamiltonian Monte Carlo for Rejection
+Sampling</h2>
+<h3 id="overview-of-crhmc">3.1 Overview of CRHMC</h3>
+<p>Each rejection sampling step requires generating approximately
+uniform points from a convex body of the form <span
+class="math inline">\(P \cap H(t)\)</span>, where <span
+class="math inline">\(P\)</span> is the metabolic polytope (1) and <span
+class="math inline">\(H(t)\)</span> is a halfspace. We employ the
+Constrained Riemannian Hamiltonian Monte Carlo (CRHMC) algorithm of Kook
+et al. [2022], which is specifically designed for sampling from
+distributions of the form</p>
+<p><span class="math display">\[
+e^{-f(x)} \quad \text{subject to} \quad A x = b,\; x \in K,
+\tag{18}
+\]</span></p>
+<p>where <span class="math inline">\(f\)</span> is a convex function,
+<span class="math inline">\(A \in \mathbb{R}^{m \times n}\)</span> has
+full row rank, and <span class="math inline">\(K\)</span> is a convex
+body. For uniform sampling, we set <span class="math inline">\(f(x) =
+0\)</span>. The additional halfspace constraint <span
+class="math inline">\(c^{\mathsf{T}}x \leq t\)</span> is incorporated by
+adding one row to the inequality constraints defining <span
+class="math inline">\(K\)</span>.</p>
+<h3 id="key-properties">3.2 Key Properties</h3>
+<p><strong>Affine invariance.</strong> CRHMC employs a
+position-dependent Riemannian metric <span class="math inline">\(M(x) =
+Q(x)^{\mathsf{T}} g(x) Q(x)\)</span>, where <span
+class="math inline">\(g(x) = \nabla^2 \varphi(x)\)</span> is the Hessian
+of a self-concordant barrier <span
+class="math inline">\(\varphi\)</span> for the convex body <span
+class="math inline">\(K\)</span>, and <span
+class="math inline">\(Q(x)\)</span> is the orthogonal projection onto
+the null space of the constraint Jacobian. This construction makes the
+sampling <strong>invariant under affine transformations</strong> of the
+ambient space [Kook et al., 2022; Lee &amp; Vempala, 2018].
+Consequently, <strong>no rounding pre-processing is required</strong> —
+the sampler mixes efficiently even on extremely skinny polytopes, which
+is precisely the situation that arises when intersecting a metabolic
+polytope with a nearly-tight halfspace.</p>
+<p><strong>Condition-number independence.</strong> The mixing rate of
+CRHMC is provably independent of the condition number of the target
+distribution [Kook et al., 2022, Appendix D]. This is in stark contrast
+to first-order methods (MALA, basic HMC) and geometric random walks
+(Hit-and-Run, Ball walk, Billiard walk), whose mixing times scale
+polynomially with the condition number or the sandwiching ratio. For
+metabolic networks with condition numbers as large as <span
+class="math inline">\(10^6\)</span>, this property is essential.</p>
+<p><strong>Sparsity preservation.</strong> The CRHMC implementation in
+PolytopeSampler preserves the sparsity pattern of the stoichiometric
+matrix <span class="math inline">\(S\)</span>, using sparse Cholesky
+decompositions and efficient computation of leverage scores [Kook et
+al., 2022, Section 2.2]. This yields a per-step complexity that scales
+sub-quadratically with the dimension in practice, enabling sampling from
+models with over <span class="math inline">\(10^5\)</span>
+variables.</p>
+<p><strong>Empirical performance.</strong> On metabolic network
+benchmarks (including RECON1, RECON2, and RECON3D), CRHMC achieves a
+sampling time per effective sample that is up to <span
+class="math inline">\(1000\times\)</span> faster than coordinate
+hit-and-run with rounding [Kook et al., 2022, Table 1]. The mixing rate
+(steps per effective sample) is empirically sub-linear in dimension,
+scaling as <span class="math inline">\(O(d^{0.52})\)</span>.</p>
+<h3 id="hamiltonian-dynamics-on-the-intersection-body">3.3 Hamiltonian
+Dynamics on the Intersection Body</h3>
+<p>For the constrained setting, the Hamiltonian is defined on the
+manifold <span class="math inline">\(\mathcal{M} = \{x : Ax = b\} \cap
+\operatorname{int}(K)\)</span> equipped with the Riemannian metric <span
+class="math inline">\(g(x) = \nabla^2 \varphi(x)\)</span>. The
+constrained Hamiltonian is (Kook et al. [2022, Eq. 2.5]):</p>
+<p><span class="math display">\[
+\mathcal{H}(x, v) = f(x) + \frac{1}{2} v^{\mathsf{T}} M(x)^{\dagger} v
+                    + \frac{1}{2} \log \operatorname{pdet} M(x)
+                    + \lambda(x, v)^{\mathsf{T}}(Ax - b),
+\tag{19}
+\]</span></p>
+<p>where <span class="math inline">\(M(x)^{\dagger}\)</span> is the
+Moore-Penrose pseudo-inverse of the local metric and <span
+class="math inline">\(\operatorname{pdet}\)</span> denotes the
+pseudo-determinant. For the special case of affine constraints <span
+class="math inline">\(A x = b\)</span>, the Hamiltonian simplifies
+considerably (Kook et al. [2022, Lemma 4]) to a form that requires only
+sparse linear system solves.</p>
+<p>The dynamics are discretized using the <strong>implicit midpoint
+method</strong>, which is reversible and symplectic (hence
+measure-preserving) on Riemannian manifolds [Hairer et al., 2006]. A
+Metropolis filter corrects for discretization error, ensuring that the
+stationary distribution is exactly the target.</p>
+<h3 id="using-polytopesampler-for-rejection-sampling">3.4 Using
+PolytopeSampler for Rejection Sampling</h3>
+<p>The MATLAB package <code>PolytopeSampler</code> [Kook et al., 2022]
+provides the function <code>sample(P, N)</code> which draws <span
+class="math inline">\(N\)</span> (approximately) independent uniform
+points from a polytope <span class="math inline">\(P\)</span> defined by
+equality constraints <span class="math inline">\(A_{\text{eq}} x =
+b_{\text{eq}}\)</span>, inequality constraints <span
+class="math inline">\(A_{\text{ineq}} x \leq b_{\text{ineq}}\)</span>,
+and bounds <span class="math inline">\(\ell \leq x \leq u\)</span>. The
+sampler automatically:</p>
+<ol type="1">
+<li>Finds an initial feasible interior point via analytic center
+computation,</li>
+<li>Runs CRHMC with adaptive step size,</li>
+<li>Terminates when the effective sample size (ESS) reaches <span
+class="math inline">\(N\)</span>, using the <span
+class="math inline">\(\hat{R}\)</span> convergence diagnostic.</li>
+</ol>
+<p>For our application, each body <span class="math inline">\(P_i = P
+\cap H(t_i)\)</span> is defined by augmenting the inequality constraints
+of <span class="math inline">\(P\)</span> with the row <span
+class="math inline">\(c^{\mathsf{T}} x \leq t_i\)</span>. The sampling
+call is thus <code>sample(P_i, N)</code> where the polytope structure
+specifies the appropriate constraints.</p>
+<p>The rejection step is straightforward: to estimate <span
+class="math inline">\(r_i = \operatorname{vol}(P_i) /
+\operatorname{vol}(P_{i+1})\)</span>, sample <span
+class="math inline">\(N\)</span> points from <span
+class="math inline">\(P_{i+1}\)</span> and count the number for which
+<span class="math inline">\(c^{\mathsf{T}}x \leq t_i\)</span>.</p>
+<hr />
+<h2 id="complete-algorithm">4. Complete Algorithm</h2>
+<p>We now present the complete procedure for computing the relative
+volume <span class="math inline">\(\rho\)</span>.</p>
+<hr />
+<p><strong>Algorithm 1: Relative Volume via Halfspace Simulated
+Annealing</strong></p>
+<p><strong>Input:</strong> - Polytope <span class="math inline">\(P =
+\{v \mid Sv = 0,\; \ell \leq v \leq u\}\)</span> (metabolic network) -
+Cost vector <span class="math inline">\(c \in \mathbb{R}^d\)</span> and
+target threshold <span class="math inline">\(c_0 \in \mathbb{R}\)</span>
+- Target relative error <span class="math inline">\(\epsilon &gt;
+0\)</span> - Cooling parameters <span class="math inline">\(r =
+0.1\)</span>, <span class="math inline">\(\delta = 0.05\)</span> -
+Significance level <span class="math inline">\(\alpha = 0.10\)</span> -
+Degrees of freedom <span class="math inline">\(\nu = 10\)</span>, sample
+size <span class="math inline">\(N = 125\)</span> - Sliding window size
+<span class="math inline">\(W = 4d^2 + 500\)</span> (effective dimension
+<span class="math inline">\(d\)</span>)</p>
+<p><strong>Output:</strong> Estimate <span
+class="math inline">\(\hat{\rho}\)</span> of <span
+class="math inline">\(\operatorname{vol}(P \cap H_0) /
+\operatorname{vol}(P)\)</span> with relative error <span
+class="math inline">\(\leq \epsilon\)</span>.</p>
+<hr />
+<p><strong>Step 1: Preprocessing.</strong> 1. Reduce <span
+class="math inline">\(P\)</span> to its full-dimensional representation
+in the affine subspace <span class="math inline">\(\mathcal{A} = \{v
+\mid Sv = 0\}\)</span> following the procedure in [Chalkis et al., 2023,
+Section 5]. Let <span class="math inline">\(\bar{d}\)</span> be the
+effective dimension. 2. Compute <span class="math inline">\(t_{\max} =
+\max_{v \in P} c^{\mathsf{T}}v\)</span> via LP. 3. Set <span
+class="math inline">\(t_{\min} = c_0\)</span>.</p>
+<p><strong>Step 2: Annealing schedule — Initialization.</strong> Binary
+search in <span class="math inline">\([t_{\min}, t_{\max}]\)</span> for
+<span class="math inline">\(t^*\)</span> such that both <span
+class="math inline">\(\text{U-test}(P \cap H(t^*), P)\)</span> and <span
+class="math inline">\(\text{L-test}(P \cap H(t^*), P)\)</span> are
+successful (i.e., the ratio <span
+class="math inline">\(\operatorname{vol}(P \cap H(t^*)) /
+\operatorname{vol}(P)\)</span> lies in <span class="math inline">\([r,
+r+\delta]\)</span> with high probability).</p>
+<p>Set <span class="math inline">\(P_n \leftarrow P \cap H(t^*)\)</span>
+and record <span class="math inline">\(t_n \leftarrow t^*\)</span>.</p>
+<p><strong>Step 3: Annealing schedule — Iterative construction.</strong>
+Initialize <span class="math inline">\(i \leftarrow 0\)</span>, <span
+class="math inline">\(P_0^{\text{curr}} \leftarrow P\)</span>, <span
+class="math inline">\(t_{\text{curr}} \leftarrow t_{\max}\)</span>.</p>
+<p><strong>while</strong> <span
+class="math inline">\(\text{L-test}(P_0^{\text{curr}}, P \cap
+H(t_0))\)</span> is unsuccessful <strong>do</strong> 1. Binary search in
+<span class="math inline">\([t^*, t_{\text{curr}}]\)</span> for <span
+class="math inline">\(t\)</span> such that both <span
+class="math inline">\(\text{U-test}(P_0^{\text{curr}}, P \cap
+H(t))\)</span> and <span
+class="math inline">\(\text{L-test}(P_0^{\text{curr}}, P \cap
+H(t))\)</span> are successful. 2. Set <span
+class="math inline">\(P_{i+1} \leftarrow P \cap H(t)\)</span>, <span
+class="math inline">\(t_{i+1} \leftarrow t\)</span>. 3. <span
+class="math inline">\(i \leftarrow i + 1\)</span>, <span
+class="math inline">\(t_{\text{curr}} \leftarrow t\)</span>. (If
+stopping criterion in Step 4 is met, break.)</p>
+<p><strong>Step 4: Termination check.</strong> If <span
+class="math inline">\(\text{L-test}(P_i, P \cap H(t_0))\)</span> is
+successful — i.e., <span class="math inline">\(\operatorname{vol}(P \cap
+H(t_0)) / \operatorname{vol}(P_i) \geq r\)</span> with high probability
+— then set <span class="math inline">\(k \leftarrow i\)</span> and go to
+Step 5. Otherwise, continue Step 3.</p>
+<p><strong>Step 5: Volume ratio estimation.</strong> Compute per-ratio
+error budget <span class="math inline">\(\epsilon_i = \epsilon /
+\sqrt{k+1}\)</span> via (16).</p>
+<p><strong>for</strong> <span class="math inline">\(i = 0, \dots,
+k\)</span>: Estimate <span class="math inline">\(r_i =
+\operatorname{vol}(P_i) / \operatorname{vol}(P_{i+1})\)</span> (where
+<span class="math inline">\(P_{k+1} = P\)</span>) using the sliding
+window method of Cousins &amp; Vempala [2016, Section 3.3] with CRHMC as
+the uniform sampler:</p>
+<ol type="1">
+<li>Initialize counter <span class="math inline">\(j \leftarrow
+0\)</span>, count_in <span class="math inline">\(\leftarrow 0\)</span>,
+converged <span class="math inline">\(\leftarrow\)</span> false.</li>
+<li><strong>while</strong> converged is false and <span
+class="math inline">\(j &lt; W\)</span> <strong>do</strong>:
+<ul>
+<li><span class="math inline">\(j \leftarrow j + 1\)</span></li>
+<li>Generate a point <span class="math inline">\(x_j\)</span> from <span
+class="math inline">\(P_{i+1}\)</span> via CRHMC (one step of the
+<code>Sampler</code>).</li>
+<li>If <span class="math inline">\(c^{\mathsf{T}}x_j \leq t_i\)</span>
+(i.e., <span class="math inline">\(x_j \in P_i\)</span>), set count_in
+<span class="math inline">\(\leftarrow\)</span> count_in + 1.</li>
+<li>Compute running average <span class="math inline">\(\hat{r}_j
+=\)</span> count_in <span class="math inline">\(/\; j\)</span>.</li>
+<li>Push <span class="math inline">\(\hat{r}_j\)</span> onto the sliding
+window queue.</li>
+</ul></li>
+<li><strong>while</strong> converged is false <strong>do</strong>:
+<ul>
+<li><span class="math inline">\(j \leftarrow j + 1\)</span></li>
+<li>Generate point <span class="math inline">\(x_j\)</span>, update
+count_in, compute <span class="math inline">\(\hat{r}_j\)</span>, push
+to window.</li>
+<li>Compute <span class="math inline">\(W_{\max} =
+\max\{\hat{r}_{j-W+1}, \dots, \hat{r}_j\}\)</span>, <span
+class="math inline">\(W_{\min} = \min\{\hat{r}_{j-W+1}, \dots,
+\hat{r}_j\}\)</span>.</li>
+<li>If <span class="math inline">\((W_{\max} - W_{\min}) / W_{\max} \leq
+\epsilon_i / 2\)</span>, set converged <span
+class="math inline">\(\leftarrow\)</span> true.</li>
+</ul></li>
+<li>Set <span class="math inline">\(\hat{r}_i \leftarrow
+\hat{r}_j\)</span>.</li>
+</ol>
+<p><strong>Step 6: Assemble result.</strong> Compute</p>
+<p><span class="math display">\[
+\log \hat{\rho} = \sum_{i=0}^{k} \log \hat{r}_i,
+\qquad
+\hat{\rho} = \exp(\log \hat{\rho}).
+\]</span></p>
+<p>Return <span class="math inline">\(\hat{\rho}\)</span>.</p>
+<hr />
+<p><strong>Remark 1 (Sampling budget).</strong> Each call to the U-test
+and L-test in Steps 2–4 requires <span class="math inline">\(\nu N =
+1250\)</span> points from the larger body. The ratio estimation in Step
+5 uses adaptive stopping based on the sliding window: the chain runs
+until the last <span class="math inline">\(W\)</span> cumulative
+averages stabilize to within <span
+class="math inline">\(\epsilon_i/2\)</span> relative spread. In the
+worst case, at least <span class="math inline">\(W\)</span> points are
+needed per ratio (required to fill the window). Cousins &amp; Vempala
+[2016] report that this heuristic converges with <span
+class="math inline">\(O(d^2)\)</span> oracle calls per phase in
+practice.</p>
+<p><strong>Remark 2 (Parallelization).</strong> The
+<code>PolytopeSampler</code> supports multi-worker parallel sampling via
+MATLAB’s Parallel Computing Toolbox. Independent chains can be run in
+parallel to accelerate each sampling call. Moreover, different volume
+ratios can be estimated concurrently once the sequence is fixed.</p>
+<hr />
+<h2 id="discussion">5. Discussion</h2>
+<h3 id="why-this-approach-is-advantageous">5.1 Why This Approach Is
+Advantageous</h3>
+<p><strong>No rounding required.</strong> Traditional volume computation
+algorithms (e.g., CoolingGaussian [Cousins &amp; Vempala, 2016]) require
+the input polytope to be in near-isotropic position, necessitating an
+expensive rounding pre-processing step. For metabolic polytopes
+intersected with halfspaces, the resulting bodies <span
+class="math inline">\(P_i\)</span> can be arbitrarily skinny, making
+rounding particularly challenging. CRHMC bypasses this requirement
+entirely due to its affine invariance.</p>
+<p><strong>Efficiency on metabolic networks.</strong> The stoichiometric
+matrix <span class="math inline">\(S\)</span> is typically very sparse
+(e.g., the RECON3D human metabolic network has 48,187 non-zeros for
+13,543 variables). CRHMC exploits this sparsity natively, whereas
+traditional random walks (Hit-and-Run, Billiard walk) require operations
+on the dense full-dimensional representation after preprocessing.</p>
+<p><strong>Scalability.</strong> CRHMC has been demonstrated on
+polytopes with over <span class="math inline">\(10^5\)</span> variables
+[Kook et al., 2022, Figure 3.3]. Combined with the simulated annealing
+schedule that requires only <span class="math inline">\(O(\log
+R)\)</span> phases (where <span class="math inline">\(R\)</span> is the
+volume ratio between the largest and smallest body), the overall method
+scales well to genome-scale metabolic models.</p>
+<h3 id="practical-considerations">5.2 Practical Considerations</h3>
+<ul>
+<li><p><strong>Choice of <span class="math inline">\(r\)</span> and
+<span class="math inline">\(\delta\)</span>.</strong> Smaller values of
+<span class="math inline">\(r\)</span> (e.g., 0.05) increase the number
+of phases <span class="math inline">\(n\)</span> but make each ratio
+easier to estimate (fewer points needed per ratio). Larger values (e.g.,
+0.2) reduce <span class="math inline">\(n\)</span> but require more
+points per ratio. The values <span class="math inline">\(r =
+0.1\)</span>, <span class="math inline">\(\delta = 0.05\)</span> are
+well-tested in practice.</p></li>
+<li><p><strong>Starting point for CRHMC.</strong> Each body <span
+class="math inline">\(P_i\)</span> requires an interior feasible point
+to initialize the CRHMC sampler. The analytic center of <span
+class="math inline">\(P\)</span> (computed once during preprocessing) is
+feasible for all <span class="math inline">\(P_i\)</span> when <span
+class="math inline">\(t_i\)</span> is not too restrictive. For the
+tightest bodies near <span class="math inline">\(P_0\)</span>, a fresh
+interior point may need to be computed via the Lewis center or analytic
+center routines provided by PolytopeSampler.</p></li>
+<li><p><strong>Cost vector alignment.</strong> The efficiency of the
+method depends on how rapidly the volume changes as the halfspace
+threshold <span class="math inline">\(t\)</span> varies. If <span
+class="math inline">\(c\)</span> is aligned with a “thin” direction of
+<span class="math inline">\(P\)</span>, the number of phases <span
+class="math inline">\(n\)</span> may be small. If <span
+class="math inline">\(c\)</span> is aligned with a “thick” direction,
+<span class="math inline">\(n\)</span> may be larger but each ratio is
+easier to estimate.</p></li>
+</ul>
+<h3 id="relationship-to-prior-work">5.3 Relationship to Prior Work</h3>
+<p>This method synthesizes two recent advances:</p>
+<ol type="1">
+<li><p>The <strong>simulated annealing schedule with statistical
+tests</strong> from Chalkis et al. [2023], which provides a principled
+way to construct the sequence of bodies and estimate volume ratios with
+guaranteed error bounds.</p></li>
+<li><p>The <strong>Constrained Riemannian HMC sampler</strong> from Kook
+et al. [2022], which provides efficient, affine-invariant sampling from
+polytopes defined by equality and inequality constraints, without
+requiring rounding.</p></li>
+</ol>
+<p>The key novelty in our setting is the <strong>use of parallel
+halfspaces as the cooling body family</strong> (rather than scaled balls
+or H-polytopes), which is the natural parameterization for the problem
+of computing the volume fraction on one side of a cutting plane.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li><p>A. Chalkis, I. Z. Emiris, and V. Fisikopoulos. <em>A Practical
+Algorithm for Volume Estimation based on Billiard Trajectories and
+Simulated Annealing.</em> ACM Journal of Experimental Algorithmics,
+28(1):1–34, 2023.</p></li>
+<li><p>Y. Kook, Y. T. Lee, R. Shen, and S. S. Vempala. <em>Sampling with
+Riemannian Hamiltonian Monte Carlo in a Constrained Space.</em> Advances
+in Neural Information Processing Systems (NeurIPS), 35, 2022.</p></li>
+<li><p>Y. T. Lee and S. S. Vempala. <em>Convergence Rate of Riemannian
+Hamiltonian Monte Carlo and Faster Polytope Volume Computation.</em>
+Proceedings of STOC, 2018.</p></li>
+<li><p>B. Cousins and S. Vempala. <em>A Practical Volume Algorithm.</em>
+Mathematical Programming Computation, 8(2):133–160, 2016.</p></li>
+<li><p>M. Dyer and A. Frieze. <em>On the Complexity of Computing the
+Volume of a Polyhedron.</em> SIAM Journal on Computing, 17(5):967–974,
+1988.</p></li>
+</ul>
+</body>
+</html>

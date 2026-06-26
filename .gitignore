@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# MATLAB
+*.mex*
+*.mexmaci64
+*.mexa64
+*.mexw64
+*.asv
+
+# Claude Code
+.claude/
+
+# Python (if any scripts are added later)
+__pycache__/
+*.pyc
