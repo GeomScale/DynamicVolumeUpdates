@@ -1,0 +1,4 @@
+cases/simplex_d200_r1e-06.txt 0.1 1
+cases/simplexill_d200_r1e-06.txt 0.1 1
+cases/simplexill_d200_r1e-03.txt 0.1 1
+cases/simplexill_d200_r1e-10.txt 0.1 1

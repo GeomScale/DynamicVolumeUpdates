@@ -1,0 +1,8 @@
+cube_diag d10 rho=0.1 cweight=1 seed=84 r=0.09949 tau=9.9
+cube_diag d10 rho=0.1 cweight=1 seed=82 r=0.09931 tau=10.0
+cube_diag d10 rho=0.1 cweight=1 seed=83 r=0.09984 tau=9.9
+cube_diag d10 rho=0.1 cweight=1 seed=81 r=0.09989 tau=9.9
+cube_diag d10 rho=0.1 cweight=0 seed=83 r=0.09947 tau=9.8
+cube_diag d10 rho=0.1 cweight=0 seed=82 r=0.09958 tau=9.8
+cube_diag d10 rho=0.1 cweight=0 seed=84 r=0.09965 tau=9.9
+cube_diag d10 rho=0.1 cweight=0 seed=81 r=0.10014 tau=9.5

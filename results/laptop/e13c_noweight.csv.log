@@ -1,0 +1,1 @@
+TIMEOUT 1800.0s cases/cube_e1_d100_r1e-10.txt hybrid sampler=crhmc eps=0.1 cweight=0 seed=1

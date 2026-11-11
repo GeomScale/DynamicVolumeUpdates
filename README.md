@@ -11,6 +11,35 @@ where `P = {v | Sv = 0, lb ≤ v ≤ ub}` is the steady-state flux space of a
 genome-scale metabolic network. This is the **relative volume** on one side of a
 cutting plane.
 
+This repository holds two implementations:
+
+| | the paper's method (`relvol/`, C++) | the original method (`src/`, MATLAB) |
+|---|---|---|
+| thresholds | quantiles of the sample (multilevel splitting): one sample per level | binary search with U/L t-tests |
+| each ratio | long Markov chains stopped by an effective-sample-size rule, so the error follows the requested ε | sliding window (Cousins & Vempala) |
+| sampler | billiard walk on {Ax ≤ b}, or volesti's CRHMC on the sparse form | CRHMC (PolytopeSamplerMatlab) |
+| input | any H-polytope; metabolic models through their reduced or sparse form | metabolic models (`S v = 0, lb ≤ v ≤ ub`) |
+
+`relvol/` also contains the original method on the same walk (`note`, `repo`) for the comparison in the paper.
+Everything needed to rerun the paper's experiments is here:
+
+- [`relvol/README.md`](relvol/README.md): build (CMake, volesti submodule pinned at `af0e2aa3`), methods, options,
+  file formats;
+- [`experiments/README.md`](experiments/README.md): case generators with exact answers, job lists, runner, and the
+  index from each section and table of the paper to its experiment;
+- [`results/README.md`](results/README.md): the raw output of every run reported in the paper, from both machines.
+
+```sh
+git submodule update --init                     # volesti (and PolytopeSamplerMatlab for the MATLAB code)
+cmake -S relvol -B build && cmake --build build -j2
+cd experiments && sh make_cases.sh cases && sha256sum -c cases.sha256 --ignore-missing
+../build/relvol cases/simplex_d50_r1e-06.txt hybrid eps=0.1 seed=1
+```
+
+The rest of this file documents the MATLAB implementation.
+
+## The MATLAB implementation
+
 The method combines
 
 - **Simulated annealing** over parallel halfspaces (Chalkis et al., 2023) to
@@ -167,6 +196,10 @@ a time-homogeneous chain for the sliding window.
 
 ```
 MetabolicPolytopesCuttingPlanes/
+├── relvol/                     The paper's implementation (C++): relvol.cpp, CMakeLists.txt, README.md
+├── volesti/                    volesti submodule (af0e2aa3), used header-only by relvol
+├── experiments/                Case generators, job lists, runners, analysis scripts, MATLAB harness
+├── results/                    Raw results of every run in the paper (laptop/, pc/)
 ├── src/
 │   ├── init.m                  Path setup & MEX compilation
 │   ├── default_params.m        Parameter defaults
@@ -177,7 +210,10 @@ MetabolicPolytopesCuttingPlanes/
 │   ├── sliding_window.m        update_window() — O(1) amortized min/max
 │   └── update_window.m         (see sliding_window.m)
 ├── data/
-│   └── e_coli_core.mat         Example metabolic model
+│   ├── e_coli_core.mat         Example metabolic model
+│   ├── e_coli_core.json        The same model (BiGG JSON; reaction names)
+│   ├── e_coli_core.sf          The same model as sparse text: m n nnz, triplets of S, bounds (relvol input)
+│   └── e_coli_core.fva         Flux variability ranges (build/fva data/e_coli_core.sf > data/e_coli_core.fva)
 ├── misc/
 │   ├── volume_ratio_method.md   Mathematical framework
 │   └── IMPLEMENTATION_REPORT.md Implementation walkthrough
@@ -200,4 +236,4 @@ MetabolicPolytopesCuttingPlanes/
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). volesti (submodule) is LGPL-3.0; relvol uses its headers unmodified.

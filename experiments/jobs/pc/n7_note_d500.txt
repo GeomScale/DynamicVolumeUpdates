@@ -1,0 +1,9 @@
+# the note's algorithm with its own window W = 4d^2 + 500 at d = 500; 1 seed; cap 10 h
+cases_big/cube_diag_d500_r1e-01.txt note eps=0.1 k=1 seed=1
+cases_big/cube_diag_d500_r1e-03.txt note eps=0.1 k=1 seed=1
+cases_big/cube_diag_d500_r1e-06.txt note eps=0.1 k=1 seed=1
+cases_big/cube_diag_d500_r1e-10.txt note eps=0.1 k=1 seed=1
+cases_big/simplex_d500_r1e-01.txt note eps=0.1 k=1 seed=1
+cases_big/simplex_d500_r1e-03.txt note eps=0.1 k=1 seed=1
+cases_big/simplex_d500_r1e-06.txt note eps=0.1 k=1 seed=1
+cases_big/simplex_d500_r1e-10.txt note eps=0.1 k=1 seed=1

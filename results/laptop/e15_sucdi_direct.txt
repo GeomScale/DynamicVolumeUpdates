@@ -1,0 +1,22 @@
+ecoli_SUCDi_f0.01.txt,direct,N=2000000;k=3,11,24,174,-5.865184381,1,76.18133881,6000100,115715452,5673,0,nan
+[54.2309 s] crhmc check: warmup=451 r=0.003375 tau=20.335052 Rhat=1.000038 eta=0.200000 sec/step=0.000181 accept=0.913520
+ecoli_SUCDi_f0.01.sfcase,crhmccheck,L=300000;box=0,11,95,72,-5.691359955,87,54.23116213,1202416,0,20.33505243,0,nan
+[51.8087 s] crhmc check: warmup=456 r=0.003144 tau=16.390605 Rhat=1.000018 eta=0.198384 sec/step=0.000172 accept=0.941314
+ecoli_SUCDi_f0.01.sfcase,crhmccheck,L=300000;box=0,12,95,72,-5.762206395,87,51.80887403,1202436,0,16.39060525,0,nan
+[1665.19 s] crhmc check: warmup=450 r=0.004823 tau=22.089969 Rhat=1.000011 eta=0.199981 sec/step=0.005536 accept=0.922778
+ecoli_SUCDi_f0.01.txt,crhmccheck,L=300000;box=0,11,24,174,-5.334290027,366,1665.190473,1203092,0,22.08996937,0,nan
+ecoli_SUCDi_f0.01.txt,vdirect,N=2000000;k=5;vwalk=rdhr,-5.851181002,20.67706771,5753
+ecoli_SUCDi_f0.01.txt,vdirect,N=2000000;k=5;vwalk=cdhr,-5.857458267,5.943652548,5717
+ecoli_SUCDi_f0.01.txt,vdirect,N=2000000;k=5;vwalk=bw,-inf,20.67724634,0
+[1703.32 s] crhmc check: warmup=459 r=0.005258 tau=33.061597 Rhat=1.000274 eta=0.200000 sec/step=0.005663 accept=0.708266
+ecoli_SUCDi_f0.01.txt,crhmccheck,L=300000;box=0,12,24,174,-5.24809965,366,1703.321479,1203128,0,33.0615968,0,nan
+SUCDi f0.01 sparse cweight=0 warmup=451 r=0.003060 tau=21.464783 Rhat=1.000001 eta=0.200000 sec/step=0.000164 accept=0.978687
+SUCDi f0.01 sparse cweight=0 ecoli_SUCDi_f0.01.sfcase,crhmccheck,L=300000;box=0;cweight=0;creg=1,41,95,72,-5.789340363,87,49.42749783,1202416,0,21.46478303,0,nan
+ecoli_FRD7_f0.1.sfcase warmup=460 r=0.101796 tau=23.674855 Rhat=1.000027 eta=0.200000 sec/step=0.000187 accept=0.936131
+ecoli_FRD7_f0.1.txt warmup=461 r=0.107321 tau=18.919508 Rhat=1.000012 eta=0.200000 sec/step=0.005865 accept=0.927190
+ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase warmup=460 r=0.192773 tau=20.622064 Rhat=1.000018 eta=0.200000 sec/step=0.000187 accept=0.936131
+ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.txt warmup=461 r=0.197492 tau=23.859259 Rhat=1.000143 eta=0.200000 sec/step=0.005833 accept=0.927190
+SUCDi f0.01 sparse creg=0 warmup=458 r=0.003537 tau=20.217726 Rhat=1.000052 eta=0.200000 sec/step=0.000187 accept=0.935582
+SUCDi f0.01 sparse creg=0 ecoli_SUCDi_f0.01.sfcase,crhmccheck,L=300000;box=0;cweight=1;creg=0,41,95,72,-5.644335016,87,56.12895322,1202444,0,20.21772645,0,nan
+SUCDi f0.01 sparse cweight=0 creg=0 warmup=450 r=0.002845 tau=21.770887 Rhat=1.000035 eta=0.200000 sec/step=0.000157 accept=0.978478
+SUCDi f0.01 sparse cweight=0 creg=0 ecoli_SUCDi_f0.01.sfcase,crhmccheck,L=300000;box=0;cweight=0;creg=0,41,95,72,-5.862192211,87,47.30478191,1202412,0,21.77088732,0,nan

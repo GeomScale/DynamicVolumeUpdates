@@ -1,0 +1,6 @@
+cube_diag_d100_r1e-01 nnz/d/m=200 100 200 warmup=485 sec/step=0.000405 
+cubeill_diag_d100_r1e-01 nnz/d/m=20000 100 200 warmup=486 sec/step=0.039065 
+simplex_d100_r1e-01 nnz/d/m=200 100 101 warmup=453 sec/step=0.000298 
+simplexill_d100_r1e-01 nnz/d/m=10100 100 101 warmup=455 sec/step=0.008659 
+cube_diag_d200_r1e-01 nnz/d/m=400 200 400 warmup=476 sec/step=0.000730 
+simplex_d200_r1e-01 nnz/d/m=400 200 201 warmup=455 sec/step=0.000631 

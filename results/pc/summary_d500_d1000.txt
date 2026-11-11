@@ -1,0 +1,30 @@
+
+d = 500 (5 families; hybrid eps = 0.1, Np = 1000; split N = 1000, k = 3)  (rel RMSE, mean rel err, mean time, mean walk steps)
+  hybrid        rho=1e-1  n=15 rrmse=0.085 bias=-0.007 time=    30s steps=    9k
+  hybrid        rho=1e-3  n=15 rrmse=0.102 bias=+0.014 time=    49s steps=   32k
+  hybrid        rho=1e-6  n=15 rrmse=0.085 bias=-0.025 time=   111s steps=  107k
+  hybrid        rho=1e-10 n=15 rrmse=0.071 bias=+0.004 time=   260s steps=  281k
+  hybrid crhmc  rho=1e-1  n= 6 rrmse=0.142 bias=+0.091 time=    21s steps=   45k
+  hybrid crhmc  rho=1e-3  n= 6 rrmse=0.126 bias=-0.028 time=   137s steps=  286k
+  hybrid crhmc  rho=1e-6  n= 6 rrmse=0.119 bias=+0.052 time=   428s steps=  882k
+  hybrid crhmc  rho=1e-10 n= 4 rrmse=0.058 bias=-0.016 time=   718s steps= 1564k
+  split k=3     rho=1e-1  n=15 rrmse=0.123 bias=-0.034 time=    27s steps=    5k
+  split k=3     rho=1e-3  n=15 rrmse=0.265 bias=-0.056 time=    33s steps=   11k
+  split k=3     rho=1e-6  n=15 rrmse=0.268 bias=-0.137 time=    41s steps=   20k
+  split k=3     rho=1e-10 n=15 rrmse=0.372 bias=-0.203 time=    52s steps=   32k
+
+d = 1000 (cube_e1, cube_diag, cubeill_diag; hybrid eps = 0.1, Np = 2000; split N = 2000)  (rel RMSE, mean rel err, mean time, mean walk steps)
+  hybrid        rho=1e-1  n= 9 rrmse=0.079 bias=+0.008 time=   481s steps=   11k
+  hybrid        rho=1e-3  n= 9 rrmse=0.095 bias=+0.047 time=   705s steps=   41k
+  hybrid        rho=1e-6  n= 9 rrmse=0.091 bias=-0.009 time=  1197s steps=  114k
+  hybrid        rho=1e-10 n= 9 rrmse=0.072 bias=+0.035 time=  2270s steps=  278k
+  hybrid crhmc  rho=1e-1  n= 2 rrmse=0.176 bias=-0.002 time=    52s steps=   48k
+  hybrid crhmc  rho=1e-3  n= 2 rrmse=0.109 bias=+0.107 time=   353s steps=  321k
+  split k=10    rho=1e-1  n= 9 rrmse=0.057 bias=+0.018 time=   679s steps=   33k
+  split k=10    rho=1e-3  n= 9 rrmse=0.156 bias=+0.026 time=   937s steps=   71k
+  split k=10    rho=1e-6  n= 9 rrmse=0.200 bias=+0.095 time=  1322s steps=  129k
+  split k=10    rho=1e-10 n= 9 rrmse=0.275 bias=+0.098 time=  1830s steps=  209k
+  split k=3     rho=1e-1  n= 9 rrmse=0.040 bias=+0.004 time=   450s steps=    9k
+  split k=3     rho=1e-3  n= 9 rrmse=0.100 bias=-0.039 time=   540s steps=   23k
+  split k=3     rho=1e-6  n= 9 rrmse=0.182 bias=-0.071 time=   666s steps=   40k
+  split k=3     rho=1e-10 n= 9 rrmse=0.240 bias=-0.077 time=   816s steps=   63k

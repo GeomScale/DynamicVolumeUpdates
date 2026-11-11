@@ -1,0 +1,27 @@
+# CRHMC on the deep slab (cube_e1, rho=1e-10) times out at 3600 s for d=50,100,200 (both estimators); skipped 2026-11-07 ~03:10
+cases/cube_e1_d200_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=2
+cases/cube_e1_d200_r1e-10.txt repo sampler=crhmc eps=0.1 seed=2
+cases/cube_e1_d100_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=2
+cases/cube_e1_d100_r1e-10.txt repo sampler=crhmc eps=0.1 seed=2
+cases/cube_e1_d50_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=2
+cases/cube_e1_d50_r1e-10.txt repo sampler=crhmc eps=0.1 seed=2
+cases/cube_e1_d20_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=2
+cases/cube_e1_d20_r1e-10.txt repo sampler=crhmc eps=0.1 seed=2
+cases/cube_e1_d10_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=2
+cases/cube_e1_d10_r1e-10.txt repo sampler=crhmc eps=0.1 seed=2
+cases/cube_e1_d200_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=3
+cases/cube_e1_d200_r1e-10.txt repo sampler=crhmc eps=0.1 seed=3
+cases/cube_e1_d100_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=3
+cases/cube_e1_d100_r1e-10.txt repo sampler=crhmc eps=0.1 seed=3
+cases/cube_e1_d50_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=3
+cases/cube_e1_d50_r1e-10.txt repo sampler=crhmc eps=0.1 seed=3
+cases/cube_e1_d20_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=3
+cases/cube_e1_d20_r1e-10.txt repo sampler=crhmc eps=0.1 seed=3
+cases/cube_e1_d10_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=3
+cases/cube_e1_d10_r1e-10.txt repo sampler=crhmc eps=0.1 seed=3
+cases/cube_e1_d50_r1e-10.txt hybrid sampler=crhmc eps=0.03 seed=1
+cases/cube_e1_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 seed=1
+cases/cube_e1_d50_r1e-10.txt hybrid sampler=crhmc eps=0.03 seed=2
+cases/cube_e1_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 seed=2
+cases/cube_e1_d50_r1e-10.txt hybrid sampler=crhmc eps=0.03 seed=3
+cases/cube_e1_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 seed=3

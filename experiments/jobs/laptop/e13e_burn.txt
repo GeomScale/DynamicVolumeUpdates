@@ -1,0 +1,25 @@
+# e13e: does a longer post-warm-up burn-in remove the CRHMC hybrid bias at d=10, eps=0.03?
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=101
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=102
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=103
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=104
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=105
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=106
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=101
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=102
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=103
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=104
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=105
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=500 seed=106
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=101
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=102
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=103
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=104
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=105
+cases/cube_diag_d10_r1e-06.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=106
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=101
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=102
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=103
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=104
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=105
+cases/cube_diag_d10_r1e-10.txt hybrid sampler=crhmc eps=0.03 hburn=5000 seed=106

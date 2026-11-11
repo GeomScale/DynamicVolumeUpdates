@@ -1,0 +1,3 @@
+# runs killed by the MATLAB licence loss (VPN drop), 2026-11-07 ~00:10; not method failures
+simplexill_d200_r1e-10.txt,repo_matlab,eps=0.1,1,200,201,NaN,0,64.8373,0,0,0,1,-23.02585093
+simplexill_d200_r1e-03.txt,repo_matlab,eps=0.1,1,200,201,NaN,0,60.0814,0,0,0,1,-6.907755279

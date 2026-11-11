@@ -1,0 +1,14 @@
+[Warning: Cannot compile MEX solver for simdLen=8 (no C++ compiler?).  Falling
+back to simdLen=4 which uses pre-compiled binaries.] 
+[> In init (line 49)
+In run_repo_jobs (line 31)] 
+TIMEOUT 900 s: cases/simplexill_d200_r1e-06.txt 0.1 1
+[Warning: Cannot compile MEX solver for simdLen=8 (no C++ compiler?).  Falling
+back to simdLen=4 which uses pre-compiled binaries.] 
+[> In init (line 49)
+In run_repo_jobs (line 31)] 
+[Warning: Cannot compile MEX solver for simdLen=8 (no C++ compiler?).  Falling
+back to simdLen=4 which uses pre-compiled binaries.] 
+[> In init (line 49)
+In run_repo_jobs (line 31)] 
+TIMEOUT 900 s: cases/simplexill_d200_r1e-10.txt 0.1 1

@@ -1,0 +1,32 @@
+--- ../volesti/include/convex_bodies/ballintersectconvex.h	2026-07-15 14:20:53.834436394 +0300
++++ override/convex_bodies/ballintersectconvex.h	2026-11-06 09:41:50.593766472 +0200
+@@ -146,7 +146,8 @@
+ 
+         params.hit_ball = (polypair.first < ball_lambda.first) ? false : true;
+         int facet = params.hit_ball ? P.num_of_hyperplanes() : polypair.second;
+-        params.facet_prev = polypair.second;
++        // after a ball reflection no polytope facet was hit: nothing may be skipped next time
++        params.facet_prev = params.hit_ball ? -1 : polypair.second;
+ 
+         return std::pair<NT, int>(std::min(polypair.first, ball_lambda.first), facet);
+     }
+@@ -165,7 +166,8 @@
+ 
+         params.hit_ball = (polypair.first < ball_lambda.first) ? false : true;
+         int facet = params.hit_ball ? P.num_of_hyperplanes() : polypair.second;
+-        params.facet_prev = polypair.second;
++        // after a ball reflection no polytope facet was hit: nothing may be skipped next time
++        params.facet_prev = params.hit_ball ? -1 : polypair.second;
+ 
+         return std::pair<NT, int>(std::min(polypair.first, ball_lambda.first), facet);
+     }
+@@ -183,7 +185,8 @@
+ 
+         params.hit_ball = (polypair.first < ball_lambda.first) ? false : true;
+         int facet = params.hit_ball ? P.num_of_hyperplanes() : polypair.second;
+-        params.facet_prev = polypair.second;
++        // after a ball reflection no polytope facet was hit: nothing may be skipped next time
++        params.facet_prev = params.hit_ball ? -1 : polypair.second;
+ 
+         return std::pair<NT, int>(std::min(polypair.first, ball_lambda.first), facet);
+     }

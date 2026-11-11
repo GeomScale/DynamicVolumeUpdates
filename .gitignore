@@ -14,3 +14,9 @@
 # Python (if any scripts are added later)
 __pycache__/
 *.pyc
+
+# relvol builds and generated experiment inputs (experiments/make_cases.sh)
+build*/
+experiments/cases/
+experiments/cases_*/
+results/rerun/

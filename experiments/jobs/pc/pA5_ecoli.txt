@@ -1,0 +1,270 @@
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_FRD7_f0.0001.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_FRD7_f0.001.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_FRD7_f0.01.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_FRD7_f0.1.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_FRD7_f1e-05.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_SUCDi_f0.0001.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_SUCDi_f0.001.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_SUCDi_f0.01.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_SUCDi_f0.1.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_SUCDi_f1e-05.txt hybrid eps=0.03 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_FRD7_f0.0001.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_FRD7_f0.001.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_FRD7_f0.01.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_FRD7_f0.1.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_FRD7_f1e-05.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_SUCDi_f0.0001.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_SUCDi_f0.001.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_SUCDi_f0.01.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_SUCDi_f0.1.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_SUCDi_f1e-05.txt hybrid eps=0.03 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_FRD7_f0.0001.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_FRD7_f0.001.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_FRD7_f0.01.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_FRD7_f0.1.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_FRD7_f1e-05.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_SUCDi_f0.0001.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_SUCDi_f0.001.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_SUCDi_f0.01.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_SUCDi_f0.1.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_SUCDi_f1e-05.txt hybrid eps=0.03 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_FRD7_f0.0001.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_FRD7_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_FRD7_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_FRD7_f0.001.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_FRD7_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_FRD7_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_FRD7_f0.01.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_FRD7_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_FRD7_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_FRD7_f0.1.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_FRD7_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_FRD7_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_FRD7_f1e-05.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_FRD7_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_FRD7_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_SUCDi_f0.0001.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_SUCDi_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_SUCDi_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_SUCDi_f0.001.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_SUCDi_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_SUCDi_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_SUCDi_f0.01.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_SUCDi_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_SUCDi_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_SUCDi_f0.1.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_SUCDi_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_SUCDi_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_SUCDi_f1e-05.txt hybrid eps=0.1 seed=1
+cases_ecoli/ecoli_SUCDi_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_SUCDi_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=1
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_FRD7_f0.0001.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_FRD7_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_FRD7_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_FRD7_f0.001.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_FRD7_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_FRD7_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_FRD7_f0.01.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_FRD7_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_FRD7_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_FRD7_f0.1.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_FRD7_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_FRD7_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_FRD7_f1e-05.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_FRD7_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_FRD7_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_SUCDi_f0.0001.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_SUCDi_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_SUCDi_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_SUCDi_f0.001.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_SUCDi_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_SUCDi_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_SUCDi_f0.01.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_SUCDi_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_SUCDi_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_SUCDi_f0.1.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_SUCDi_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_SUCDi_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_SUCDi_f1e-05.txt hybrid eps=0.1 seed=2
+cases_ecoli/ecoli_SUCDi_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_SUCDi_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=2
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_FRD7_f0.0001.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_FRD7_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_FRD7_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_FRD7_f0.001.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_FRD7_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_FRD7_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_FRD7_f0.01.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_FRD7_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_FRD7_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_FRD7_f0.1.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_FRD7_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_FRD7_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_FRD7_f1e-05.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_FRD7_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_FRD7_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_SUCDi_f0.0001.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_SUCDi_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_SUCDi_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_SUCDi_f0.001.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_SUCDi_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_SUCDi_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_SUCDi_f0.01.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_SUCDi_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_SUCDi_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_SUCDi_f0.1.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_SUCDi_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_SUCDi_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_SUCDi_f1e-05.txt hybrid eps=0.1 seed=3
+cases_ecoli/ecoli_SUCDi_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_SUCDi_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=3
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_FRD7_f0.0001.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_FRD7_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_FRD7_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_FRD7_f0.001.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_FRD7_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_FRD7_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_FRD7_f0.01.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_FRD7_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_FRD7_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_FRD7_f0.1.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_FRD7_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_FRD7_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_FRD7_f1e-05.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_FRD7_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_FRD7_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_SUCDi_f0.0001.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_SUCDi_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_SUCDi_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_SUCDi_f0.001.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_SUCDi_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_SUCDi_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_SUCDi_f0.01.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_SUCDi_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_SUCDi_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_SUCDi_f0.1.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_SUCDi_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_SUCDi_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_SUCDi_f1e-05.txt hybrid eps=0.1 seed=4
+cases_ecoli/ecoli_SUCDi_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_SUCDi_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=4
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_BIOMASS_Ecoli_core_w_GAM_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_FRD7_f0.0001.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_FRD7_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_FRD7_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_FRD7_f0.001.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_FRD7_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_FRD7_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_FRD7_f0.01.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_FRD7_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_FRD7_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_FRD7_f0.1.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_FRD7_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_FRD7_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_FRD7_f1e-05.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_FRD7_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_FRD7_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_SUCDi_f0.0001.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_SUCDi_f0.0001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_SUCDi_f0.0001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_SUCDi_f0.001.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_SUCDi_f0.001.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_SUCDi_f0.001.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_SUCDi_f0.01.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_SUCDi_f0.01.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_SUCDi_f0.01.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_SUCDi_f0.1.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_SUCDi_f0.1.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_SUCDi_f0.1.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_SUCDi_f1e-05.txt hybrid eps=0.1 seed=5
+cases_ecoli/ecoli_SUCDi_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 seed=5
+cases_ecoli/ecoli_SUCDi_f1e-05.sfcase repo sampler=crhmc eps=0.1 cweight=0 seed=5

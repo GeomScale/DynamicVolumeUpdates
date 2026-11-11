@@ -1,0 +1,20 @@
+FAIL rc=-6 cases/simplex_d50_r1e-01.txt naive walk=cg_cdhr eps=0.1 seed=1
+Failed to compute max inscribed ball, trying to use lpsolve
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  volume_cooling_gaussians: failed to compute an inner ball
+
+FAIL rc=-6 cases/simplex_d50_r1e-10.txt naive walk=cg_cdhr eps=0.1 seed=1
+Failed to compute max inscribed ball, trying to use lpsolve
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  volume_cooling_gaussians: failed to compute an inner ball
+
+FAIL rc=-6 cases/simplex_d50_r1e-01.txt naive walk=cg_cdhr eps=0.1 seed=2
+Failed to compute max inscribed ball, trying to use lpsolve
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  volume_cooling_gaussians: failed to compute an inner ball
+
+FAIL rc=-6 cases/simplex_d50_r1e-10.txt naive walk=cg_cdhr eps=0.1 seed=2
+Failed to compute max inscribed ball, trying to use lpsolve
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  volume_cooling_gaussians: failed to compute an inner ball
+

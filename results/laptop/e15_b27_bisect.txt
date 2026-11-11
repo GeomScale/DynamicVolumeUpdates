@@ -1,0 +1,32 @@
+cweight=0 seed=51 r=3.1183e-03
+default seed=52 r=2.8700e-03
+default seed=53 r=2.9608e-03
+default seed=51 r=3.7175e-03
+cweight=0 seed=53 r=2.7600e-03
+cweight=0 seed=52 r=2.5000e-03
+creg=0 seed=52 r=3.2433e-03
+creg=0 seed=51 r=3.6100e-03
+cweight=0 creg=0 seed=51 r=3.4758e-03
+cweight=0 creg=0 seed=52 r=2.5050e-03
+cweight=0 creg=0 seed=53 r=2.8642e-03
+creg=0 seed=53 r=3.6017e-03
+zform cweight=0 seed=62 r=3.0775e-03 tau=21.88293819
+zform cweight=0 seed=61 r=3.0075e-03 tau=16.19049664
+zform default seed=64 r=4.9775e-03 tau=23.51048639
+zform default seed=63 r=5.5425e-03 tau=22.40211753
+sparse cthresh=1e-8 seed=74 r=3.2000e-03 tau=14.98070726
+sparse cthresh=1e-8 seed=72 r=3.3375e-03 tau=19.52413545
+sparse cthresh=1e-8 seed=71 r=2.9967e-03 tau=14.84365971
+sparse cthresh=1e-8 seed=73 r=3.2225e-03 tau=22.55205192
+fixed-Lewis-weights seed=94 r=2.8608e-03 tau=19.08763507
+fixed-Lewis-weights seed=92 r=2.7683e-03 tau=19.29404512
+fixed-Lewis-weights seed=93 r=3.6075e-03 tau=19.55937612
+fixed-Lewis-weights seed=91 r=3.2342e-03 tau=21.99449213
+fixed-Lewis-weights seed=95 r=2.9667e-03 tau=20.59706423
+fixed-Lewis-weights seed=97 r=3.0983e-03 tau=19.59343689
+fixed-Lewis-weights seed=98 r=3.3483e-03 tau=21.54043904
+fixed-Lewis-weights seed=96 r=3.2200e-03 tau=20.55713042
+fixed-Lewis-weights seed=99 r=3.2983e-03 tau=27.71053225
+fixed-Lewis-weights seed=101 r=3.0708e-03 tau=22.86914604
+fixed-Lewis-weights seed=102 r=3.3283e-03 tau=21.32728441
+fixed-Lewis-weights seed=100 r=3.7000e-03 tau=21.13021654

@@ -1,0 +1,4 @@
+cases/cube_e1_d20_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=1
+cases/cube_e1_d20_r1e-10.txt repo sampler=crhmc eps=0.1 seed=1
+cases/cube_e1_d10_r1e-10.txt hybrid sampler=crhmc eps=0.1 seed=1
+cases/cube_e1_d10_r1e-10.txt repo sampler=crhmc eps=0.1 seed=1

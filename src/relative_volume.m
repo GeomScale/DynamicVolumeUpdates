@@ -379,6 +379,7 @@ function [polytope_opts, sampler_opts] = build_opts(params)
     % ---- Sampler options ----
     sampler_opts = base_opts;
     sampler_opts.maxTime = 86400 * 7;     % 1 week (prevent timeout)
+    sampler_opts.startTime = tic;         % Sampler.step() reads opts.startTime, which only sample.m sets
     sampler_opts.maxStep = Inf;           % never stop on step count
     sampler_opts.N = Inf;                 % never stop on ESS
     sampler_opts.simdLen = params.simdLen;

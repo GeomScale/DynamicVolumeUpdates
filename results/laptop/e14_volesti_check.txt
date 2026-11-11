@@ -1,0 +1,28 @@
+cube_diag_d10_r1e-01 s1 [0.811506 s] crhmc check: warmup=450 r=0.097375 tau=9.132676 Rhat=1.000506 eta=0.199540 sec/step=0.000039 accept=0.897883
+cube_diag_d10_r1e-01 s1 cube_diag_d10_r1e-01.txt,crhmccheck,L=20000;box=0,1,10,20,-2.329185775,30,0.81155954,83800,0,9.132675939,0,-2.302585093
+cube_diag_d10_r1e-01 s2 [0.825084 s] crhmc check: warmup=450 r=0.095287 tau=9.798735 Rhat=1.000326 eta=0.200000 sec/step=0.000040 accept=0.891229
+cube_diag_d10_r1e-01 s2 cube_diag_d10_r1e-01.txt,crhmccheck,L=20000;box=0,2,10,20,-2.350856642,30,0.825144825,83800,0,9.798734862,0,-2.302585093
+cube_diag_d10_r1e-01 s3 [0.782834 s] crhmc check: warmup=450 r=0.098712 tau=8.203036 Rhat=1.000086 eta=0.181748 sec/step=0.000038 accept=0.951808
+cube_diag_d10_r1e-01 s3 cube_diag_d10_r1e-01.txt,crhmccheck,L=20000;box=0,3,10,20,-2.315543694,30,0.782895489,83800,0,8.203035788,0,-2.302585093
+cube_diag_d50_r1e-01 s1 [3.53955 s] crhmc check: warmup=466 r=0.093313 tau=11.203305 Rhat=1.000395 eta=0.165267 sec/step=0.000170 accept=0.910019
+cube_diag_d50_r1e-01 s1 cube_diag_d50_r1e-01.txt,crhmccheck,L=20000;box=0,1,50,100,-2.371801204,150,3.53962563,83864,0,11.20330509,0,-2.302585093
+cube_diag_d50_r1e-01 s2 [3.66115 s] crhmc check: warmup=460 r=0.103325 tau=12.065497 Rhat=1.000171 eta=0.165289 sec/step=0.000176 accept=0.910188
+cube_diag_d50_r1e-01 s2 cube_diag_d50_r1e-01.txt,crhmccheck,L=20000;box=0,2,50,100,-2.269875919,150,3.661231987,83840,0,12.06549707,0,-2.302585093
+cube_diag_d50_r1e-01 s3 [3.52201 s] crhmc check: warmup=478 r=0.099500 tau=10.532574 Rhat=1.000143 eta=0.165289 sec/step=0.000169 accept=0.915356
+cube_diag_d50_r1e-01 s3 cube_diag_d50_r1e-01.txt,crhmccheck,L=20000;box=0,3,50,100,-2.307597635,150,3.522096261,83912,0,10.53257406,0,-2.302585093
+simplex_d50_r1e-01 s1 [2.73893 s] crhmc check: warmup=452 r=0.099613 tau=7.332794 Rhat=1.000341 eta=0.200000 sec/step=0.000132 accept=0.936358
+simplex_d50_r1e-01 s1 simplex_d50_r1e-01.txt,crhmccheck,L=20000;box=0,1,50,51,-2.30646762,101,2.739654295,83808,0,7.332793533,0,-2.302585093
+simplex_d50_r1e-01 s2 [2.73523 s] crhmc check: warmup=451 r=0.098312 tau=7.375048 Rhat=1.000035 eta=0.198447 sec/step=0.000132 accept=0.940633
+simplex_d50_r1e-01 s2 simplex_d50_r1e-01.txt,crhmccheck,L=20000;box=0,2,50,51,-2.319604098,101,2.735302672,83804,0,7.37504799,0,-2.302585093
+simplex_d50_r1e-01 s3 [2.78911 s] crhmc check: warmup=453 r=0.102350 tau=7.451552 Rhat=1.000002 eta=0.199778 sec/step=0.000132 accept=0.938888
+simplex_d50_r1e-01 s3 simplex_d50_r1e-01.txt,crhmccheck,L=20000;box=0,3,50,51,-2.279356967,101,2.789188785,83812,0,7.451552361,0,-2.302585093
+simplexill_d50_r1e-01 s1 [36.2908 s] crhmc check: warmup=453 r=0.101025 tau=7.532698 Rhat=1.000063 eta=0.200000 sec/step=0.001732 accept=0.934166
+simplexill_d50_r1e-01 s1 simplexill_d50_r1e-01.txt,crhmccheck,L=20000;box=0,1,50,51,-2.292387268,151,36.29088992,83812,0,7.53269832,0,-2.302585093
+simplexill_d50_r1e-01 s2 [36.3021 s] crhmc check: warmup=454 r=0.099600 tau=7.200966 Rhat=1.000103 eta=0.200000 sec/step=0.001731 accept=0.936998
+simplexill_d50_r1e-01 s2 simplexill_d50_r1e-01.txt,crhmccheck,L=20000;box=0,2,50,51,-2.306593114,151,36.30221601,83816,0,7.200965555,0,-2.302585093
+simplexill_d50_r1e-01 s3 [37.2511 s] crhmc check: warmup=452 r=0.098363 tau=7.359688 Rhat=1.000115 eta=0.198791 sec/step=0.001777 accept=0.941447
+simplexill_d50_r1e-01 s3 simplexill_d50_r1e-01.txt,crhmccheck,L=20000;box=0,3,50,51,-2.319095645,151,37.25120588,83808,0,7.359687939,0,-2.302585093
+cubeill_diag_d100_r1e-01 s1 [800.314 s] crhmc check: warmup=486 r=0.091787 tau=12.261346 Rhat=1.000079 eta=0.150263 sec/step=0.038148 accept=0.931407
+cubeill_diag_d100_r1e-01 s1 cubeill_diag_d100_r1e-01.txt,crhmccheck,L=20000;box=0,1,100,200,-2.388279156,300,800.3140809,83944,0,12.26134596,0,-2.302585093
+cubeill_diag_d100_r1e-01 s2 [807.041 s] crhmc check: warmup=463 r=0.100125 tau=12.241374 Rhat=1.000463 eta=0.150263 sec/step=0.038416 accept=0.930197
+cubeill_diag_d100_r1e-01 s2 cubeill_diag_d100_r1e-01.txt,crhmccheck,L=20000;box=0,2,100,200,-2.301335874,300,807.0414896,83852,0,12.24137362,0,-2.302585093
