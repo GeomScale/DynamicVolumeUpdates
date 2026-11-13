@@ -29,6 +29,6 @@ values of c·x. Since 2026-11-12 `relvol` uses the (n_s+1)-th value itself (exac
 two differ by one order-statistic gap; a 120-run check with the new threshold reproduced the calibration. To
 reproduce these files bit for bit, revert that change in `relvol.cpp` (the splitting and pilot thresholds, commented "until 2026-11-12", and the CRHMC pilot threshold next to them).
 
-Timings: tables with times use `pc/`; the laptop was ~30% slower for the hybrid and had light desktop load. Runs
-still in progress when this snapshot was taken: `laptop/n6_ecoli_all.csv` (partial), `pc/n7_note_d500.csv` (7 of 8),
-`pc/n1b_vertex1000` (not yet written).
+Timings: tables with times use `pc/`; the laptop was ~30% slower for the hybrid and had light desktop load. Not
+complete in this snapshot: `laptop/n6_ecoli_all.csv` (partial, still running) and `n1b_vertex1000` (the hybrid on the
+d = 1000 vertex cut, stopped before any seed finished; no file yet).

@@ -35,6 +35,7 @@ digits. ρ is affine invariant, so the ill-conditioned images (κ = 10⁴) keep 
 | `cases_fixedgeom/` | `make_cases_fixedgeom.py` | fixed relative depth for every d = 10…1000: facet translations of the cube and the simplex (λ = 10⁻³, 10⁻⁶), vertex cuts of the cube (λ = 0.45, 0.4, where log(1/ρ) = Θ(d)) |
 | `cases_xrho/` | `make_cases_xrho.py` | ρ = 10⁻³⁰, 10⁻⁶⁰, 10⁻¹⁰⁰, d = 50, 100, 200 |
 | `cases_ecoli/`, `cases_ecoli_all/` | `make_ecoli.py [--all]` | e_coli_core knockdowns v_r ≤ lo_r + λ(hi_r − lo_r), λ = 10⁻¹…10⁻⁵. Without `--all`: biomass, SUCDi, FRD7. With `--all`: all 87 reactions with a non-zero FVA range. Inputs are in `../data/`. Writes `.txt` (24-dimensional full-dimensional form, billiard walk) and `.sfcase` (sparse form, CRHMC) |
+| `cases_metabolic/` | `make_metabolic.py PREFIX cases_metabolic [--json MODEL.json]` | knockdowns v_j ≤ lo_j + λ(hi_j − lo_j), λ = 10⁻¹, 10⁻³, 10⁻⁵, of the objective (if named and not fixed) and 10 random reactions (seed 1) of e_coli_core (d = 24), iAT_PLT_636 (289), RECON1 (931), Recon2 (2430). Input: `relvol/tools/simplify_export` output (volesti PR #520) in `../data/models/`. Writes one shared, centred polytope per model (`<model>.y.poly`), `.txt` cases with a numeric c0 (run with `ellround=0 lp=0 preround=3`) and `.sfcase` files for the CRHMC check. Models: `research_G_standard_form/models/` of the workspace |
 
 ## Index: paper → experiment
 
@@ -60,6 +61,7 @@ timings use `pc/`; accuracy replicates on both machines.
 | Bodies without exact answers | `e5_nonexact` | laptop |
 | Extreme ρ | `n3_xrho` | PC |
 | Application: e_coli_core knockdowns | `e15_ecoli` (3 reactions; CRHMC weighted), `e15b_ecoli_noweight` and `pA5_ecoli` (the same with CRHMC unweighted, `cweight=0`); `n6_ecoli_all` (87 reactions, unweighted) | laptop, PC |
+| Application: genome-scale models (cost against d) | `m1_metabolic` (hybrid, billiard walk, 3 seeds), `m2_metabolic_crhmc` (CRHMC on the sparse forms, independent check); on the PC run staged by `run_after_v2_pc.sh` + `filter_jobs.py` (by lambda; Recon2 one seed; m2 only where log rho >= -30) | PC |
 
 `e12_skipped.txt`, `e13_skipped.txt`: jobs dropped on purpose (time budget; CRHMC on the 10⁻¹⁰ slab times out).
 

@@ -4,7 +4,8 @@
 // which leaves rho unchanged because rho is affine invariant):
 //   split  - adaptive multilevel splitting (subset simulation): N points from P_i, next threshold = empirical
 //            p0-quantile of c.x, seeds = points below it, chains from the seeds repopulate P_{i+1}; the walk at each
-//            level runs in coordinates whitened by the sample covariance of the previous level. rho^ = p0^(k) * frac.
+//            level runs in coordinates whitened by the sample covariance of the previous level.
+//            rho^ = (ns/N)^(k) * frac, ns = p0 N.
 //   note   - the algorithm of Dynamic_Volume_Updating.pdf (Algorithm 1) with our billiard walk in place of CRHMC:
 //            per level a nu*N sample of the current body, binary search for t with the U-/L-tests (r, delta, alpha,
 //            nu, N = 0.1, 0.05, 0.10, 10, 125), samples reused across the probes of one search (the literal
@@ -23,7 +24,10 @@
 // Usage: relvol <case file> <method> [key=value ...]          (see README.md in this directory for every key)
 //   common : seed (1), k (walk steps per recorded point, 1), burn (100), verbose (0)
 //   split  : N (1000), p0 (0.1)            direct: N, k          naive: eps, walk (abw|bw|cg_cdhr|cg_ball), round (1)
-//   hybrid : eps (0.1), Np (500), kp (3), chains (4), Rmax (1.05), Lmax (1e8 steps), target (rhat|pilot)
+//   hybrid : eps (0.1), Np (500), kp (3), chains (4), Rmax (1.05), Lmax (1e8 steps), target (rhat|pilot),
+//            preround (0: rounds of sample-and-whiten before the pilot)
+//   common (billiard methods): ellround (1; 0 = no volesti rounding, origin must be interior), lp (1; 0 = no LPs,
+//            numeric c0 required)
 //   note   : eps (0.1), W ('note' = 4 d^2 + 500, or a number), Wcap (100)
 //   repo   : eps, chains (8), prefill (1), Wrepo (0 = the repository's rule), dimfac (1)
 //   sampler=crhmc (hybrid, repo, crhmccheck; volesti CRHMC): kp (10), hburn (5000 steps after warm-up), cburn,
@@ -34,6 +38,8 @@
 // Case file: text, '#' comment lines allowed:
 //   d m / A (m rows) / b / c / c0spec / log_rho_exact ('nan' if unknown)
 //   c0spec is a number, or 'frac:lambda' meaning c0 = t_lo + lambda (t_hi - t_lo).
+//   Shared polytope: 'poly:<file>' in place of 'd m / A / b', where <file> (relative to the case file's directory
+//   unless absolute) holds 'd m / A / b' with the same '#' comments; then c / c0spec / log_rho_exact as above.
 
 #include <algorithm>
 #include <chrono>
@@ -70,6 +76,7 @@ using Clock = std::chrono::steady_clock;
 #include "crhmc_chains.hpp"
 
 static bool g_target_pilot = false;   // hybrid: stopping target from the pilot ratio (bias fix, design section)
+static int g_preround = 0;            // hybrid: rounds of sample-and-whiten on P before the pilot (preround=R)
 
 static double seconds_since(Clock::time_point t0) {
   return std::chrono::duration<double>(Clock::now() - t0).count();
@@ -92,22 +99,46 @@ struct Case {
   double log_rho_exact = std::numeric_limits<double>::quiet_NaN();
 };
 
-static bool read_case(std::string const& file, Case& cs) {
+static bool read_uncommented(std::string const& file, std::stringstream& body) {
   std::ifstream in(file);
   if (!in) return false;
-  std::stringstream body;
   std::string line;
   while (std::getline(in, line)) {
     if (!line.empty() && line[0] == '#') continue;
     body << line << '\n';
   }
-  if (!(body >> cs.d >> cs.m)) return false;
+  return true;
+}
+
+static bool read_case(std::string const& file, Case& cs) {
+  std::stringstream body;
+  if (!read_uncommented(file, body)) return false;
+  // 'poly:<file>': d m / A / b come from a shared polytope file
+  std::stringstream polybody;
+  std::istream* pin = &body;
+  if (body >> std::ws && body.peek() == 'p') {
+    std::string ref;
+    body >> ref;
+    if (ref.rfind("poly:", 0) != 0) return false;
+    std::string pf = ref.substr(5);
+    if (!pf.empty() && pf[0] != '/') {
+      auto slash = file.find_last_of('/');
+      if (slash != std::string::npos) pf = file.substr(0, slash + 1) + pf;
+    }
+    if (!read_uncommented(pf, polybody)) {
+      std::cerr << "cannot read polytope " << pf << "\n";
+      return false;
+    }
+    pin = &polybody;
+  }
+  if (!(*pin >> cs.d >> cs.m)) return false;
   cs.A.resize(cs.m, cs.d);
   cs.b.resize(cs.m);
   cs.c.resize(cs.d);
   for (int i = 0; i < cs.m; ++i)
-    for (int j = 0; j < cs.d; ++j) body >> cs.A(i, j);
-  for (int i = 0; i < cs.m; ++i) body >> cs.b(i);
+    for (int j = 0; j < cs.d; ++j) *pin >> cs.A(i, j);
+  for (int i = 0; i < cs.m; ++i) *pin >> cs.b(i);
+  if (!*pin) return false;
   for (int j = 0; j < cs.d; ++j) body >> cs.c(j);
   std::string ex;
   body >> cs.c0spec >> ex;
@@ -362,6 +393,10 @@ static Result run_split(Rounded const& R, int N, double p0, int k, int burn, std
     // threshold = the (ns+1)-th smallest z: given it, the ns points below are i.i.d. uniform on the next body
     // (order statistics), so the seeds are exact starts (until 2026-11-12: midpoint of the ns-th and (ns+1)-th)
     NT t = std::max(R.t0, z[idx[ns]]);
+    // level factor ns/N: with the threshold at the (ns+1)-th order statistic this is the generalized AMS estimator,
+    // unbiased in the idealised model (Brehier, Gazeau, Goudenege, Lelievre, Rousset 2016) although each factor
+    // alone is not (E F(z_(ns+1)) = (ns+1)/(N+1)): the number of levels is random. Checked 2026-11-12: the
+    // per-level Beta mean (ns+1)/(N+1) instead (v2b) was biased by +8.7% at rho = 1e-10 (1600 runs), ns/N by -0.1%.
     log_rho += std::log(double(ns) / pts.size());
     stage("split level " + std::to_string(level) + " t=" + std::to_string(t) + " refl=" +
           std::to_string(res.cost.reflections) + " fail=" + std::to_string(res.cost.failures));
@@ -740,6 +775,13 @@ static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0
   std::vector<Level> lev;
   Coords C{R.A, R.b, R.c, 0};
   NT t_body = INF;
+  // optional rounding by sampling (for ellround=0): Np points of P from the current origin, then whiten; the sample
+  // mean becomes the new origin (interior). Same mechanism as the per-level whitening; rho is affine invariant.
+  for (int q = 0; q < g_preround; ++q) {
+    std::vector<VT> pr = repopulate(cut_body(C, INF), {VT::Zero(d)}, Np, kp, burn, rng, res.cost);
+    C = whiten(C, pr);
+    stage("preround " + std::to_string(q + 1) + " steps=" + std::to_string(res.cost.steps));
+  }
   std::vector<VT> pts = repopulate(cut_body(C, INF), {VT::Zero(d)}, Np, kp, burn, rng, res.cost);
   int ns = std::max(1, int(std::lround(p0 * Np)));
   for (int level = 0; level < 2000; ++level) {
@@ -1189,9 +1231,16 @@ int main(int argc, char** argv) {
     int r;
     std::string c0s;
     in >> sfp >> fvap >> r >> c0s;
+    if (!sfp.empty() && sfp[0] != '/') {   // relative to the .sfcase file's directory
+      auto slash = file.find_last_of('/');
+      if (slash != std::string::npos) sfp = file.substr(0, slash + 1) + sfp;
+    }
     std::ifstream sf(sfp);
-    int mm, nn, nnz;
-    sf >> mm >> nn >> nnz;
+    int mm = 0, nn = 0, nnz = 0;
+    if (!in || !(sf >> mm >> nn >> nnz) || r < 0 || r >= nn) {
+      std::cerr << "cannot read " << file << " (model " << sfp << ", reaction " << r << ")\n";
+      return 2;
+    }
     std::vector<Eigen::Triplet<NT>> trip;
     for (int k2 = 0; k2 < nnz; ++k2) { int i, j; NT v; sf >> i >> j >> v; trip.emplace_back(i - 1, j - 1, v); }
     sfP.Aeq.resize(mm, nn);
@@ -1279,23 +1328,45 @@ int main(int argc, char** argv) {
 
   // threshold
   // volesti max-inscribed-ellipsoid rounding, x = T y + shift; shared by the sampling methods, and the LPs for
-  // t_lo / t_hi are solved on the rounded polytope (lp_solve stalls on the ill-conditioned originals)
-  Hpoly P(cs.d, cs.A, cs.b);
-  auto ib = P.ComputeInnerBall();
-  stage("inner ball r=" + std::to_string(ib.second));
-  if (ib.second < 0) {
-    std::cerr << "no inner ball\n";
-    return 3;
-  }
-  auto rnd = inscribed_ellipsoid_rounding<MT, VT, NT>(P, ib.first);
-  stage("rounded");
+  // t_lo / t_hi are solved on the rounded polytope (lp_solve stalls on the ill-conditioned originals).
+  // ellround=0 skips the rounding (the origin must be strictly interior; use preround=R with hybrid instead), and
+  // lp=0 skips the two LPs (c0 must be numeric and strictly between t_lo and t_hi): for large metabolic models, whose
+  // case files carry a precomputed c0 (experiments/generators/make_metabolic.py).
+  bool ellround = get("ellround", "1") == "1", use_lp = get("lp", "1") == "1";
   Rounded R;
-  R.A = P.get_mat();
-  R.b = P.get_vec();
-  R.c = std::get<0>(rnd).transpose() * cs.c;
-  NT cshift = cs.c.dot(std::get<1>(rnd));
-  double t_lo = lp_opt(R.A, R.b, R.c, false) + cshift, t_hi = lp_opt(R.A, R.b, R.c, true) + cshift;
-  stage("LP done t_lo=" + std::to_string(t_lo) + " t_hi=" + std::to_string(t_hi));
+  NT cshift = 0;
+  if (ellround) {
+    Hpoly P(cs.d, cs.A, cs.b);
+    auto ib = P.ComputeInnerBall();
+    stage("inner ball r=" + std::to_string(ib.second));
+    if (ib.second < 0) {
+      std::cerr << "no inner ball\n";
+      return 3;
+    }
+    auto rnd = inscribed_ellipsoid_rounding<MT, VT, NT>(P, ib.first);
+    stage("rounded");
+    R.A = P.get_mat();
+    R.b = P.get_vec();
+    R.c = std::get<0>(rnd).transpose() * cs.c;
+    cshift = cs.c.dot(std::get<1>(rnd));
+  } else {
+    if (!(cs.b.minCoeff() > 0)) {
+      std::cerr << "ellround=0 needs the origin strictly inside (b > 0)\n";
+      return 3;
+    }
+    R.A = cs.A;
+    R.b = cs.b;
+    R.c = cs.c;
+  }
+  double t_lo = -std::numeric_limits<double>::infinity(), t_hi = std::numeric_limits<double>::infinity();
+  if (use_lp) {
+    t_lo = lp_opt(R.A, R.b, R.c, false) + cshift;
+    t_hi = lp_opt(R.A, R.b, R.c, true) + cshift;
+    stage("LP done t_lo=" + std::to_string(t_lo) + " t_hi=" + std::to_string(t_hi));
+  } else if (cs.c0spec.rfind("frac:", 0) == 0) {
+    std::cerr << "lp=0 needs a numeric c0\n";
+    return 2;
+  }
   double c0;
   if (cs.c0spec.rfind("frac:", 0) == 0)
     c0 = t_lo + std::stod(cs.c0spec.substr(5)) * (t_hi - t_lo);
@@ -1350,7 +1421,10 @@ int main(int argc, char** argv) {
       double Rmax = std::stod(get("Rmax", "1.05"));
       long Lmax = std::stol(get("Lmax", "100000000"));
       g_target_pilot = get("target", "rhat") == "pilot";
-      ps << "eps=" << eps << ";Np=" << Np << ";kp=" << kp << ";chains=" << nch << (g_target_pilot ? ";target=pilot" : "");
+      g_preround = std::stoi(get("preround", "0"));
+      ps << "eps=" << eps << ";Np=" << Np << ";kp=" << kp << ";chains=" << nch << (g_target_pilot ? ";target=pilot" : "")
+         << (g_preround ? ";preround=" + std::to_string(g_preround) : "") << (ellround ? "" : ";ellround=0")
+         << (use_lp ? "" : ";lp=0");
       res = run_hybrid(R, eps, Np, kp, p0, nch, Rmax, Lmax, burn, rng);
     } else if (method == "repo") {
       int nch = std::stoi(get("chains", "8"));

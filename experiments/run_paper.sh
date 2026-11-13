@@ -48,13 +48,30 @@ spec() {
     n4_calib_d500)       echo "pc/n4_calib_d500.txt 10800" ;;
     n5_naive_cg)         echo "pc/n5_naive_cg.txt 10800" ;;
     n7_note_d500)        echo "pc/n7_note_d500.txt 36000" ;;
+    # v2: current code (order-statistic threshold), hybrid with target=pilot (2026-11-12, benchmark PC)
+    v2_calib)            echo "pc/v2_calib.txt 7200" ;;
+    v2_split)            echo "pc/v2_split.txt 3600" ;;
+    v2_xrho)             echo "pc/v2_xrho.txt 10800" ;;
+    v2_d500)             echo "pc/v2_d500.txt 10800" ;;
+    v2_ecoli)            echo "pc/v2_ecoli.txt 3600" ;;
+    v2_p0sweep)          echo "pc/v2_p0sweep.txt 10800" ;;
+    v2_fixedgeom)        echo "pc/v2_fixedgeom.txt 10800" ;;
+    v2_d1000)            echo "pc/v2_d1000.txt 10800" ;;
+    v2_vertex1000)       echo "pc/v2_vertex1000.txt 43200" ;;
+    # v2b: split level factor (ns+1)/(N+1) (2026-11-12)
+    v2b_split)           echo "pc/v2b_split.txt 3600" ;;
+    v2b_xrho)            echo "pc/v2b_xrho.txt 10800" ;;
+    # metabolic models (PR #520 forms; cases_metabolic/ from generators/make_metabolic.py), 2026-11-12
+    m1_metabolic)        echo "pc/m1_metabolic.txt 14400" ;;
+    m2_metabolic_crhmc)  echo "pc/m2_metabolic_crhmc.txt 14400" ;;
     *) return 1 ;;
   esac
 }
 ALL="e1_split e2_naive e3_note e4_direct e5_nonexact e6_ksens e7_heavy e8_extra e9_note_d200 e10_hybrid e11_repo_cpp
 e11b_repo_cpp_eps e13_crhmc_cpp e13c_noweight e13e_burn e13f_hburn e15_ecoli e15b_ecoli_noweight n2_biasfix n6_ecoli_all
 abwbug pA1_hybrid pA2_split pA3_note pA4_crhmc pA5_ecoli pA6_naive pB1_d500 pB2_d1000 n1_fixedgeom n1b_vertex1000 n3_xrho
-n4_calib_d500 n5_naive_cg n7_note_d500"
+n4_calib_d500 n5_naive_cg n7_note_d500
+v2_calib v2_split v2_xrho v2_d500 v2_ecoli v2_p0sweep v2_fixedgeom v2_d1000 v2_vertex1000 v2b_split v2b_xrho m1_metabolic m2_metabolic_crhmc"
 
 if [ "$1" = list ] || [ $# -eq 0 ]; then
   for e in $ALL; do set -- $(spec $e); printf "%-20s timeout %6s s  %s\n" "$e" "$2" "$1"; done

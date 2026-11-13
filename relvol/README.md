@@ -29,6 +29,23 @@ cmake -S relvol -B build_b27 -DRELVOL_OVERRIDE=relvol/overrides/crhmc_fixed_weig
 cmake -S relvol -B build_abw -DRELVOL_OVERRIDE=relvol/overrides/abw_fix               # accelerated billiard walk fix
 ```
 
+### Preprocessing large metabolic models: `tools/simplify_export`
+
+`tools/simplify_export.cpp` writes the full-dimensional form of a `.sf` model with volesti PR #520 (`simplify()`:
+pinned variables, fixed dimensions by LP, dependent rows, redundant inequalities by Clarkson's method; then
+`transform()`): `OUT.poly` (relvol polytope), `OUT.N.npy` and `OUT.shift.npy` (v = N z + shift), `OUT.z0.npy` (an
+interior point) and `OUT.info`. The polytope is the model's flux polytope itself. It needs a volesti checkout that
+contains the PR, SuiteSparse and LAPACK:
+
+```sh
+cmake -S relvol/tools -B build_tools -DVOLESTI_PR520=<volesti with PR #520> && cmake --build build_tools
+build_tools/simplify_export data/models/RECON1.sf data/models/RECON1
+```
+
+On the benchmark PC (one E-core): e_coli_core d = 24 (36 facets) in 0.2 s, iAT_PLT_636 289 (593) in 7 s, RECON1
+931 (2151) in 135 s, Recon2 2430 (9269) in 16 min. `experiments/generators/make_metabolic.py` turns the output into
+case files.
+
 ## Run
 
 ```sh
@@ -54,6 +71,11 @@ It prints one CSV line (with `verbose=1`, stage messages go to stderr):
 ### Methods and keys (defaults in parentheses)
 
 - **common:** `seed` (1), `k` walk steps per recorded point (1), `burn` (100), `verbose` (0).
+- **setup (billiard methods):** `ellround` (1): volesti's max-inscribed-ellipsoid rounding of P; `ellround=0` skips
+  it and starts at the origin, which must be strictly inside (b > 0). `lp` (1): the two LPs for t_lo, t_hi;
+  `lp=0` skips them and needs a numeric c0 strictly inside (t_lo, t_hi). Both are for large models whose case files
+  carry a precomputed, centred polytope and c0 (`make_metabolic.py`); there, max-ellipsoid rounding is slow or poor
+  (register B26) and the dense LPs cost O(m d²) per Newton step.
 - **`hybrid`**, the paper's method:
   - Pass 1 is a splitting pilot with `Np` points per level (500; use ≥ 2d) and `kp` steps per point (3). It fixes
     the thresholds (empirical p₀ = 0.1 quantiles) and gives stationary points of every body.
@@ -62,6 +84,8 @@ It prints one CSV line (with `verbose=1`, stage messages go to stderr):
   - `Lmax` caps the steps (10⁸).
   - `target=pilot` evaluates r at the pilot's ratio instead of the running estimate. This removes the small upward
     bias at ε = 0.3 (paper, calibration section).
+  - `preround` (0): rounds of sample-and-whiten on P before the pilot (Np points, kp steps apart, then whiten; the
+    same mechanism as the per-level whitening). Use with `ellround=0`; 3 rounds sufficed up to d = 931.
 - **`split`:** `N` points per level (1000), `p0` (0.1), `k` (the paper uses 3).
 - **`note`:** the note's algorithm.
   - Thresholds come from a binary search with U/L t-tests (r, δ, α, ν, N = 0.1, 0.05, 0.10, 10, 125), reusing one
@@ -95,6 +119,11 @@ It prints one CSV line (with `verbose=1`, stage messages go to stderr):
     c0           (a number, or frac:λ meaning c0 = t_lo + λ (t_hi − t_lo), t_lo/t_hi = min/max of c·x over P)
     log_rho_exact  (or nan)
 
-`*.sfcase` (CRHMC on the sparse metabolic form): four lines, i.e. the path of a `.sf` model, the path of its `.fva`
-file, the 0-based reaction index r, and c0; the cut is v_r ≤ c0. A `.sf` file is `m n nnz`, then nnz triplets
+Shared polytope: a case file may start with `poly:<file>` in place of `d m / A / b`; `<file>` (relative to the case
+file's directory unless absolute) holds `d m / A / b`. Then `c / c0 / log_rho_exact` as above. Many cuts of one large
+polytope then share one file.
+
+`*.sfcase` (CRHMC on the sparse metabolic form): four lines, i.e. the path of a `.sf` model (relative to the
+`.sfcase` file's directory unless absolute), a second path (unused; older files hold the `.fva` file there), the
+0-based reaction index r, and c0; the cut is v_r ≤ c0. A `.sf` file is `m n nnz`, then nnz triplets
 `i j value` (1-based) of S, then n lines `lb ub`. `experiments/generators/` writes both kinds.
