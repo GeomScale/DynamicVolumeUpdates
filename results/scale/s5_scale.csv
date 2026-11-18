@@ -1,0 +1,4 @@
+RECON1_ARGt4_f1e-05.txt,hybrid,eps=0.1;Np=4000;kp=3;chains=4;target=pilot;preround=6;ellround=0;lp=0,11,931,2151,-8.837213025,4,1214.585763,136732,84649256,16032,0,nan
+RECON1_ARGt4_f1e-05.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,11,3741,2766,-8.723923801,4,3463.957954,1364740,0,537024,0,nan
+RECON1_x4_ARGt4_f1e-05.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,1,14964,11064,-8.583665933,5,18377.72709,1715424,0,679156,0,nan
+RECON1_x16_ARGt4_f0.001.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,1,59856,44256,-4.14867978,2,25309.85572,592872,0,177496,0,nan

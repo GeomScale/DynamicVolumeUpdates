@@ -1,0 +1,4 @@
+cube_diag_d1000_r1e-06.txt,naive,eps=0.1;walk=abw;round=1;logdet=1,1,1000,2000,-14.55253258,2,20955.65924,0,0,693.9744246,0,-13.81551056
+RECON1_ARGt4_f0.001.txt,naive,eps=0.1;walk=abw;round=1;logdet=1,1,931,2151,-3.938630111,2,30562.88944,0,0,2339.030687,0,nan
+RECON1_ARGt4_f0.001.txt,naive,eps=0.1;walk=abw;round=1;logdet=1,2,931,2151,-3.987916438,2,24015.6462,0,0,2339.777023,0,nan
+cube_diag_d1000_r1e-06.txt,naive,eps=0.1;walk=abw;round=1;logdet=1,2,1000,2000,-14.48919064,2,16766.21492,0,0,694.6054992,0,-13.81551056

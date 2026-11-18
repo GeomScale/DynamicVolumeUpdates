@@ -1,0 +1,3 @@
+cases_fixedgeom/vertexcube_l0.4_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.4_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.4_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=3

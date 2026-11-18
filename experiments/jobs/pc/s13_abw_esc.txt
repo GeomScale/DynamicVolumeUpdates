@@ -1,0 +1,8 @@
+# s13 = A2 (2026-11-17, agreed with vissarion): count ABW escapes (step end point outside the body) and reflection-cap
+# hits in CB on the cube, same jobs/seeds as s8/s11/s12, binary ../build_abwfix_esc (override abw_esc = B13 + B15
+# fixes + read-only counter; stderr line "abw_esc m=<facets> steps= escapes= rho_cap="). Results must be identical to
+# s12; times are not comparable (an O(md) is_in per step). 0 escapes => the vol(P) error is CB's own (N15).
+cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+cases_big1000/cube_diag_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1

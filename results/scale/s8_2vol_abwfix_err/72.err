@@ -1,0 +1,5 @@
+cases_xrho/cube_diag_d200_r1e-30.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+[0.0413666 s] rounding: log round_val = -0.000089, log|det T| = -0.000089
+[14.1149 s] vol(P) done: log vol(P) = 138.607924
+[14.4625 s] rounding: log round_val = -123.675942, log|det T| = -123.675942
+[49.7458 s] log vol(P) = 138.607924, log vol(P cap H) = 69.674150

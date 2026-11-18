@@ -1,0 +1,11 @@
+# s4 (2026-11-14): RECON1 block products with corrected files (s1's were malformed: numpy-2 reprs) and a long CRHMC
+# burn-in (default 5000 biased RECON1 by about -0.3 in log rho; hburn 50000 agrees with the billiard, s3). Reference:
+# RECON1 ARGt4 lambda 1e-3, billiard 5 runs -4.01 +- 0.05 (SE), CRHMC hburn 50000 -3.96/-4.21. Plus the two-volume
+# RECON1 pilot with log|det T| by LU (the s1-era pilot overflowed).
+cases_scale/RECON1_x16_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=200000 seed=1 verbose=1
+cases_metabolic/RECON1_ARGt4_f0.001.txt naive eps=0.1 walk=bw logdet=1 seed=1 verbose=1
+cases_scale/RECON1_x4_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=200000 seed=1 verbose=1
+cases_scale/RECON1_x4_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=1 verbose=1
+cases_scale/RECON1_x2_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=1 verbose=1
+cases_scale/RECON1_x2_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=2 verbose=1
+cases_scale/RECON1_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=13 verbose=1

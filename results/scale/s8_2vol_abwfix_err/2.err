@@ -1,0 +1,5 @@
+cases_iatk/iAT_PLT_636_x2_BHMT_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+[62.6691 s] rounding: log round_val = inf, log|det T| = 957.239277
+[2354.05 s] vol(P) done: log vol(P) = 1494.599482
+[2453.64 s] rounding: log round_val = inf, log|det T| = 945.969040
+[4742.36 s] log vol(P) = 1494.599482, log vol(P cap H) = 1482.889734

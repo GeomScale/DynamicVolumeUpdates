@@ -1,0 +1,10 @@
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=3 Np=600 seed=22 verbose=1
+[0.413022 s] preround 1 steps=1900
+[1.31794 s] preround 2 steps=3800
+[2.23808 s] preround 3 steps=5700
+[6.32663 s] hybrid pilot: 5 ratios, eps_i=0.013416
+[53.5111 s] hybrid level 0 r=0.112980 L/chain=26748 ess=53201.285846 Rhat=1.000021
+[81.4955 s] hybrid level 1 r=0.093709 L/chain=15919 ess=56819.116055 Rhat=0.999985
+[117.567 s] hybrid level 2 r=0.093801 L/chain=20698 ess=56946.289404 Rhat=1.000015
+[150.933 s] hybrid level 3 r=0.096753 L/chain=19343 ess=52967.225306 Rhat=0.999980
+[185.299 s] hybrid level 4 r=0.098738 L/chain=19886 ess=48084.946161 Rhat=1.000057

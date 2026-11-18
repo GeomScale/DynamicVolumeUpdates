@@ -1,0 +1,2 @@
+cases_scale/RECON1_ARGt4_f0.1.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+[73.8556 s] hybrid-crhmc level 0 r=0.852500 L/chain=400 ess=325.409044 tau=4.916889 Rhat=1.020339 eta=0.181818

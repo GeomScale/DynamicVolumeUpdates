@@ -1,0 +1,12 @@
+cases_metabolic/RECON1_ARGt4_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=6 Np=4000 seed=11 verbose=1
+[67.5852 s] preround 1 steps=12100
+[184.365 s] preround 2 steps=24200
+[297.094 s] preround 3 steps=36300
+[408.812 s] preround 4 steps=48400
+[520.392 s] preround 5 steps=60500
+[631.046 s] preround 6 steps=72600
+[1073.65 s] hybrid pilot: 4 ratios, eps_i=0.050000
+[1123.03 s] hybrid level 0 r=0.096591 L/chain=1408 ess=4118.613751 Rhat=0.999853
+[1158.01 s] hybrid level 1 r=0.101750 L/chain=1000 ess=3923.384816 Rhat=1.000684
+[1193.82 s] hybrid level 2 r=0.085250 L/chain=1000 ess=3750.391599 Rhat=1.000134
+[1214.58 s] hybrid level 3 r=0.173333 L/chain=600 ess=1977.495614 Rhat=1.000013

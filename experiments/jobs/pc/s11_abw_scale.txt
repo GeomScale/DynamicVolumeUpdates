@@ -1,0 +1,10 @@
+# s11 (2026-11-17): the strongest two-volume baseline (volesti CB + AcceleratedBilliardWalk with the B13 fix; run with
+# RELVOL_BIN=../build_abwfix/relvol) at the sizes where the plain billiard did not finish: cube_diag d1000 rho 1e-6
+# (BW > 8 h; ours 1105 s), RECON1 d931 (BW > 12 h, the 48 h run still going at 30 h; ours 750-1400 s) and the dense
+# RECON1 x2 product d1862 (ours CRHMC 2970 s). Replaces s8_2vol_bw (plain BW is ~5x slower than fixed ABW: superseded).
+# Settings agreed with vissarion 2026-11-17: B13-fixed ABW, eps 0.1 per volume, walk length 1, 48 h cap. Started on cores 0,8 (one seed per case first).
+cases_metabolic/RECON1_ARGt4_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+cases_big1000/cube_diag_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+cases_r1k/RECON1_x2_ARGt4_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+cases_metabolic/RECON1_ARGt4_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+cases_big1000/cube_diag_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1

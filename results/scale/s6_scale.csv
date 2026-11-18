@@ -1,0 +1,7 @@
+iAT_PLT_636_BHMT_f0.001.txt,naive,eps=0.1;walk=bw;round=1,3,289,593,-11.80562009,2,786.56311,0,0,746.7864501,0,nan
+iAT_PLT_636_BHMT_f0.001.txt,naive,eps=0.1;walk=bw;round=1,2,289,593,-11.13695434,2,825.7714754,0,0,746.6593047,0,nan
+RECON1_ARGt4_f1e-05.txt,hybrid,eps=0.1;Np=4000;kp=3;chains=4;target=pilot;preround=6;ellround=0;lp=0,12,931,2151,-8.883555118,4,1019.062508,135900,84095367,15200,0,nan
+RECON1_ARGt4_f1e-05.txt,hybrid,eps=0.1;Np=4000;kp=3;chains=4;target=pilot;preround=6;ellround=0;lp=0,13,931,2151,-8.626119673,4,1041.125414,139172,86225893,18472,0,nan
+RECON1_ARGt4_f1e-05.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,12,3741,2766,-8.695007647,4,2719.833046,1238816,0,411140,0,nan
+RECON1_x2_ARGt4_f1e-05.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,1,7482,5532,-8.607479556,4,5616.05899,1291784,0,463580,0,nan
+RECON1_x4_ARGt4_f1e-05.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,2,14964,11064,-8.389154356,4,12023.98871,1404036,0,575212,0,nan

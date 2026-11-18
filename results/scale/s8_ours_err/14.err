@@ -1,0 +1,19 @@
+cases_iatk/iAT_PLT_636_x4_O2tm_f0.1.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=2400 seed=3 verbose=1
+[53.2516 s] preround 1 steps=7300
+[157.451 s] preround 2 steps=14600
+[258.413 s] preround 3 steps=21900
+[1613.97 s] hybrid pilot: 14 ratios, eps_i=0.026726
+[2014.86 s] hybrid level 0 r=0.101738 L/chain=7593 ess=13819.583163 Rhat=0.999955
+[2358.86 s] hybrid level 1 r=0.112005 L/chain=6464 ess=14794.889071 Rhat=1.000179
+[2734.07 s] hybrid level 2 r=0.111115 L/chain=7040 ess=13604.951841 Rhat=1.000029
+[3147.06 s] hybrid level 3 r=0.092491 L/chain=7744 ess=13225.633744 Rhat=0.999972
+[3552.31 s] hybrid level 4 r=0.107692 L/chain=7612 ess=13102.880614 Rhat=1.000211
+[4086.05 s] hybrid level 5 r=0.097120 L/chain=10016 ess=13514.688597 Rhat=1.000033
+[4611.76 s] hybrid level 6 r=0.110988 L/chain=9902 ess=14325.641197 Rhat=1.000138
+[5106.34 s] hybrid level 7 r=0.094837 L/chain=9258 ess=13294.223895 Rhat=1.000011
+[5648.44 s] hybrid level 8 r=0.095970 L/chain=10123 ess=13715.330493 Rhat=0.999968
+[6160.17 s] hybrid level 9 r=0.104471 L/chain=9505 ess=12726.180672 Rhat=1.000222
+[6844.35 s] hybrid level 10 r=0.112545 L/chain=12615 ess=14192.018357 Rhat=1.000105
+[7491.2 s] hybrid level 11 r=0.099636 L/chain=11818 ess=13512.685250 Rhat=1.000097
+[8099.49 s] hybrid level 12 r=0.105858 L/chain=11062 ess=13458.991711 Rhat=1.000029
+[8240.24 s] hybrid level 13 r=0.304818 L/chain=2522 ess=3149.582236 Rhat=1.000003

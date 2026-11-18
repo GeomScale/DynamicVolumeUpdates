@@ -1,0 +1,48 @@
+--- ../../volesti/include/random_walks/uniform_accelerated_billiard_walk.hpp	2026-11-11 23:51:57.269477088 +0200
++++ abw_esc/random_walks/uniform_accelerated_billiard_walk.hpp	2026-11-17 22:49:30.050622762 +0200
+@@ -17,6 +17,29 @@
+ #include "sampling/sphere.hpp"
+ #include <Eigen/Eigen>
+ #include "random_walks/accelerated_billiard_walk_utils.hpp"
++#include <cstdio>
++#include <map>
++
++// Diagnostic (relvol s12/A2, 2026-11-17; not for upstream): after every ABW step, count steps whose end point is
++// outside the body (is_in == 0) and steps that hit the reflection cap _rho. Keyed by num_of_hyperplanes(), so the
++// two bodies of a two-volume run are reported separately. Reads only: the random stream and the samples are unchanged.
++namespace abw_esc {
++struct Counts { long steps = 0, escapes = 0, capped = 0; };
++inline std::map<int, Counts> table;   // defined before reporter: destroyed after it
++struct Reporter {
++  ~Reporter() {
++    for (auto const& [m, c] : table)
++      std::fprintf(stderr, "abw_esc m=%d steps=%ld escapes=%ld rho_cap=%ld\n", m, c.steps, c.escapes, c.capped);
++  }
++};
++inline Reporter reporter;
++inline void record(int m, bool escaped, bool capped) {
++  Counts& c = table[m];
++  ++c.steps;
++  c.escapes += escaped;
++  c.capped += capped;
++}
++}
+ 
+ 
+ // Billiard walk which accelarates each step for uniform distribution
+@@ -142,6 +165,7 @@
+                 if (T <= pbpair.first) {
+                     _p += (T * _v);
+                     _lambda_prev = T;
++                    abw_esc::record(P.num_of_hyperplanes(), P.is_in(_p) == 0, false);
+                     continue;
+                 }
+ 
+@@ -200,6 +224,7 @@
+                 if (it == _rho) {
+                     _p = p0;
+                 }
++                abw_esc::record(P.num_of_hyperplanes(), P.is_in(_p) == 0, it == _rho);
+             }
+             p = _p;
+         }

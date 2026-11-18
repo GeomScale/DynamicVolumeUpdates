@@ -1,0 +1,6 @@
+FAIL rc=-11 cases_scale/RECON1_x4_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+
+FAIL rc=-11 cases_scale/RECON1_x16_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+
+FAIL rc=-11 cases_scale/RECON1_x64_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+

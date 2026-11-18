@@ -1,0 +1,252 @@
+cases_fixedgeom/facetsimplex_l1e-3_d1000.txt split N=2000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d1000.txt split N=2000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-3_d1000.txt split N=2000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-3_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-3_d500.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-3_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-6_d1000.txt split N=2000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-6_d500.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d500.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-6_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d500.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.45_d500.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.45_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-3_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-3_d200.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-6_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-6_d200.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d200.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d200.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.45_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.4_d500.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.45_d200.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.4_d200.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-3_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-3_d100.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-6_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-6_d100.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d100.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d100.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.45_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.45_d100.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.4_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.4_d100.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-3_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-3_d50.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-6_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-6_d50.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.4_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d50.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d50.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.45_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.45_d50.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.4_d50.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-3_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.4_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-3_d20.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-6_d20.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d20.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-6_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.45_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d20.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.45_d20.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.4_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.4_d20.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-3_d10.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-3_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-6_d10.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-6_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-3_d10.txt split N=1000 k=3 seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d10.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.45_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.45_d10.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.4_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/facetsimplex_l1e-6_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.4_d10.txt split N=1000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.45_d1000.txt split N=2000 k=3 seed=1
+cases_fixedgeom/facetcube_l1e-6_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-3_d1000.txt split N=2000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d1000.txt split N=2000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d1000.txt split N=2000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-6_d1000.txt split N=2000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.4_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-6_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d500.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetcube_l1e-6_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-6_d500.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d500.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d500.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.45_d1000.txt split N=2000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.45_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.45_d500.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.4_d500.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetcube_l1e-3_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d200.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetcube_l1e-6_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-6_d200.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d200.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d200.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.45_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.45_d200.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.4_d1000.txt split N=2000 k=3 seed=1
+cases_fixedgeom/vertexcube_l0.4_d200.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetcube_l1e-3_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d100.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetcube_l1e-6_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-6_d100.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d100.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d100.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.45_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.45_d100.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.4_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.4_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d50.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.4_d100.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetcube_l1e-6_d50.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d50.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetcube_l1e-6_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d50.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.45_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.45_d50.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.4_d50.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.4_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d20.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetcube_l1e-6_d20.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d20.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetcube_l1e-6_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d20.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.45_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.45_d20.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.4_d20.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.4_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d10.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetcube_l1e-3_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-6_d10.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-6_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-3_d10.txt split N=1000 k=3 seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d10.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.45_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.45_d10.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.4_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.4_d10.txt split N=1000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.45_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=1
+cases_fixedgeom/facetcube_l1e-3_d1000.txt split N=2000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-3_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d1000.txt split N=2000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-6_d1000.txt split N=2000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.4_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+cases_fixedgeom/facetsimplex_l1e-6_d1000.txt split N=2000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-6_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.4_d1000.txt split N=2000 k=3 seed=2
+cases_fixedgeom/vertexcube_l0.45_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=2
+cases_fixedgeom/facetcube_l1e-3_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-3_d500.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-6_d500.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d500.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-6_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d500.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.45_d500.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.45_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.4_d500.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-3_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-3_d200.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-6_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-6_d200.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d200.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d200.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.45_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.45_d200.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.4_d200.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.4_d200.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-3_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-3_d100.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-6_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-6_d100.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d100.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d100.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.45_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.45_d100.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.4_d100.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.4_d100.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-3_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-3_d50.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-6_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-6_d50.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d50.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d50.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.45_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.45_d50.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.4_d50.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.4_d50.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-3_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-3_d20.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-6_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-6_d20.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d20.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d20.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.45_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.45_d20.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.4_d20.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.4_d20.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-3_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-3_d10.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetcube_l1e-6_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetcube_l1e-6_d10.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-3_d10.txt split N=1000 k=3 seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/facetsimplex_l1e-6_d10.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.45_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.45_d10.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.4_d10.txt hybrid eps=0.1 Np=500 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.4_d10.txt split N=1000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.45_d1000.txt split N=2000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.4_d500.txt hybrid eps=0.1 Np=1000 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.4_d1000.txt split N=2000 k=3 seed=3
+cases_fixedgeom/vertexcube_l0.45_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=3
+cases_fixedgeom/vertexcube_l0.4_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=1
+cases_fixedgeom/vertexcube_l0.4_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=2
+cases_fixedgeom/vertexcube_l0.4_d1000.txt hybrid eps=0.1 Np=2000 target=pilot seed=3

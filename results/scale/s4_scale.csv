@@ -1,0 +1,5 @@
+RECON1_x2_ARGt4_f0.001.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,1,7482,5532,-4.184114204,2,2980.520517,518784,0,104676,0,nan
+RECON1_x2_ARGt4_f0.001.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,2,7482,5532,-4.059246376,2,2961.657865,529392,0,115316,0,nan
+RECON1_x4_ARGt4_f0.001.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,1,14964,11064,-4.032971661,2,5961.331647,501184,0,86736,0,nan
+RECON1_ARGt4_f0.001.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,13,3741,2766,-4.135177061,2,1249.30269,494360,0,80520,0,nan
+RECON1_x4_ARGt4_f0.001.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,1,14964,11064,-4.0578374,2,19932.023,1715228,0,100800,0,nan

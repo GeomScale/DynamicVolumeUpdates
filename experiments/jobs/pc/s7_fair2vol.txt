@@ -1,0 +1,26 @@
+# s7 (2026-11-16): fair two-volume baseline on iAT BHMT lambda 1e-3 (d 289, y-form of the PR #520 export; each body
+# rounded by volesti's inscribed_ellipsoid_rounding, then volume_cooling_balls<BilliardWalk>). s6 at volesti defaults
+# (eps 0.1 per volume, walk_length 1), seeds 1-3: -11.400/-11.137/-11.806 (sd 0.33, mean -11.45 = ours). Question:
+# does a smaller eps or a longer walk remove the spread, and at what cost? 5 seeds per setting.
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.1 walk=bw seed=4 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.1 walk=bw seed=5 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw seed=1 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw seed=2 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw seed=3 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw seed=4 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw seed=5 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw wlen=5 seed=1 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw wlen=5 seed=2 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw wlen=5 seed=3 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw wlen=5 seed=4 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw wlen=5 seed=5 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=bw seed=1 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=bw seed=2 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=bw seed=3 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=bw seed=4 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=bw seed=5 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw wlen=20 seed=1 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw wlen=20 seed=2 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw wlen=20 seed=3 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw wlen=20 seed=4 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=bw wlen=20 seed=5 verbose=1

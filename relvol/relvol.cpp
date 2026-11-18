@@ -31,7 +31,8 @@
 //   note   : eps (0.1), W ('note' = 4 d^2 + 500, or a number), Wcap (100)
 //   repo   : eps, chains (8), prefill (1), Wrepo (0 = the repository's rule), dimfac (1)
 //   sampler=crhmc (hybrid, repo, crhmccheck; volesti CRHMC): kp (10), hburn (5000 steps after warm-up), cburn,
-//            cweight (1 = weighted barrier, volesti's default; 0 = unweighted), creg, cthresh, box, L
+//            cweight (1 = weighted barrier, volesti's default; 0 = unweighted), creg, cthresh, box, L,
+//            dimcheck (0; 1 = report rank(equalities) of the presolved body by sparse QR: slow at d ~ 1e4, untimed use)
 // Output: one CSV line: case,method,params,seed,d,m,log_rho_hat,levels,time_s,steps,reflections,extra,failures,
 //         log_rho_exact
 //
@@ -884,10 +885,24 @@ struct OrigProb {
 };
 
 static int g_crhmc_dim0 = -1;   // internal dimension of the uncut body; a cut adds one slack
+static bool g_dimcheck = false;
 static std::unique_ptr<CrhmcChains> crhmc_body(OrigProb const& P, NT t, CRNG& rng, Result& res, long burn) {
   std::unique_ptr<CrhmcChains> ch(new CrhmcChains(P.A, P.b, P.lb, P.ub, P.c, t, rng, P.Aeq.rows() ? &P.Aeq : nullptr,
                                                   P.Aeq.rows() ? &P.beq : nullptr));
   if (!ch->ok) throw std::runtime_error("crhmc presolve: " + ch->msg);
+  if (!std::isfinite(t))
+    stage("crhmc presolve: " + std::to_string(ch->dim_int) + " variables, " + std::to_string(ch->eq_int) +
+          " equalities");
+  if (g_verbose && g_dimcheck && !std::isfinite(t)) {
+    // geometric dimension of the presolved body = variables - rank(equalities); compare with an exact reduction
+    // (e.g. PR #520) to detect thin directions collapsed by the presolve (VOLESTI_ISSUES N16)
+    Eigen::SparseMatrix<NT> At = ch->problem->Asp.transpose();
+    At.makeCompressed();
+    Eigen::SparseQR<Eigen::SparseMatrix<NT>, Eigen::COLAMDOrdering<int>> qr(At);
+    stage("crhmc dimcheck: " + std::to_string(ch->eq_int) + " equalities of rank " + std::to_string(qr.rank()) +
+          ", dimension " +
+          std::to_string(ch->dim_int - (int)qr.rank()));
+  }
   if (!std::isfinite(t)) g_crhmc_dim0 = ch->dim_int;
   else if (g_crhmc_dim0 > 0 && ch->dim_int < g_crhmc_dim0 + 1)   // VOLESTI_ISSUES N16
     throw std::runtime_error("crhmc presolve collapsed the cut body (dim " + std::to_string(ch->dim_int) + " < " +
@@ -1166,6 +1181,7 @@ using VRNG = BoostRandomNumberGenerator<boost::mt19937, NT>;
 static std::string g_walk = "abw";
 static bool g_round = true;
 static bool g_logdet = false;
+static unsigned g_wlen = 1;     // naive: volesti walk_length (wlen=; volesti default 1)
 
 static double log_volume(MT const& A, VT const& b, double eps, unsigned seed) {
   Hpoly P(A.cols(), A, b);
@@ -1176,20 +1192,23 @@ static double log_volume(MT const& A, VT const& b, double eps, unsigned seed) {
     auto rnd = inscribed_ellipsoid_rounding<MT, VT, NT>(P, ib.first);
     // log|det T| from the returned T, not log(round_val): round_val is a product of determinants and loses
     // precision / underflows on small bodies (volesti W6 defect (d)); identical where round_val is accurate
-    lrv = g_logdet ? std::log(std::abs(std::get<0>(rnd).determinant())) : std::log(std::get<2>(rnd));
+    // log|det T| as a sum of logs of the LU pivots: the determinant itself overflows in high dimension (RECON1 y-form,
+    // d = 931: both round_val and det(T) are inf in double)
+    NT logdet = std::get<0>(rnd).partialPivLu().matrixLU().diagonal().cwiseAbs().array().log().sum();
+    lrv = g_logdet ? logdet : std::log(std::get<2>(rnd));
     stage("rounding: log round_val = " + std::to_string(std::log(std::get<2>(rnd))) + ", log|det T| = " +
-          std::to_string(std::log(std::abs(std::get<0>(rnd).determinant()))));
+          std::to_string(logdet));
   }
   VRNG rng(A.cols());
   rng.set_seed(seed);
   std::pair<double, double> v;
-  if (g_walk == "abw") v = volume_cooling_balls<AcceleratedBilliardWalk>(P, rng, eps, 1);
-  else if (g_walk == "bw") v = volume_cooling_balls<BilliardWalk>(P, rng, eps, 1);
-  else if (g_walk == "cdhr") v = volume_cooling_balls<CDHRWalk>(P, rng, eps, 1);
+  if (g_walk == "abw") v = volume_cooling_balls<AcceleratedBilliardWalk>(P, rng, eps, g_wlen);
+  else if (g_walk == "bw") v = volume_cooling_balls<BilliardWalk>(P, rng, eps, g_wlen);
+  else if (g_walk == "cdhr") v = volume_cooling_balls<CDHRWalk>(P, rng, eps, g_wlen);
   else if (g_walk == "cg_cdhr" || g_walk == "cg_ball") {
     // Gaussian cooling (Cousins-Vempala); returns the volume in linear space (VOLESTI_ISSUES N1: may overflow)
-    double vol = g_walk == "cg_cdhr" ? volume_cooling_gaussians<GaussianCDHRWalk>(P, rng, eps, 1)
-                                     : volume_cooling_gaussians<GaussianBallWalk>(P, rng, eps, 1);
+    double vol = g_walk == "cg_cdhr" ? volume_cooling_gaussians<GaussianCDHRWalk>(P, rng, eps, g_wlen)
+                                     : volume_cooling_gaussians<GaussianBallWalk>(P, rng, eps, g_wlen);
     if (!(vol > 0) || !std::isfinite(vol)) return std::numeric_limits<double>::quiet_NaN();
     return std::log(vol) + lrv;
   }
@@ -1249,6 +1268,12 @@ int main(int argc, char** argv) {
     sfP.lb.resize(nn);
     sfP.ub.resize(nn);
     for (int j = 0; j < nn; ++j) sf >> sfP.lb(j) >> sfP.ub(j);
+    bool bad_index = false;
+    for (auto const& t : trip) bad_index |= t.row() < 0 || t.row() >= mm || t.col() < 0 || t.col() >= nn;
+    if (!sf || bad_index) {   // a token that is not a number stops the stream; without this check the rest read as 0
+      std::cerr << "malformed model " << sfp << " (expected m n nnz, nnz triplets, n bound pairs)\n";
+      return 2;
+    }
     sfP.A = MT(0, nn);
     sfP.b = VT(0);
     sfP.c = VT::Zero(nn);
@@ -1268,6 +1293,8 @@ int main(int argc, char** argv) {
   g_walk = get("walk", "abw");
   g_round = get("round", "1") == "1";
   g_logdet = get("logdet", "0") == "1";
+  g_dimcheck = get("dimcheck", "0") == "1";
+  g_wlen = std::stoul(get("wlen", "1"));
 
   // CRHMC methods run on the original polytope: no rounding, no LPs (exact cases have a numeric c0)
   if (get("sampler", "billiard") == "crhmc" || method == "crhmccheck") {
@@ -1333,6 +1360,11 @@ int main(int argc, char** argv) {
   // lp=0 skips the two LPs (c0 must be numeric and strictly between t_lo and t_hi): for large metabolic models, whose
   // case files carry a precomputed c0 (experiments/generators/make_metabolic.py).
   bool ellround = get("ellround", "1") == "1", use_lp = get("lp", "1") == "1";
+  // naive rounds each of its two bodies itself (log_volume), so with a numeric c0 it needs neither this rounding nor
+  // the LPs; skipping them keeps its wall time to the two volume computations (since 2026-11-14; earlier naive
+  // times include this setup, minutes at d = 1000)
+  bool naive_bare = method == "naive" && cs.c0spec.rfind("frac:", 0) != 0;
+  if (naive_bare) ellround = use_lp = false;
   Rounded R;
   NT cshift = 0;
   if (ellround) {
@@ -1350,7 +1382,7 @@ int main(int argc, char** argv) {
     R.c = std::get<0>(rnd).transpose() * cs.c;
     cshift = cs.c.dot(std::get<1>(rnd));
   } else {
-    if (!(cs.b.minCoeff() > 0)) {
+    if (!naive_bare && !(cs.b.minCoeff() > 0)) {
       std::cerr << "ellround=0 needs the origin strictly inside (b > 0)\n";
       return 3;
     }
@@ -1389,13 +1421,18 @@ int main(int argc, char** argv) {
   } else if (method == "naive") {
     // two independent volesti volumes on the original bodies (each rounded inside log_volume)
     std::ostringstream ps;
-    ps << "eps=" << eps << ";walk=" << g_walk << ";round=" << g_round;
+    ps << "eps=" << eps << ";walk=" << g_walk << ";round=" << g_round << (g_wlen != 1 ? ";wlen=" + std::to_string(g_wlen) : "")
+       << (g_logdet ? ";logdet=1" : "");
     params = ps.str();
     MT A2(cs.m + 1, cs.d);
     VT b2(cs.m + 1);
     A2 << cs.A, cs.c.transpose();
     b2 << cs.b, c0;
-    double lv1 = log_volume(cs.A, cs.b, eps, seed), lv2 = log_volume(A2, b2, eps, seed + 7919);
+    // the two volumes in turn, with a stage line between them: vol(P) can be amortised over many cuts, so its
+    // time is reported separately (stderr with verbose=1; the CSV time is the total)
+    double lv1 = log_volume(cs.A, cs.b, eps, seed);
+    stage("vol(P) done: log vol(P) = " + std::to_string(lv1));
+    double lv2 = log_volume(A2, b2, eps, seed + 7919);
     res.log_rho = lv2 - lv1;
     res.levels = 2;
     res.extra = lv1;   // log vol(P), to check against known volumes
@@ -1422,7 +1459,9 @@ int main(int argc, char** argv) {
       long Lmax = std::stol(get("Lmax", "100000000"));
       g_target_pilot = get("target", "rhat") == "pilot";
       g_preround = std::stoi(get("preround", "0"));
+      // p0 is recorded when it is not the default (since 2026-11-14; the v2 p0 sweep rows lack it)
       ps << "eps=" << eps << ";Np=" << Np << ";kp=" << kp << ";chains=" << nch << (g_target_pilot ? ";target=pilot" : "")
+         << (get("p0", "") != "" && p0 != 0.1 ? ";p0=" + get("p0", "") : "")
          << (g_preround ? ";preround=" + std::to_string(g_preround) : "") << (ellround ? "" : ";ellround=0")
          << (use_lp ? "" : ";lp=0");
       res = run_hybrid(R, eps, Np, kp, p0, nch, Rmax, Lmax, burn, rng);

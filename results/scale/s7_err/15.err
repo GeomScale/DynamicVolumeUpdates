@@ -1,0 +1,5 @@
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=bw seed=3 verbose=1
+[7.87688 s] rounding: log round_val = 478.619638, log|det T| = 478.619638
+[1250.97 s] vol(P) done: log vol(P) = 746.846224
+[1257.22 s] rounding: log round_val = 467.349402, log|det T| = 467.349402
+[2380.45 s] log vol(P) = 746.846224, log vol(P cap H) = 735.392013

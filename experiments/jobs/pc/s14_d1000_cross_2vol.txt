@@ -1,0 +1,3 @@
+# s14 two-volume part (see s14_d1000_cross.txt); run with RELVOL_BIN=../build_abwfix_b15/relvol, 48 h cap.
+cases_xrho1000/cube_diag_d1000_r1e-30.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+cases_xrho1000/cube_diag_d1000_r1e-20.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1

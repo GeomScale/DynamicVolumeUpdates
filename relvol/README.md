@@ -106,6 +106,8 @@ It prints one CSV line (with `verbose=1`, stage messages go to stderr):
   - `cweight`: 1 = weighted barrier, volesti's default; 0 = unweighted. This is the B27 switch: the weighted barrier
     biases a tail of e_coli_core.
   - `cburn`, `creg`, `cthresh`, `box`: further CRHMC settings.
+  - `dimcheck` (0): 1 (with `verbose=1`) reports the rank of the presolved equalities by sparse QR, hence the
+    geometric dimension. It is slow at d ~ 10^4 and counts towards the run time: use it in untimed runs only.
   - `crhmccheck` runs `L` steps (20000) of 4 chains and reports the indicator mean and τ.
 
 ### Case files

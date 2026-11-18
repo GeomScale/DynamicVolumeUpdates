@@ -1,0 +1,11 @@
+cases_iatk/iAT_PLT_636_x2_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=2 verbose=1
+[0.0860033 s] crhmc presolve: 2016 variables, 1438 equalities
+[698.214 s] hybrid-crhmc level 1 t-c0=4.775e+00 dim(prev body)=2016 next dim=2017
+[1052.7 s] hybrid-crhmc level 2 t-c0=2.025e+00 dim(prev body)=2017 next dim=2017
+[1385.86 s] hybrid-crhmc level 3 t-c0=7.289e-01 dim(prev body)=2017 next dim=2017
+[1741.72 s] hybrid-crhmc level 4 t-c0=2.180e-01 dim(prev body)=2017 next dim=2017
+[2234.83 s] hybrid-crhmc level 0 r=0.128358 L/chain=75825 ess=3577.493941 tau=84.780018 Rhat=1.002161 eta=0.181818
+[2722.89 s] hybrid-crhmc level 1 r=0.134874 L/chain=69174 ess=3244.111454 tau=85.291768 Rhat=1.000611 eta=0.200000
+[3368.6 s] hybrid-crhmc level 2 r=0.080985 L/chain=103149 ess=5899.604192 tau=69.936217 Rhat=1.000193 eta=0.181818
+[4021.17 s] hybrid-crhmc level 3 r=0.079815 L/chain=104554 ess=6021.614017 tau=69.452476 Rhat=1.000373 eta=0.181394
+[4678.08 s] hybrid-crhmc level 4 r=0.082960 L/chain=105572 ess=5953.653656 tau=70.929218 Rhat=1.000077 eta=0.181818

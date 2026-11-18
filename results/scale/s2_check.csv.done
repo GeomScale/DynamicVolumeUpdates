@@ -1,0 +1,3 @@
+cases_scale/RECON1_ARGt4_f0.1.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+cases_scale/RECON1_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=2 verbose=1
+cases_scale/RECON1_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=3 verbose=1

@@ -1,0 +1,6 @@
+cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+cases_big/cube_diag_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+cases_big/cube_diag_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+cases_big1000/cube_diag_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1

@@ -1,0 +1,5 @@
+cases_big/cube_diag_d500_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+[0.538136 s] rounding: log round_val = -0.000223, log|det T| = -0.000223
+[555.521 s] vol(P) done: log vol(P) = 346.536121
+[561.911 s] rounding: log round_val = -45.155798, log|det T| = -45.155798
+[1194.78 s] log vol(P) = 346.536121, log vol(P cap H) = 339.497215

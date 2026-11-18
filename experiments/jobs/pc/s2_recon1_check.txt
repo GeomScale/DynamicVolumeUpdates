@@ -1,0 +1,6 @@
+# s2 (2026-11-14): CRHMC vs billiard on RECON1 ARGt4. s1 CRHMC gave log rho -4.380 at lambda 1e-3 against billiard
+# -3.983/-3.908/-3.978 (m1, PR #520 form; the two forms are the same polytope to 1e-8, checked by vertices both ways).
+# Same cut at lambda 0.1 (billiard -0.145/-0.212/-0.185) and two more seeds at 1e-3.
+cases_scale/RECON1_ARGt4_f0.1.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+cases_scale/RECON1_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=2 verbose=1
+cases_scale/RECON1_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=3 verbose=1

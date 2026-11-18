@@ -1,0 +1,9 @@
+# s3 (2026-11-14): which sampler is off on RECON1 ARGt4 1e-3 (CRHMC -4.34 +-0.16 over 3 seeds, billiard -3.96 +-0.04)?
+# CRHMC presolve dimension = 931 = PR #520's (no collapse). iAT CRHMC first (billiard -11.59 +-0.06, two-volume -11.40);
+# then the billiard with stronger rounding and the CRHMC with a 10x longer burn-in.
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=2 verbose=1
+cases_metabolic/RECON1_ARGt4_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=6 Np=4000 seed=11 verbose=1
+cases_scale/RECON1_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=11 verbose=1
+cases_metabolic/RECON1_ARGt4_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=6 Np=4000 seed=12 verbose=1
+cases_scale/RECON1_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=12 verbose=1

@@ -1,0 +1,13 @@
+cases_iatk/iAT_PLT_636_x4_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=2 verbose=1
+[0.167834 s] crhmc presolve: 4032 variables, 2876 equalities
+[1452.41 s] hybrid-crhmc level 1 t-c0=4.090e+00 dim(prev body)=4032 next dim=4033
+[2165.27 s] hybrid-crhmc level 2 t-c0=1.851e+00 dim(prev body)=4033 next dim=4033
+[2922.55 s] hybrid-crhmc level 3 t-c0=7.322e-01 dim(prev body)=4033 next dim=4033
+[3676.07 s] hybrid-crhmc level 4 t-c0=1.849e-01 dim(prev body)=4033 next dim=4033
+[4431.91 s] hybrid-crhmc level 5 t-c0=1.940e-04 dim(prev body)=4033 next dim=4033
+[7272.56 s] hybrid-crhmc level 0 r=0.092326 L/chain=200100 ess=6125.386555 tau=130.669304 Rhat=1.000424 eta=0.181818
+[8343.77 s] hybrid-crhmc level 1 r=0.145912 L/chain=75960 ess=3759.668938 tau=80.815626 Rhat=1.001360 eta=0.181818
+[9535.28 s] hybrid-crhmc level 2 r=0.101242 L/chain=93096 ess=5378.714460 tau=69.232900 Rhat=1.000627 eta=0.165289
+[12636 s] hybrid-crhmc level 3 r=0.063436 L/chain=224767 ess=9396.121810 tau=95.685009 Rhat=1.000464 eta=0.181818
+[14048.1 s] hybrid-crhmc level 4 r=0.115167 L/chain=105115 ess=4737.393154 tau=88.753453 Rhat=1.000284 eta=0.181541
+[14050.8 s] hybrid-crhmc level 5 r=0.983750 L/chain=200 ess=594.714470 tau=1.345183 Rhat=1.031587 eta=0.181818

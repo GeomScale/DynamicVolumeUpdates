@@ -1,0 +1,4 @@
+FAIL rc=-15 cases_scale/RECON1_x16_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=200000 seed=1 verbose=1
+[1950.93 s] crhmc presolve: 39472 variables, 24576 equalities of rank 24576, dimension 14896
+
+TIMEOUT 43200.0s cases_metabolic/RECON1_ARGt4_f0.001.txt naive eps=0.1 walk=bw logdet=1 seed=1 verbose=1

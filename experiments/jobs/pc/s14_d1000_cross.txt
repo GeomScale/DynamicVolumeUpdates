@@ -1,0 +1,11 @@
+# s14 = B (2026-11-18, agreed with vissarion): the time crossover in log(1/rho) at d = 1000 (prediction c*sqrt(d) ~ 50
+# with c ~ 1.5-1.8 from d200/d500). Exact cube_diag cases at rho 1e-20 and 1e-30 (cases_xrho1000, make_cases_xrho.py).
+# Two volumes: CB + ABW with B13 and B15 fixes (RELVOL_BIN=../build_abwfix_b15/relvol, set per line by the launcher),
+# eps 0.1 per volume, wlen 1, max-ellipsoid rounding, logdet; 1 seed, 48 h cap. Ours: hybrid eps 0.1 Np 2000 (as the
+# d1000 rho 1e-6 runs: 1168-1187 s), 3 seeds, 24 h cap. Cores 2,4,6,12,14.
+cases_xrho1000/cube_diag_d1000_r1e-30.txt hybrid eps=0.1 Np=2000 seed=1
+cases_xrho1000/cube_diag_d1000_r1e-30.txt hybrid eps=0.1 Np=2000 seed=2
+cases_xrho1000/cube_diag_d1000_r1e-30.txt hybrid eps=0.1 Np=2000 seed=3
+cases_xrho1000/cube_diag_d1000_r1e-20.txt hybrid eps=0.1 Np=2000 seed=1
+cases_xrho1000/cube_diag_d1000_r1e-20.txt hybrid eps=0.1 Np=2000 seed=2
+cases_xrho1000/cube_diag_d1000_r1e-20.txt hybrid eps=0.1 Np=2000 seed=3

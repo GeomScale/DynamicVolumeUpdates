@@ -1,0 +1,9 @@
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=3 Np=600 seed=21 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=3 Np=600 seed=22 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=3 Np=600 seed=23 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=8 Np=2000 seed=21 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=8 Np=2000 seed=22 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=8 Np=2000 seed=23 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.05 hburn=100000 seed=21 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.05 hburn=100000 seed=22 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.05 hburn=100000 seed=23 verbose=1

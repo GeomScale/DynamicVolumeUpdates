@@ -1,0 +1,39 @@
+cases_xrho500/cube_diag_d500_r1e-30.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+cases_xrho500/cube_diag_d500_r1e-30.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+cases_xrho500/cube_diag_d500_r1e-30.txt hybrid eps=0.1 Np=1000 target=pilot seed=3
+cases_iatk/iAT_PLT_636_x4_BHMT_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=2400 seed=1 verbose=1
+cases_xrho500/cube_diag_d500_r1e-60.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+cases_xrho500/cube_diag_d500_r1e-60.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+cases_xrho500/cube_diag_d500_r1e-60.txt hybrid eps=0.1 Np=1000 target=pilot seed=3
+cases_iatk/iAT_PLT_636_x4_BHMT_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=2400 seed=2 verbose=1
+cases_iatk/iAT_PLT_636_x4_BHMT_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=2400 seed=3 verbose=1
+cases_iatk/iAT_PLT_636_x4_BHMT_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=2400 seed=1 verbose=1
+cases_iatk/iAT_PLT_636_x4_BHMT_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=2400 seed=2 verbose=1
+cases_iatk/iAT_PLT_636_x4_BHMT_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=2400 seed=3 verbose=1
+cases_iatk/iAT_PLT_636_x2_BHMT_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=1200 seed=1 verbose=1
+cases_iatk/iAT_PLT_636_x4_O2tm_f0.1.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=2400 seed=2 verbose=1
+cases_iatk/iAT_PLT_636_x2_BHMT_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=1200 seed=2 verbose=1
+cases_iatk/iAT_PLT_636_x4_O2tm_f0.1.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=2400 seed=1 verbose=1
+cases_iatk/iAT_PLT_636_x2_BHMT_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=1200 seed=3 verbose=1
+cases_iatk/iAT_PLT_636_x2_O2tm_f0.1.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=1200 seed=1 verbose=1
+cases_iatk/iAT_PLT_636_x2_O2tm_f0.1.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=1200 seed=2 verbose=1
+cases_iatk/iAT_PLT_636_x2_BHMT_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=1200 seed=1 verbose=1
+cases_iatk/iAT_PLT_636_x2_BHMT_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=1200 seed=3 verbose=1
+cases_iatk/iAT_PLT_636_x2_BHMT_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=1200 seed=2 verbose=1
+cases_iatk/iAT_PLT_636_x2_O2tm_f0.1.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=1200 seed=3 verbose=1
+cases_iatk/iAT_PLT_636_x4_O2tm_f0.1.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=2400 seed=3 verbose=1
+cases_iatk/iAT_PLT_636_x2_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=1 verbose=1
+cases_iatk/iAT_PLT_636_x2_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=2 verbose=1
+cases_xrho/cube_diag_d200_r1e-100.txt hybrid eps=0.1 target=pilot seed=1
+cases_iatk/iAT_PLT_636_x4_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=1 verbose=1
+cases_xrho/cube_diag_d200_r1e-100.txt hybrid eps=0.1 target=pilot seed=2
+cases_xrho/cube_diag_d200_r1e-60.txt hybrid eps=0.1 target=pilot seed=1
+cases_iatk/iAT_PLT_636_x4_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=2 verbose=1
+cases_xrho/cube_diag_d200_r1e-30.txt hybrid eps=0.1 target=pilot seed=1
+cases_xrho/cube_diag_d200_r1e-30.txt hybrid eps=0.1 target=pilot seed=2
+cases_xrho/cube_diag_d200_r1e-30.txt hybrid eps=0.1 target=pilot seed=3
+cases_xrho/cube_diag_d200_r1e-60.txt hybrid eps=0.1 target=pilot seed=2
+cases_xrho/cube_diag_d200_r1e-60.txt hybrid eps=0.1 target=pilot seed=3
+cases_xrho/cube_diag_d200_r1e-100.txt hybrid eps=0.1 target=pilot seed=3
+cases_xrho500/cube_diag_d500_r1e-100.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+cases_xrho500/cube_diag_d500_r1e-100.txt hybrid eps=0.1 Np=1000 target=pilot seed=1

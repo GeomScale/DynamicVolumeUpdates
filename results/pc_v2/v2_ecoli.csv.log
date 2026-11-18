@@ -1,0 +1,8 @@
+TIMEOUT 3600.0s cases_ecoli_all/ecoli_EX_co2_e_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 target=pilot seed=1
+TIMEOUT 3600.0s cases_ecoli_all/ecoli_FUM_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 target=pilot seed=1
+TIMEOUT 3600.0s cases_ecoli_all/ecoli_MDH_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 target=pilot seed=1
+TIMEOUT 3600.0s cases_ecoli_all/ecoli_TKT2_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 target=pilot seed=1
+TIMEOUT 3600.0s cases_ecoli_all/ecoli_D_LACt2_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 target=pilot seed=2
+TIMEOUT 3600.0s cases_ecoli_all/ecoli_EX_pi_e_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 target=pilot seed=2
+TIMEOUT 3600.0s cases_ecoli_all/ecoli_LDH_D_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 target=pilot seed=2
+TIMEOUT 3600.0s cases_ecoli_all/ecoli_MDH_f1e-05.sfcase hybrid sampler=crhmc eps=0.1 cweight=0 target=pilot seed=2

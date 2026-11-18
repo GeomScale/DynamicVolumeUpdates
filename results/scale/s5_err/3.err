@@ -1,0 +1,9 @@
+cases_scale/RECON1_ARGt4_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=11 verbose=1
+[1.30639 s] crhmc presolve: 2467 variables, 1536 equalities of rank 1536, dimension 931
+[1118.35 s] hybrid-crhmc level 1 t-c0=3.520e+03 dim(prev body)=2467 next dim=2468
+[1621.97 s] hybrid-crhmc level 2 t-c0=3.103e+02 dim(prev body)=2468 next dim=2468
+[2138.25 s] hybrid-crhmc level 3 t-c0=2.042e+01 dim(prev body)=2468 next dim=2468
+[2735.29 s] hybrid-crhmc level 0 r=0.059658 L/chain=59074 ess=6534.401922 tau=36.161840 Rhat=1.000919 eta=0.181818
+[3114.64 s] hybrid-crhmc level 1 r=0.090462 L/chain=37488 ess=4077.019415 tau=36.779810 Rhat=1.000014 eta=0.181818
+[3421.57 s] hybrid-crhmc level 2 r=0.093004 L/chain=33450 ess=3956.398145 tau=33.818639 Rhat=1.000007 eta=0.165289
+[3463.96 s] hybrid-crhmc level 3 r=0.324046 L/chain=4244 ess=838.862111 tau=20.236937 Rhat=1.001354 eta=0.181818

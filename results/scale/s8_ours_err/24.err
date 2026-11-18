@@ -1,0 +1,11 @@
+cases_iatk/iAT_PLT_636_x2_BHMT_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=1200 seed=1 verbose=1
+[3.876 s] preround 1 steps=3700
+[12.3426 s] preround 2 steps=7400
+[20.431 s] preround 3 steps=11100
+[66.5348 s] hybrid pilot: 6 ratios, eps_i=0.040825
+[88.7838 s] hybrid level 0 r=0.092196 L/chain=2614 ess=6062.430863 Rhat=1.000768
+[107.679 s] hybrid level 1 r=0.092159 L/chain=2200 ess=6772.132138 Rhat=1.000013
+[128.348 s] hybrid level 2 r=0.106680 L/chain=2470 ess=5443.954456 Rhat=1.000181
+[146.662 s] hybrid level 3 r=0.109247 L/chain=2190 ess=5706.055707 Rhat=0.999973
+[165.26 s] hybrid level 4 r=0.101185 L/chain=2236 ess=5656.339292 Rhat=1.000462
+[166.974 s] hybrid level 5 r=0.930000 L/chain=200 ess=733.140450 Rhat=1.002244

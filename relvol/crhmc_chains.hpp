@@ -38,6 +38,7 @@ struct CrhmcChains {
   VT c;                       // statistic z = c.x (original coordinates)
   MT X;                       // current points, d x CSIMD, original coordinates
   int dim_int = 0;            // internal (presolved, slack) dimension, as PSM's size(sampler.x, 2)
+  int eq_int = 0;             // equality rows left after presolve (geometric dimension = dim_int - their rank)
   unsigned long long steps = 0;   // walk applications (each advances all CSIMD chains)
   bool ok = true;
   std::string msg;
@@ -81,6 +82,7 @@ struct CrhmcChains {
     if (input->df.params.eta > 0) params->eta = input->df.params.eta;
     walk.reset(new CWalk(*problem, p, input->df, input->f, *params));
     dim_int = problem->dimension();
+    eq_int = problem->equations();
     X = walk->getPoints();
   }
 

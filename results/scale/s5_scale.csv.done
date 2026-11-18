@@ -1,0 +1,4 @@
+cases_metabolic/RECON1_ARGt4_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=6 Np=4000 seed=11 verbose=1
+cases_scale/RECON1_ARGt4_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=11 verbose=1
+cases_scale/RECON1_x4_ARGt4_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=1 verbose=1
+cases_scale/RECON1_x16_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=1 verbose=1

@@ -1,0 +1,11 @@
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.05 hburn=100000 seed=22 verbose=1
+[0.0332055 s] crhmc presolve: 1008 variables, 719 equalities
+[471.536 s] hybrid-crhmc level 1 t-c0=3.825e+00 dim(prev body)=1008 next dim=1009
+[704.05 s] hybrid-crhmc level 2 t-c0=1.499e+00 dim(prev body)=1009 next dim=1009
+[924.988 s] hybrid-crhmc level 3 t-c0=4.759e-01 dim(prev body)=1009 next dim=1009
+[1154.59 s] hybrid-crhmc level 4 t-c0=1.432e-01 dim(prev body)=1009 next dim=1009
+[2309.82 s] hybrid-crhmc level 0 r=0.076722 L/chain=539496 ess=24115.620327 tau=89.484905 Rhat=1.000029 eta=0.181818
+[3115.38 s] hybrid-crhmc level 1 r=0.100878 L/chain=343456 ess=18695.158569 tau=73.485549 Rhat=1.000177 eta=0.199960
+[4193.15 s] hybrid-crhmc level 2 r=0.065538 L/chain=506103 ess=29109.574766 tau=69.544540 Rhat=1.000020 eta=0.180879
+[4653.67 s] hybrid-crhmc level 3 r=0.119545 L/chain=214977 ess=14886.053927 tau=57.766014 Rhat=1.000281 eta=0.181818
+[4957.81 s] hybrid-crhmc level 4 r=0.161605 L/chain=139965 ess=10424.107498 tau=53.708195 Rhat=1.000198 eta=0.181569

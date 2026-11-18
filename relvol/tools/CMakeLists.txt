@@ -1,0 +1,32 @@
+# simplify_export: full-dimensional form of a .sf model with volesti PR #520 (constrained-polytope simplification).
+# Needs a volesti checkout that contains the PR (include/preprocess/constrained_polytope/), SuiteSparse, LAPACK/BLAS;
+# HiGHS is downloaded by volesti's CMake.
+#   cmake -S relvol/tools -B build_tools -DVOLESTI_PR520=<path to the PR's volesti> && cmake --build build_tools
+cmake_minimum_required(VERSION 3.14)
+project(relvol_tools C CXX)
+set(VOLESTI_PR520 "" CACHE PATH "volesti checkout with PR #520")
+if(NOT EXISTS "${VOLESTI_PR520}/include/preprocess/constrained_polytope/simplifier.hpp")
+  message(FATAL_ERROR "set -DVOLESTI_PR520 to a volesti checkout that contains PR #520")
+endif()
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(V ${VOLESTI_PR520})
+include("${V}/external/cmake-files/Eigen.cmake")
+GetEigen()
+include("${V}/external/cmake-files/Boost.cmake")
+GetBoost()
+include("${V}/external/cmake-files/Spectra.cmake")
+GetSpectra()
+include("${V}/external/cmake-files/HiGHS.cmake")
+GetHighs()
+include("${V}/external/cmake-files/SuiteSparse.cmake")
+GetSuiteSparse()
+find_package(LAPACK REQUIRED)
+find_package(BLAS REQUIRED)
+add_executable(simplify_export simplify_export.cpp)
+target_include_directories(simplify_export BEFORE PRIVATE ${V}/external ${V}/include ${V}/include/convex_bodies
+                           ${V}/include/misc ${V}/include/preprocess)
+target_compile_features(simplify_export PRIVATE cxx_std_17)
+target_compile_definitions(simplify_export PRIVATE EIGEN_NO_DEBUG BOOST_NO_AUTO_PTR DISABLE_NLP_ORACLES)
+target_link_libraries(simplify_export PRIVATE highs::highs ${SUITESPARSE_LIBRARIES} ${LAPACK_LIBRARIES} ${BLAS_LIBRARIES})

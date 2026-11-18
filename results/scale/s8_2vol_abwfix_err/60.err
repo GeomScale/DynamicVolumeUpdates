@@ -1,0 +1,6 @@
+cases_xrho/cube_diag_d200_r1e-100.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+[0.0414247 s] rounding: log round_val = -0.000089, log|det T| = -0.000089
+[13.6544 s] vol(P) done: log vol(P) = 138.850136
+[14.0541 s] rounding: log round_val = -291.174877, log|det T| = -291.174877
+Failed to compute max inscribed ball, trying to use lpsolve
+[61.4979 s] log vol(P) = 138.850136, log vol(P cap H) = -91.283587

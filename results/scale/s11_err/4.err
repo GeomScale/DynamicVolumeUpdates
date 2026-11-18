@@ -1,0 +1,5 @@
+cases_metabolic/RECON1_ARGt4_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+[172.006 s] rounding: log round_val = inf, log|det T| = 1487.956110
+[12191.8 s] vol(P) done: log vol(P) = 2339.777023
+[12365.1 s] rounding: log round_val = inf, log|det T| = 1484.201336
+[24015.6 s] log vol(P) = 2339.777023, log vol(P cap H) = 2335.789107

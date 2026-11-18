@@ -1,0 +1,12 @@
+# s6 (2026-11-16). s4/s5 outcome: RECON1 x16 (d 14,896) -4.149 in 25,310 s (incl. ~1,900 s verbose rank check),
+# x4 hburn 2e5 -4.058 (= hburn 5e4 -4.033: no residual burn-in bias); two-volume RECON1 TIMEOUT at 12 h; cube d1000
+# two-volume TIMEOUT at 8 h before vol(P) finished. Deep cut lambda 1e-5: billiard -8.837, CRHMC -8.724, x4 -8.584
+# (one run each; the x4-billiard gap 0.25 needs seeds). Here: seeds for the deep cut (single and products), and the
+# two-volume accuracy on iAT (seed 1 gave -11.400 vs ours -11.45..-11.59). The 48 h two-volume RECON1 run is s6_long.
+cases_metabolic/RECON1_ARGt4_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=6 Np=4000 seed=12 verbose=1
+cases_metabolic/RECON1_ARGt4_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=6 Np=4000 seed=13 verbose=1
+cases_scale/RECON1_ARGt4_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=12 verbose=1
+cases_scale/RECON1_x4_ARGt4_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=2 verbose=1
+cases_scale/RECON1_x2_ARGt4_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=1 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.1 walk=bw seed=2 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.1 walk=bw seed=3 verbose=1

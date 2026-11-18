@@ -1,0 +1,5 @@
+# s9 (2026-11-16): deep-cut product trend. RECON1 ARGt4 lambda 1e-5: billiard (d 931) -8.84/-8.88/-8.63, CRHMC
+# -8.72/-8.70; x2 -8.61; x4 -8.58/-8.39 (hburn 5e4). log rho rises with k (lambda 1e-3 shows no trend: x16 -4.15).
+# Diagnostic: x4 with hburn 2e5 (burn-in?) and a second x2 seed.
+cases_scale/RECON1_x4_ARGt4_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=200000 seed=3 verbose=1
+cases_scale/RECON1_x2_ARGt4_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=2 verbose=1

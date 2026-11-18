@@ -1,0 +1,8 @@
+# s1 (2026-11-14): relative volume at dimensions beyond volume algorithms. CRHMC hybrid (sparse form, unweighted
+# barrier), eps 0.1. RECON1 and its k-fold block products (rho of a first-block cut equals RECON1's exactly; billiard
+# reference in m1: ARGt4 lambda 1e-3 log rho -3.983/-3.908/-3.978), and Recon3D biomass. Cases: generators/make_sfcases.py.
+cases_scale/RECON1_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+cases_scale/Recon3D_BIOMASS_maintenance_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+cases_scale/RECON1_x4_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+cases_scale/RECON1_x16_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+cases_scale/RECON1_x64_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1

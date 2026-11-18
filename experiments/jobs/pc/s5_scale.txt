@@ -1,0 +1,9 @@
+# s5 (2026-11-14): scale headline, second batch. s4 products with hburn 50000 reproduce the RECON1 reference
+# (x2: -4.18, -4.06; x4: -4.03; reference billiard -4.01 +- 0.05) in time linear in d (x2 2970 s, x4 5960 s; burn-in
+# dominates). s4's x16 with hburn 200000 was killed: at ~0.35 s per step it needs ~90000 s, beyond the 12 h cap.
+# On a product CRHMC is separable, so block 1 (the cut) mixes as in the single model: hburn 50000 suffices for every k.
+# Here: x16 with hburn 50000 (24 h cap), and the deep cut lambda 1e-5 (single: billiard reference + CRHMC; x4).
+cases_scale/RECON1_x16_ARGt4_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=1 verbose=1
+cases_metabolic/RECON1_ARGt4_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=6 Np=4000 seed=11 verbose=1
+cases_scale/RECON1_ARGt4_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=11 verbose=1
+cases_scale/RECON1_x4_ARGt4_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=50000 seed=1 verbose=1

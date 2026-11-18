@@ -1,0 +1,13 @@
+# s10 (2026-11-16): iAT BHMT lambda 1e-3 arbiter. Two volumes depend on the walk length: wlen 1 (eps 0.1/0.07/0.03,
+# 15 runs) mean -11.70, sd 0.31-0.41 at every eps; wlen 5 (eps 0.07) mean -11.28, sd 0.16 (vol(P cap H) +0.36, vol(P)
+# unchanged). Ours so far: billiard -11.67/-11.56/-11.53 (preround 3), CRHMC -11.45/-11.51 (default burn-in, short at
+# tau ~70). Which is right? Ours at eps 0.03, stronger pre-rounding, and CRHMC with a long burn-in.
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=3 Np=600 seed=21 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=3 Np=600 seed=22 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=3 Np=600 seed=23 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=8 Np=2000 seed=21 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=8 Np=2000 seed=22 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt hybrid eps=0.03 target=pilot ellround=0 lp=0 preround=8 Np=2000 seed=23 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.05 hburn=100000 seed=21 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.05 hburn=100000 seed=22 verbose=1
+cases_metabolic/iAT_PLT_636_BHMT_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.05 hburn=100000 seed=23 verbose=1

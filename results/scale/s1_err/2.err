@@ -1,0 +1,2 @@
+cases_scale/Recon3D_BIOMASS_maintenance_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 seed=1 verbose=1
+[476.826 s] hybrid-crhmc level 0 r=0.745000 L/chain=200 ess=71.621283 tau=11.169864 Rhat=1.015858 eta=0.145345

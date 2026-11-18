@@ -1,0 +1,2 @@
+RECON1_x4_ARGt4_f1e-05.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,3,14964,11064,-8.755698189,4,37805.03037,3851428,0,622432,0,nan
+RECON1_x2_ARGt4_f1e-05.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,2,7482,5532,-8.589233695,4,6332.562728,1343360,0,515192,0,nan

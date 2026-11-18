@@ -1,0 +1,2 @@
+RECON1_ARGt4_f0.001.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,1,3741,2766,-4.380189852,2,401.586011,152256,0,98388,0,nan
+Recon3D_BIOMASS_maintenance_f0.001.sfcase,hybrid,eps=0.1;Np=500;kp=10;sampler=crhmc;box=0,1,10600,5835,-0.2943710606,1,476.8260956,28064,0,800,0,nan

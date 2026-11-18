@@ -1,0 +1,10 @@
+# s12 (2026-11-17, agreed with vissarion): does B15 explain CB + ABW vol(P) overestimates on the cube (d200 +0.22/+0.38,
+# d1000 +0.83; N15)? Same jobs and seeds as s8/s11 (B13-fixed ABW, eps 0.1, wlen 1, max-ellipsoid rounding, logdet),
+# run with RELVOL_BIN=../build_abwfix_b15/relvol (override abw_b15_fix = abw_fix + B15 fix of
+# HPolytope::line_first_positive_intersect). Output identical to s8/s11 => no B15 escape occurred.
+cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+cases_big/cube_diag_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+cases_big1000/cube_diag_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+cases_big/cube_diag_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
