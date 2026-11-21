@@ -1,0 +1,7 @@
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=2 verbose=1
+[222.319 s] preround 1 steps=15100
+[583.615 s] preround 2 steps=30200
+[1333.1 s] preround 3 steps=45300
+[3370.24 s] hybrid pilot: 2 ratios, eps_i=0.070711
+[3579.51 s] hybrid level 0 r=0.102188 L/chain=800 ess=1798.400028 Rhat=1.001976
+[3702.43 s] hybrid level 1 r=0.200625 L/chain=400 ess=1445.775143 Rhat=0.999910

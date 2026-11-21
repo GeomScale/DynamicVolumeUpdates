@@ -1,0 +1,12 @@
+# s18 (2026-11-21, approved by vissarion: A and B). Runner with priority over s15_s16 (--free-checks 2 --free-interval 20).
+# A: ours (billiard, dense) on RECON1 x2 (d 1862), the same input on which two volumes (ABW) timed out at 48 h (s11):
+#    eps 0.1, Np 4000 (2d), preround 3, from the origin (ellround=0 lp=0), 3 seeds, 24 h.
+# B: Recon2 r1524 lambda 1e-3 arbiter (billiard -4.12/-3.89/-4.15 vs CRHMC hburn 1e5 -4.49/-4.23): CRHMC hburn 4e5,
+#    2 seeds; billiard preround 6, Np 5000, 2 seeds; 24 h.
+@bin=../build/relvol @timeout=86400 cases_r1k/RECON1_x2_ARGt4_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=4000 seed=1 verbose=1
+@bin=../build/relvol @timeout=86400 cases_r1k/RECON1_x2_ARGt4_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=4000 seed=2 verbose=1
+@bin=../build/relvol @timeout=86400 cases_r1k/RECON1_x2_ARGt4_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=4000 seed=3 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=400000 seed=3 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=400000 seed=4 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=6 Np=5000 seed=4 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=6 Np=5000 seed=5 verbose=1

@@ -6,6 +6,12 @@ Usage: run_jobs.py OUT JOBFILE [--cores 0,2,4,6] [--timeout SEC] [--stderr DIR] 
 JOBFILE: one job per line: '<case file> <method> key=value ...'. Jobs whose exact command already has a line in
 OUT.done are skipped (resumable). Failures/timeouts are logged to OUT.log. --stderr DIR keeps the full stderr of every
 finished job in DIR/<line number>.err (stage timings with verbose=1).
+A job line may start with '@bin=PATH' (binary for this job, relative to experiments/) and/or '@timeout=SEC' (cap for
+this job); the rest is passed to relvol. --wait-free: before each job a worker waits until no other relvol process is
+pinned to its core for three checks a minute apart (other runners start their next job within a second, so a core
+free for two minutes is not theirs any more); use it to share the PC with batches already running. A second
+--wait-free runner with fewer, shorter checks (e.g. --free-checks 2 --free-interval 20) takes freed cores first: it
+starts within a minute, before the first runner's third check, which then sees the core taken and starts over.
 """
 import argparse
 import os
@@ -25,6 +31,9 @@ def main():
     ap.add_argument("--cores", default="0,2,4,6")
     ap.add_argument("--timeout", type=float, default=3600)
     ap.add_argument("--stderr", default="")
+    ap.add_argument("--wait-free", action="store_true")
+    ap.add_argument("--free-checks", type=int, default=3, help="--wait-free: consecutive free checks needed (3)")
+    ap.add_argument("--free-interval", type=float, default=60, help="--wait-free: seconds between checks (60)")
     a = ap.parse_args()
     done = set()
     if os.path.exists(a.out + ".done"):
@@ -39,16 +48,49 @@ def main():
     t0 = time.time()
     count = [0]
 
+    def core_taken(core):
+        for pid in os.listdir("/proc"):
+            if not pid.isdigit():
+                continue
+            try:
+                with open(f"/proc/{pid}/cmdline", "rb") as f:
+                    argv = f.read().split(b"\0")
+                if not argv or not os.path.basename(argv[0]).startswith(b"relvol"):
+                    continue
+                if os.sched_getaffinity(int(pid)) == {int(core)}:
+                    return True
+            except (OSError, ProcessLookupError):
+                continue
+        return False
+
+    def wait_free(core):
+        free = 0
+        while free < a.free_checks:
+            free = 0 if core_taken(core) else free + 1
+            if free < a.free_checks:
+                time.sleep(a.free_interval)
+
     def worker(core):
         env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
         while True:
+            if a.wait_free:
+                if q.empty():
+                    return
+                wait_free(core)
             try:
                 ln, j = q.get_nowait()
             except queue.Empty:
                 return
-            cmd = ["taskset", "-c", core, BIN] + j.split()
+            toks, binary, tmax = j.split(), BIN, a.timeout
+            while toks and toks[0].startswith("@"):
+                k, v = toks.pop(0)[1:].split("=", 1)
+                if k == "bin":
+                    binary = v if os.path.isabs(v) else os.path.join(HERE, v)
+                elif k == "timeout":
+                    tmax = float(v)
+            cmd = ["taskset", "-c", core, binary] + toks
             try:
-                p = subprocess.run(cmd, capture_output=True, text=True, timeout=a.timeout, env=env)
+                p = subprocess.run(cmd, capture_output=True, text=True, timeout=tmax, env=env)
                 ok = p.returncode == 0 and p.stdout.strip()
                 if a.stderr:
                     os.makedirs(a.stderr, exist_ok=True)
@@ -71,7 +113,7 @@ def main():
                         f.write(j + "\nTIMEOUT\n" + err)
                 with lock:
                     with open(a.out + ".log", "a") as f:
-                        f.write(f"TIMEOUT {a.timeout}s {j}\n")
+                        f.write(f"TIMEOUT {tmax}s {j}\n")
                     with open(a.out + ".done", "a") as f:
                         f.write(j + "\n")
             with lock:

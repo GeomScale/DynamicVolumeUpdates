@@ -89,7 +89,7 @@ lams = [float(x) for x in a.lams.split(",")]
 os.makedirs(a.out, exist_ok=True)
 ypoly = f"{model}.y.poly"
 with open(os.path.join(a.out, ypoly), "w") as fo:
-    fo.write(f"# {model}: PR #520 full-dimensional form in y = (z - z*) / r ({centre} z*, radius {rc!r}); "
+    fo.write(f"# {model}: PR #520 full-dimensional form in y = (z - z*) / r ({centre} z*, radius {float(rc)!r}); "
              f"v = N (z* + r y) + shift\n{d} {m}\n")
     np.savetxt(fo, A, fmt="%.17g")
     fo.write(" ".join(repr(float(x)) for x in by) + "\n")
@@ -120,8 +120,8 @@ for j in pick:
                      f"[{vlo:.6g}, {vhi:.6g}]; dim {d}, {m} facets; y-coordinates (relvol: ellround=0 lp=0)\n")
             fo.write(f"poly:{ypoly}\n")
             fo.write(" ".join(repr(float(x)) for x in c) + "\n")
-            fo.write(f"{c0!r}\nnan\n")
+            fo.write(f"{float(c0)!r}\nnan\n")
         with open(os.path.join(a.out, f"{model}_{name}_f{lam:g}.sfcase"), "w") as fo:
-            fo.write(f"{sfrel}\n-\n{j}\n{c0v!r}\n")
+            fo.write(f"{sfrel}\n-\n{j}\n{float(c0v)!r}\n")
 print(f"{model}: n={n} candidates={len(cand)} reactions={[(ids[j] if ids else j) for j in pick]} "
       f"({time.time() - t0:.0f} s)")

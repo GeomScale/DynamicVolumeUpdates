@@ -1,0 +1,249 @@
+# s15 + s16 (2026-11-18, both approved by vissarion). One runner on all P-cores with --wait-free (shares the PC with s11/s13/s14).
+# s15 = accuracy of the tuned two-volume baseline: CB + ABW (B13+B15 fixes), eps 0.1/0.07/0.03 at wlen 1 and eps 0.07 at
+#   wlen 5, 5 seeds, 24 h cap; iAT BHMT 1e-3, cube_diag rho 1e-6 at d 200 and 500 (eps 0.1 wlen 1 seeds already in s8 skipped).
+# s16 = order polytopes (cases_order, make_cases_order.py: 2 and 4 disjoint chains at d 100/500/1000, random width-3 at d 64/128;
+#   rho ~ 1e-1..1e-10, exact): ours hybrid eps 0.1 Np max(500,2d), 3 seeds, 24 h; two volumes as s15 at eps 0.1 wlen 1, 3 seeds, 48 h.
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=abw logdet=1 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.03 walk=abw logdet=1 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.07 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.07 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.07 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.07 walk=abw logdet=1 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.07 walk=abw logdet=1 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.03 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.03 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.03 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.03 walk=abw logdet=1 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.03 walk=abw logdet=1 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases/cube_diag_d200_r1e-06.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=5 verbose=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-01.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-01.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-01.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-03.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-03.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-03.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-06.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-06.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-06.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-10.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-10.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d100_r1e-10.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-01.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-01.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-01.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-03.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-03.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-03.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-06.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-06.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-06.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-10.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-10.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d100_r1e-10.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-01.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-01.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-01.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-03.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-03.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-03.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-06.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-06.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-06.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-10.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-10.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d64_r1e-10.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-01.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-01.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-01.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-03.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-03.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-03.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-06.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-06.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-06.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-10.txt hybrid eps=0.1 Np=500 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-10.txt hybrid eps=0.1 Np=500 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_rand3_d128_r1e-10.txt hybrid eps=0.1 Np=500 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-01.txt hybrid eps=0.1 Np=1000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-01.txt hybrid eps=0.1 Np=1000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-01.txt hybrid eps=0.1 Np=1000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-03.txt hybrid eps=0.1 Np=1000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-03.txt hybrid eps=0.1 Np=1000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-03.txt hybrid eps=0.1 Np=1000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-06.txt hybrid eps=0.1 Np=1000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-06.txt hybrid eps=0.1 Np=1000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-06.txt hybrid eps=0.1 Np=1000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-10.txt hybrid eps=0.1 Np=1000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-10.txt hybrid eps=0.1 Np=1000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d500_r1e-10.txt hybrid eps=0.1 Np=1000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-01.txt hybrid eps=0.1 Np=1000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-01.txt hybrid eps=0.1 Np=1000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-01.txt hybrid eps=0.1 Np=1000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-03.txt hybrid eps=0.1 Np=1000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-03.txt hybrid eps=0.1 Np=1000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-03.txt hybrid eps=0.1 Np=1000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-06.txt hybrid eps=0.1 Np=1000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-06.txt hybrid eps=0.1 Np=1000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-06.txt hybrid eps=0.1 Np=1000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-10.txt hybrid eps=0.1 Np=1000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-10.txt hybrid eps=0.1 Np=1000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d500_r1e-10.txt hybrid eps=0.1 Np=1000 seed=3
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.07 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.07 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.07 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.07 walk=abw logdet=1 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.07 walk=abw logdet=1 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.03 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.03 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.03 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.03 walk=abw logdet=1 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.03 walk=abw logdet=1 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=4 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=5 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d100_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d100_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d64_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_rand3_d128_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-01.txt hybrid eps=0.1 Np=2000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-01.txt hybrid eps=0.1 Np=2000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-01.txt hybrid eps=0.1 Np=2000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-03.txt hybrid eps=0.1 Np=2000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-03.txt hybrid eps=0.1 Np=2000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-03.txt hybrid eps=0.1 Np=2000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-06.txt hybrid eps=0.1 Np=2000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-06.txt hybrid eps=0.1 Np=2000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-06.txt hybrid eps=0.1 Np=2000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-10.txt hybrid eps=0.1 Np=2000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-10.txt hybrid eps=0.1 Np=2000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains2_d1000_r1e-10.txt hybrid eps=0.1 Np=2000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-01.txt hybrid eps=0.1 Np=2000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-01.txt hybrid eps=0.1 Np=2000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-01.txt hybrid eps=0.1 Np=2000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-03.txt hybrid eps=0.1 Np=2000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-03.txt hybrid eps=0.1 Np=2000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-03.txt hybrid eps=0.1 Np=2000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-06.txt hybrid eps=0.1 Np=2000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-06.txt hybrid eps=0.1 Np=2000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-06.txt hybrid eps=0.1 Np=2000 seed=3
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-10.txt hybrid eps=0.1 Np=2000 seed=1
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-10.txt hybrid eps=0.1 Np=2000 seed=2
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-10.txt hybrid eps=0.1 Np=2000 seed=3
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d500_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains2_d1000_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-01.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d1000_r1e-10.txt naive eps=0.1 walk=abw logdet=1 seed=3 verbose=1

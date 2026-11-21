@@ -1,0 +1,7 @@
+@bin=../build/relvol @timeout=86400 cases_r1k/RECON1_x2_ARGt4_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=4000 seed=2 verbose=1
+[343.389 s] preround 1 steps=12100
+[906.762 s] preround 2 steps=24200
+[1435.55 s] preround 3 steps=36300
+[2477.15 s] hybrid pilot: 2 ratios, eps_i=0.070711
+[2599.82 s] hybrid level 0 r=0.097320 L/chain=709 ess=2366.008374 Rhat=0.999393
+[2673.58 s] hybrid level 1 r=0.175000 L/chain=400 ess=1190.307755 Rhat=1.002786

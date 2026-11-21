@@ -1,0 +1,5 @@
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=400000 seed=4 verbose=1
+[1.993 s] crhmc presolve: 5318 variables, 2888 equalities
+[23195.4 s] hybrid-crhmc level 1 t-c0=3.006e-01 dim(prev body)=5318 next dim=5319
+[26066.9 s] hybrid-crhmc level 0 r=0.041477 L/chain=112640 ess=4688.935398 tau=96.090042 Rhat=1.001048 eta=0.150263
+[26127.8 s] hybrid-crhmc level 1 r=0.397943 L/chain=2212 ess=319.644159 tau=27.680781 Rhat=1.022152 eta=0.165289

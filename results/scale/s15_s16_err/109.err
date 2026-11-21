@@ -1,0 +1,5 @@
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_big/cube_diag_d500_r1e-06.txt naive eps=0.1 walk=abw logdet=1 seed=5 verbose=1
+[0.490447 s] rounding: log round_val = -0.000223, log|det T| = -0.000223
+[544.079 s] vol(P) done: log vol(P) = 346.666953
+[549.828 s] rounding: log round_val = -68.942369, log|det T| = -68.942369
+[1214.06 s] log vol(P) = 346.666953, log vol(P cap H) = 332.535155

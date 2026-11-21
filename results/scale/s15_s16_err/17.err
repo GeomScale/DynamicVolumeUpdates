@@ -1,0 +1,5 @@
+@bin=../build_abwfix_b15/relvol @timeout=86400 cases_metabolic/iAT_PLT_636_BHMT_f0.001.txt naive eps=0.07 walk=abw logdet=1 wlen=5 seed=5 verbose=1
+[7.17744 s] rounding: log round_val = 478.619638, log|det T| = 478.619638
+[714.005 s] vol(P) done: log vol(P) = 746.980667
+[719.863 s] rounding: log round_val = 467.349402, log|det T| = 467.349402
+[1385.32 s] log vol(P) = 746.980667, log vol(P cap H) = 735.583394

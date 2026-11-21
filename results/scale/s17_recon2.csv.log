@@ -1,0 +1,1 @@
+TIMEOUT 172800.0s @bin=../build_abwfix_b15/relvol @timeout=172800 cases_recon2min/Recon2min_r1524_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1

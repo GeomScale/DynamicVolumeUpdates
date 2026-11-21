@@ -1,0 +1,5 @@
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_order/order_chains4_d500_r1e-03.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+[0.767704 s] rounding: log round_val = -inf, log|det T| = -2425.822305
+[609.77 s] vol(P) done: log vol(P) = -1927.666841
+[611.087 s] rounding: log round_val = -inf, log|det T| = -2432.329860
+[1250.75 s] log vol(P) = -1927.666841, log vol(P cap H) = -1934.895104

@@ -1,0 +1,1 @@
+TIMEOUT 172800.0s cases_r1k/RECON1_x2_ARGt4_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1

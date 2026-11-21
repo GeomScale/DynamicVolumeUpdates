@@ -1,0 +1,1 @@
+@bin=../build/relvol @timeout=86400 cases_order/order_chains4_d1000_r1e-01.txt hybrid eps=0.1 Np=2000 seed=1

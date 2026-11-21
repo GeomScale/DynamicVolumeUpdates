@@ -1,0 +1,19 @@
+# s17 (2026-11-19, approved by vissarion): Recon2 for the paper. Export without the HiGHS time limit (R14 rerun, one
+# thread; 5533 rows, d 2430), validated exactly by relvol/tools/validate_export_sparse.py; cases_recon2min from
+# generators/make_metabolic.py (seed 1: same reactions as the 9001-row export). Cut r1524 at lambda 1e-3 and 1e-5.
+# Ours billiard (dense y-form) 3 seeds 24 h; ours CRHMC (sparse, export-independent) hburn 1e5, 2 seeds, 24 h; two
+# volumes CB + ABW (B13+B15) eps 0.1 wlen 1, 2 seeds, 48 h. Runner with priority over s15_s16 (--free-checks 2 --free-interval 20).
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=1 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=2 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_recon2min/Recon2min_r1524_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_recon2min/Recon2min_r1524_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=100000 seed=1 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=100000 seed=2 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=1 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=2 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=3 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_recon2min/Recon2min_r1524_f1e-05.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_recon2min/Recon2min_r1524_f1e-05.txt naive eps=0.1 walk=abw logdet=1 seed=2 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=100000 seed=1 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=100000 seed=2 verbose=1

@@ -1,0 +1,11 @@
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=1 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=2 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=3 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=1 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=2 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f1e-05.txt hybrid eps=0.1 target=pilot ellround=0 lp=0 preround=3 Np=5000 seed=3 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=100000 seed=1 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=100000 seed=1 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f0.001.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=100000 seed=2 verbose=1
+@bin=../build/relvol @timeout=86400 cases_recon2min/Recon2min_r1524_f1e-05.sfcase hybrid sampler=crhmc cweight=0 eps=0.1 hburn=100000 seed=2 verbose=1
+@bin=../build_abwfix_b15/relvol @timeout=172800 cases_recon2min/Recon2min_r1524_f0.001.txt naive eps=0.1 walk=abw logdet=1 seed=1 verbose=1
