@@ -21,6 +21,12 @@ Other files:
 - `pc/summary_d500_d1000.txt`, `pc/summary_fixedgeom.txt`: the d = 500/1000 and fixed-geometry tables.
 - `laptop/e14_*.txt`, `laptop/e15_*.txt`: logs of the single-command sampler checks.
 - `laptop/e16_psm_ecoli_b27.csv`, `laptop/e14_psm_check.csv`: the PolytopeSamplerMatlab checks.
+- `export_timing/`: the export pipeline (simplify_export, make_metabolic.py, make_blockdiag.py) timed end to end
+  on the PC by `experiments/run_export_timing_pc.sh`, two repetitions per model (`summary.csv`: wall/CPU/peak RSS
+  per stage), plus relvol's input-reading time (`read_*.txt`). iAT_PLT_636 and RECON1 reproduce the paper's inputs
+  bit for bit. Recon2min does not: this export has 5534 rows against 5533, so every case file differs. The
+  validator (`validate/recon2_pc_nolimit.val.log`) shows it is the same polytope plus one redundant row.
+  simplify() is reproducible on one machine but not across machines.
 - `laptop/e12_licence_lost.csv`: MATLAB jobs lost when the licence server dropped. They were rerun; this file is
   kept for the record.
 

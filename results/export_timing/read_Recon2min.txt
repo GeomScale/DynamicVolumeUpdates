@@ -1,0 +1,3 @@
+Recon2min_r1524_f0.001.txt rep 1: read input: 1.71395 s (d=2430, m=5533)
+Recon2min_r1524_f0.001.txt rep 2: read input: 1.71134 s (d=2430, m=5533)
+Recon2min_r1524_f0.001.txt rep 3: read input: 1.71198 s (d=2430, m=5533)

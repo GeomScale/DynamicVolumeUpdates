@@ -70,7 +70,7 @@ It prints one CSV line (with `verbose=1`, stage messages go to stderr):
 
 ### Methods and keys (defaults in parentheses)
 
-- **common:** `seed` (1), `k` walk steps per recorded point (1), `burn` (100), `verbose` (0).
+- **common:** `seed` (1), `k` walk steps per recorded point (1), `burn` (100), `verbose` (0), `readtime` (0; 1 prints the input-reading time to stderr, which the CSV time excludes), `readonly` (0; 1 exits after reading).
 - **setup (billiard methods):** `ellround` (1): volesti's max-inscribed-ellipsoid rounding of P; `ellround=0` skips
   it and starts at the origin, which must be strictly inside (b > 0). `lp` (1): the two LPs for t_lo, t_hi;
   `lp=0` skips them and needs a numeric c0 strictly inside (t_lo, t_hi). Both are for large models whose case files

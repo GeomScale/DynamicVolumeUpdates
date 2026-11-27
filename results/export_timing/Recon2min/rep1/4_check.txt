@@ -1,0 +1,33 @@
+export .poly: 7a88ce7359cbb66b1f72d5c360d05ce1 new, e85ba6ca8cab2e89d870236c2245be4f data/models/Recon2min.poly
+DIFF Recon2min_r1524_f0.001.txt
+DIFF Recon2min_r1524_f0.1.txt
+DIFF Recon2min_r1524_f1e-05.txt
+DIFF Recon2min_r1883_f0.001.txt
+DIFF Recon2min_r1883_f0.1.txt
+DIFF Recon2min_r1883_f1e-05.txt
+DIFF Recon2min_r213_f0.001.txt
+DIFF Recon2min_r213_f0.1.txt
+DIFF Recon2min_r213_f1e-05.txt
+DIFF Recon2min_r2878_f0.001.txt
+DIFF Recon2min_r2878_f0.1.txt
+DIFF Recon2min_r2878_f1e-05.txt
+DIFF Recon2min_r3130_f0.001.txt
+DIFF Recon2min_r3130_f0.1.txt
+DIFF Recon2min_r3130_f1e-05.txt
+DIFF Recon2min_r4806_f0.001.txt
+DIFF Recon2min_r4806_f0.1.txt
+DIFF Recon2min_r4806_f1e-05.txt
+DIFF Recon2min_r5322_f0.001.txt
+DIFF Recon2min_r5322_f0.1.txt
+DIFF Recon2min_r5322_f1e-05.txt
+DIFF Recon2min_r7158_f0.001.txt
+DIFF Recon2min_r7158_f0.1.txt
+DIFF Recon2min_r7158_f1e-05.txt
+DIFF Recon2min_r7163_f0.001.txt
+DIFF Recon2min_r7163_f0.1.txt
+DIFF Recon2min_r7163_f1e-05.txt
+DIFF Recon2min_r923_f0.001.txt
+DIFF Recon2min_r923_f0.1.txt
+DIFF Recon2min_r923_f1e-05.txt
+DIFF Recon2min.y.poly
+cases vs /home/vissarion/relvol_paper/experiments/cases_recon2min: identical 0, different 31, not in reference 0

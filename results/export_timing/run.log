@@ -1,0 +1,27 @@
+29:    highs.setOptionValue("threads", 1);   // export timing: no time limit (R14)
+[2026-11-24 16:00:25] build build_tools_nolimit
+[2026-11-24 16:03:38] build build_readtime
+[2026-11-24 16:04:14] builds done
+[2026-11-24 16:04:14] iAT_PLT_636 rep 1: export
+[2026-11-24 16:04:14] RECON1 rep 1: export
+[2026-11-24 16:04:14] Recon2min rep 1: export
+[2026-11-24 16:04:16] iAT_PLT_636 rep 1: cases
+[2026-11-24 16:04:17] iAT_PLT_636 rep 1: products
+[2026-11-24 16:04:18] iAT_PLT_636 rep 1: products vs cases_iatk/cases_r1k: identical 8, different 0
+[2026-11-24 16:04:18] iAT_PLT_636 rep 2: export
+[2026-11-24 16:04:20] iAT_PLT_636 rep 2: cases
+[2026-11-24 16:04:21] iAT_PLT_636 rep 2: products
+[2026-11-24 16:04:21] iAT_PLT_636 rep 2: products vs cases_iatk/cases_r1k: identical 8, different 0
+[2026-11-24 16:05:06] RECON1 rep 1: cases
+[2026-11-24 16:06:01] RECON1 rep 1: products
+[2026-11-24 16:06:03] RECON1 rep 1: products vs cases_iatk/cases_r1k: identical 2, different 0
+[2026-11-24 16:06:03] RECON1 rep 2: export
+[2026-11-24 16:06:56] RECON1 rep 2: cases
+[2026-11-24 16:07:51] RECON1 rep 2: products
+[2026-11-24 16:07:54] RECON1 rep 2: products vs cases_iatk/cases_r1k: identical 2, different 0
+[2026-11-24 16:10:43] Recon2min rep 1: cases
+[2026-11-24 16:10:50] Recon2min rep 1: cases vs /home/vissarion/relvol_paper/experiments/cases_recon2min: identical 0, different 31, not in reference 0
+[2026-11-24 16:10:50] Recon2min rep 2: export
+[2026-11-24 16:17:17] Recon2min rep 2: cases
+[2026-11-24 16:17:24] Recon2min rep 2: cases vs /home/vissarion/relvol_paper/experiments/cases_recon2min: identical 0, different 31, not in reference 0
+[2026-11-24 16:17:29] done; /home/vissarion/relvol_paper/results/export_timing/summary.csv

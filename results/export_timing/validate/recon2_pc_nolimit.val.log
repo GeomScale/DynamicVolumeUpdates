@@ -1,0 +1,8 @@
+model m=5063 n=7440; export d=2430 rows=5534; read 2 s
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+(1) FVA: 2123 fixed on P, 2123 fixed in the export; 578 s
+(2) |S N|=5.79e-11 |S shift|=0 rank N=2430 d=2430 d(P)=2430; 605 s
+(3) 5534 rows -> 6502 distinct bounds, 0 unmapped; 607 s
+(4) 4132 dropped bounds, 0 not implied (largest excess 1.14e-15 of the range); 1084 s
+VALID: 0 problems; 1084 s

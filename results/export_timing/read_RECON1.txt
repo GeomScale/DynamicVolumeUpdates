@@ -1,0 +1,6 @@
+RECON1_ARGt4_f0.001.txt rep 1: read input: 0.267847 s (d=931, m=2151)
+RECON1_ARGt4_f0.001.txt rep 2: read input: 0.267309 s (d=931, m=2151)
+RECON1_ARGt4_f0.001.txt rep 3: read input: 0.267608 s (d=931, m=2151)
+RECON1_x2_ARGt4_f0.001.txt rep 1: read input: 0.705899 s (d=1862, m=4302)
+RECON1_x2_ARGt4_f0.001.txt rep 2: read input: 0.710075 s (d=1862, m=4302)
+RECON1_x2_ARGt4_f0.001.txt rep 3: read input: 0.709079 s (d=1862, m=4302)

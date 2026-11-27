@@ -1,0 +1,17 @@
+model,rep,stage,wall_s,user_s,sys_s,maxrss_mb,exit
+RECON1,1,1_export,52.4,52.2,0.2,497,0
+RECON1,1,2_cases,54.5,54.2,0.1,418,0
+RECON1,1,3_products,2.1,2.1,0.1,201,0
+RECON1,2,1_export,53.1,52.9,0.1,497,0
+RECON1,2,2_cases,55.2,55.1,0.1,417,0
+RECON1,2,3_products,2.1,2.1,0.1,202,0
+Recon2min,1,1_export,389.2,388.1,1.1,1792,0
+Recon2min,1,2_cases,6.2,5.9,0.4,1329,0
+Recon2min,2,1_export,387.2,386.0,1.1,1792,0
+Recon2min,2,2_cases,6.2,5.8,0.4,1329,0
+iAT_PLT_636,1,1_export,2.4,2.4,0.0,55,0
+iAT_PLT_636,1,2_cases,0.6,0.5,0.0,87,0
+iAT_PLT_636,1,3_products,0.7,0.7,0.0,50,0
+iAT_PLT_636,2,1_export,2.4,2.4,0.0,55,0
+iAT_PLT_636,2,2_cases,0.5,0.5,0.0,88,0
+iAT_PLT_636,2,3_products,0.7,0.7,0.0,50,0

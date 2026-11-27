@@ -22,7 +22,9 @@
 //   vdirect, crhmccheck - sampler checks (volesti RDHR/CDHR/billiard direct sampling; CRHMC indicator mean and tau).
 //
 // Usage: relvol <case file> <method> [key=value ...]          (see README.md in this directory for every key)
-//   common : seed (1), k (walk steps per recorded point, 1), burn (100), verbose (0)
+//   common : seed (1), k (walk steps per recorded point, 1), burn (100), verbose (0),
+//            readtime (0; 1 = print the input-reading time to stderr, which time_s excludes), readonly (0; 1 = exit
+//            after reading)
 //   split  : N (1000), p0 (0.1)            direct: N, k          naive: eps, walk (abw|bw|cg_cdhr|cg_ball), round (1)
 //   hybrid : eps (0.1), Np (500), kp (3), chains (4), Rmax (1.05), Lmax (1e8 steps), target (rhat|pilot),
 //            preround (0: rounds of sample-and-whiten before the pilot)
@@ -1241,6 +1243,7 @@ int main(int argc, char** argv) {
   std::string Wspec = get("W", "note");
   double Wcap = std::stod(get("Wcap", "100"));
 
+  auto t_read = Clock::now();   // input reading is outside time_s; readtime=1 reports it on stderr
   Case cs;
   OrigProb sfP;
   bool is_sf = file.size() > 7 && file.substr(file.size() - 7) == ".sfcase";
@@ -1286,6 +1289,9 @@ int main(int argc, char** argv) {
     std::cerr << "cannot read " << file << "\n";
     return 2;
   }
+  if (get("readtime", "0") == "1")
+    std::cerr << "read input: " << seconds_since(t_read) << " s (d=" << cs.d << ", m=" << cs.m << ")" << std::endl;
+  if (get("readonly", "0") == "1") return 0;   // with readtime=1: time the reading alone, run nothing
   std::string name = file.substr(file.find_last_of('/') + 1);
   auto t_start = Clock::now();
   g_t0 = t_start;
