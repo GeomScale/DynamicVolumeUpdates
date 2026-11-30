@@ -383,6 +383,21 @@ struct Rounded {
 
 static const NT INF = std::numeric_limits<NT>::infinity();
 
+// Schedule-pass decision (Algorithm 1): with u the (ns+1)-th smallest projection, stop at c0 if u <= c0, i.e. if at
+// least ns+1 points satisfy the cut; otherwise continue with the threshold u. Returns true to stop; sets t.
+// Since v3 (2026-11-29); before, the pilot stopped once ns points satisfied the cut. Checked by `relvol selftest`.
+static bool schedule_step(std::vector<NT> const& z, int ns, NT c0, NT& t) {
+  long below = std::count_if(z.begin(), z.end(), [&](NT v) { return v <= c0; });
+  if (below > ns) {
+    t = c0;
+    return true;
+  }
+  std::vector<NT> zs = z;
+  std::nth_element(zs.begin(), zs.begin() + ns, zs.end());
+  t = std::max(c0, zs[ns]);
+  return false;
+}
+
 static Result run_split(Rounded const& R, int N, double p0, int k, int burn, std::mt19937_64& rng) {
   Result res;
   int d = R.A.cols();
@@ -832,19 +847,18 @@ static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0
   for (int level = 0; level < 2000; ++level) {
     std::vector<NT> z(pts.size());
     for (size_t j = 0; j < pts.size(); ++j) z[j] = zval(C, pts[j]);
-    int below = std::count_if(z.begin(), z.end(), [&](NT v) { return v <= R.t0; });
-    // stop iff the (ns+1)-th order statistic is <= c0 (at least ns+1 points below c0): continuing then depends on that
-    // order statistic alone, so given it the ns seeds stay i.i.d. uniform below it (since v3; before: below >= ns)
-    if (below > ns) {
+    // stop iff the (ns+1)-th order statistic is <= c0: continuing then depends on that order statistic alone, so given
+    // it the ns seeds stay i.i.d. uniform below it (since v3; before: stop once ns points were below c0)
+    NT t;
+    if (schedule_step(z, ns, R.t0, t)) {
       lev.push_back({C, t_body, R.t0, pts, VT(), MT()});
       break;
     }
     std::vector<int> idx(pts.size());
     std::iota(idx.begin(), idx.end(), 0);
     std::nth_element(idx.begin(), idx.begin() + ns, idx.end(), [&](int a, int b) { return z[a] < z[b]; });
-    // threshold = the (ns+1)-th smallest z: given it, the ns points below are i.i.d. uniform on the next body
+    // threshold t = the (ns+1)-th smallest z: given it, the ns points below are i.i.d. uniform on the next body
     // (order statistics), so the seeds are exact starts (until 2026-11-12: midpoint of the ns-th and (ns+1)-th)
-    NT t = std::max(R.t0, z[idx[ns]]);
     lev.push_back({C, t_body, t, pts, VT(), MT()});
     C = whiten(C, pts, &lev.back().mu, &lev.back().Lc);
     std::vector<VT> seeds;
@@ -1036,14 +1050,12 @@ static Result run_hybrid_crhmc(OrigProb const& P, double eps, int Np, int kp, do
   auto ch = crhmc_body(P, INF, rng, res, burn);
   for (int level = 0; level < 2000; ++level) {
     std::vector<NT> z = crhmc_draw(*ch, Np, res, kp);
-    int below = std::count_if(z.begin(), z.end(), [&](NT v) { return v <= P.t0; });
-    if (below > ns) {   // as in the billiard pilot (since v3)
+    NT t;
+    if (schedule_step(z, ns, P.t0, t)) {   // as in the billiard pilot (since v3)
+      long below = std::count_if(z.begin(), z.end(), [&](NT v) { return v <= P.t0; });
       lev.push_back({t_body, P.t0, std::move(ch), double(below) / Np});
       break;
     }
-    std::vector<NT> zs = z;
-    std::nth_element(zs.begin(), zs.begin() + ns, zs.end());
-    NT t = std::max(P.t0, zs[ns]);   // the (ns+1)-th smallest z, as in the billiard pilot
     lev.push_back({t_body, t, std::move(ch), double(std::count_if(z.begin(), z.end(), [&](NT v) { return v <= t; })) / Np});
     ch = crhmc_body(P, t, rng, res, burn);
     t_body = t;
@@ -1313,7 +1325,23 @@ static double log_volume(MT const& A, VT const& b, double eps, unsigned seed) {
 
 // ---------------------------------------------------------------------------------------------------------------
 
+// `relvol selftest`: both branches of the schedule-pass decision on the projections (0.1, 0.2, 0.7, 0.9) with ns = 1
+static int selftest() {
+  std::vector<NT> z = {0.7, 0.1, 0.9, 0.2};
+  NT t;
+  bool stop1 = schedule_step(z, 1, 0.25, t);
+  bool ok1 = stop1 && t == NT(0.25);   // two points <= 0.25: stop at c0
+  NT t2;
+  bool stop2 = schedule_step(z, 1, 0.15, t2);
+  bool ok2 = !stop2 && t2 == NT(0.2);   // one point <= 0.15: continue at u = 0.2
+  std::cout << "schedule step, c0=0.25: " << (stop1 ? "stop" : "continue") << " t=" << t << (ok1 ? " ok" : " FAIL")
+            << "\nschedule step, c0=0.15: " << (stop2 ? "stop" : "continue") << " t=" << t2 << (ok2 ? " ok" : " FAIL")
+            << "\n";
+  return ok1 && ok2 ? 0 : 1;
+}
+
 int main(int argc, char** argv) {
+  if (argc == 2 && std::string(argv[1]) == "selftest") return selftest();
   if (argc < 3) {
     std::cerr << "usage: relvol <case> <split|note|hybrid|repo|naive|direct> [key=value ...]\n";
     return 2;

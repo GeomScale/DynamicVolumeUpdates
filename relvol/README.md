@@ -51,6 +51,7 @@ case files.
 ```sh
 build/relvol <case file> <method> [key=value ...]
 build/relvol experiments/cases/simplex_d50_r1e-06.txt hybrid eps=0.1 seed=1 verbose=1
+build/relvol selftest      # both branches of the schedule-pass stop test; exit code 0 on success
 ```
 
 It prints one CSV line (with `verbose=1`, stage messages go to stderr):
