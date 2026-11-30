@@ -1,0 +1,39 @@
+# v2 (results/pc_v2) vs v3 (results/pc_v3), paired by case, params, seed. experiments/analysis/v3_vs_v2.py and v3_crhmc_lognormal.py, run from results/
+v3 rows 1821 paired with v2 1792 v3 only 29
+  eps ver     n  mean err  rms err rms/eps |err|>2eps    med t  tot t h  med steps mean lev fails
+ 0.03  v2   460   +0.0047   0.0296    0.99      0.048      3.2    13.42     370502     5.53     0
+ 0.03  v3   460   +0.0024   0.0292    0.97      0.048      3.3    14.15     385494     5.56     0
+  0.1  v2   722   -0.0031   0.0918    0.92      0.032      1.1    30.30      35276     5.38     0
+  0.1  v3   722   -0.0019   0.0906    0.91      0.017      1.1    32.20      35862     5.40     0
+  0.3  v2   608   -0.0421   0.2641    0.88      0.023      0.4     1.67      17900     8.71     0
+  0.3  v3   608   -0.0514   0.2453    0.82      0.018      0.4     1.69      18700     8.74     0
+
+eps=0.03: steps v3/v2 quartiles 0.97 0.99 1.01 1.03 1.07; time ratio median 1.01; levels changed 14/460 (mean +0.03)
+eps=0.1: steps v3/v2 quartiles 0.98 1.00 1.02 1.05 1.10; time ratio median 1.00; levels changed 17/724 (mean +0.02)
+eps=0.3: steps v3/v2 quartiles 1.00 1.00 1.02 1.08 1.13; time ratio median 1.01; levels changed 16/608 (mean +0.03)
+
+by eps x rho (exact cases):
+eps=0.03 rho=1e-01  v2: n=115 mean +0.0045 sd 0.0282 v3: n=115 mean +0.0026 sd 0.0266
+eps=0.03 rho=1e-03  v2: n=115 mean +0.0072 sd 0.0273 v3: n=115 mean +0.0039 sd 0.0298
+eps=0.03 rho=1e-06  v2: n=115 mean +0.0061 sd 0.0289 v3: n=115 mean +0.0015 sd 0.0283
+eps=0.03 rho=1e-10  v2: n=115 mean +0.0008 sd 0.0324 v3: n=115 mean +0.0015 sd 0.0321
+eps=0.1 rho=1e-01  v2: n=149 mean +0.0005 sd 0.0863 v3: n=149 mean -0.0023 sd 0.0808
+eps=0.1 rho=1e-03  v2: n=149 mean +0.0005 sd 0.0856 v3: n=149 mean -0.0024 sd 0.0911
+eps=0.1 rho=1e-06  v2: n=149 mean -0.0011 sd 0.0999 v3: n=149 mean +0.0064 sd 0.0925
+eps=0.1 rho=1e-10  v2: n=149 mean -0.0144 sd 0.0988 v3: n=149 mean -0.0082 sd 0.1018
+eps=0.3 rho=1e-01  v2: n=140 mean +0.0010 sd 0.1459 v3: n=140 mean +0.0007 sd 0.1491
+eps=0.3 rho=1e-03  v2: n=140 mean -0.0547 sd 0.2662 v3: n=140 mean -0.0771 sd 0.2269
+eps=0.3 rho=1e-06  v2: n=140 mean -0.0487 sd 0.2832 v3: n=140 mean -0.0384 sd 0.2635
+eps=0.3 rho=1e-10  v2: n=140 mean -0.0619 sd 0.3022 v3: n=140 mean -0.0567 sd 0.2854
+eps=0.3 rho=1e-30  v2: n=24 mean +0.0510 sd 0.2802 v3: n=24 mean -0.1064 sd 0.2682
+eps=0.3 rho=1e-60  v2: n=24 mean -0.1597 sd 0.2938 v3: n=24 mean -0.1961 sd 0.2117
+
+unpaired v3 rows:
+[(('cube_diag_d500_r1e-10.txt', 'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0;target=pilot'), 2), (('simplex_d500_r1e-10.txt', 'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0;target=pilot'), 2), (('cube_e1_d500_r1e-06.txt', 'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0;target=pilot'), 2), (('cube_diag_d500_r1e-06.txt', 'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0;target=pilot'), 2), (('cube_e1_d500_r1e-03.txt', 'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0;target=pilot'), 2), (('cube_diag_d500_r1e-03.txt', 'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0;target=pilot'), 2), (('simplex_d500_r1e-06.txt', 'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0;target=pilot'), 2), (('simplex_d500_r1e-03.txt', 'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0;target=pilot'), 2), (('cube_e1_d500_r1e-01.txt', 'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0;target=pilot'), 2), (('cube_diag_d500_r1e-01.txt', 'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0;target=pilot'), 2)]
+
+crhmc v2 29 v3 29 params v2: {'eps=0.1;Np=500;kp=10;sampler=crhmc;box=0'}
+v2 29 mean +0.0158 rms 0.1166 tot time h 3.21
+v3 29 mean -0.0221 rms 0.1045 tot time h 3.28
+missing in v3: []
+
+eps=0.3 rho<=1e-6 (v3,n=280): mean log err -0.0476, -var/2 -0.0375, mean(rho_hat/rho)-1 -0.0101 (se 0.0165)

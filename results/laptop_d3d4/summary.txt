@@ -1,0 +1,74 @@
+# D3a/D3b/D4, laptop 2026-11-29/30. experiments/analysis/d3a_tau.py, d3b_starts.py, d4_growbox.py, run from results/laptop_d3d4/
+## D3a
+median Geyer tau over levels and 2 seeds (max over levels in brackets)
+family                  d=10          d=20          d=50         d=100         d=200
+cube_diag        2.75 [ 3.1]   3.06 [ 3.5]   3.08 [ 3.5]   3.05 [ 3.5]   2.95 [ 3.4]
+cube_e1          1.07 [ 1.4]   1.08 [ 1.4]   1.08 [ 1.4]   1.08 [ 1.4]   1.08 [ 1.4]
+cubeill_diag     2.67 [ 3.0]   3.12 [ 3.5]   3.11 [ 3.6]   3.01 [ 3.7]   3.00 [ 3.4]
+simplex          2.71 [ 3.1]   3.17 [ 3.4]   3.11 [ 3.6]   2.99 [ 3.5]   3.12 [ 3.9]
+simplexill       2.58 [ 2.9]   3.15 [ 3.5]   3.13 [ 3.5]   3.05 [ 3.5]   3.10 [ 3.6]
+
+ratio Geyer / batch means (median), between-chain / Geyer (median)
+cube_diag       1.02  0.98    1.02  1.00    1.02  0.91    1.02  1.05    1.02  1.01  
+cube_e1         0.99  0.96    0.98  1.05    0.99  0.92    0.99  0.90    0.99  0.88  
+cubeill_diag    1.01  1.08    1.02  0.98    1.02  1.04    1.02  0.93    1.02  0.82  
+simplex         1.02  0.99    1.03  0.84    1.03  0.95    1.02  0.98    1.03  1.04  
+simplexill      1.01  0.83    1.02  0.90    1.02  0.90    1.02  0.85    1.01  0.87  
+
+## D3b
+variant                n  mean err  rms/eps |e|>2eps  steps/base med  refl/base med fails
+warm+tau0=3         1250   -0.0021     0.88    0.024            1.10           1.11     0
+fresh+ESS           1250   -0.0078     0.97    0.043            1.51           1.51     0
+fresh+tau0=3        1250   -0.0073     0.89    0.034            1.78           1.84     0
+warm+ESS (v3 PC)     250   +0.0037     0.95    0.016            1.00           1.00     0
+base seeds per case: [5]
+
+rms/eps by family (warm+tau0 | fresh+tau0 | fresh+ESS):
+  cube_e1        0.65  0.64  0.93
+  cube_diag      0.90  0.94  0.92
+  cubeill_diag   0.90  0.98  1.03
+  simplex        0.96  0.95  1.01
+  simplexill     0.95  0.91  0.96
+
+rms/eps by d (warm+tau0 | fresh+tau0 | fresh+ESS):
+  d=10   0.83  0.81  0.93
+  d=20   0.92  0.89  0.98
+  d=50   0.82  0.95  0.96
+  d=100  0.91  0.91  0.94
+  d=200  0.92  0.89  1.04
+
+## D4
+fixed lambda=0.5:
+  growbox_l0.5_d10.txt     n= 10 log(1/rho)=   2.89 mean +0.0271 rms/eps 1.05 lev   2.0 med refl 7.98e+04 med t 0.0s
+  growbox_l0.5_d20.txt     n= 10 log(1/rho)=   5.75 mean +0.0394 rms/eps 0.77 lev   3.0 med refl 3.58e+05 med t 0.1s
+  growbox_l0.5_d50.txt     n= 10 log(1/rho)=  14.38 mean +0.0163 rms/eps 0.60 lev   6.9 med refl 4.25e+06 med t 1.2s
+  growbox_l0.5_d100.txt    n= 10 log(1/rho)=  28.77 mean +0.0077 rms/eps 1.22 lev  13.0 med refl 2.7e+07 med t 13.1s
+  growbox_l0.5_d200.txt    n= 10 log(1/rho)=  57.54 mean +0.0137 rms/eps 0.76 lev  25.8 med refl 2.07e+08 med t 200.3s
+fixed lambda=0.1:
+  growbox_l0.1_d10.txt     n= 10 log(1/rho)=   6.46 mean +0.0193 rms/eps 0.89 lev   3.1 med refl 1.77e+05 med t 0.0s
+  growbox_l0.1_d20.txt     n= 10 log(1/rho)=  12.12 mean +0.0283 rms/eps 0.92 lev   5.9 med refl 1.21e+06 med t 0.2s
+  growbox_l0.1_d50.txt     n= 10 log(1/rho)=  29.90 mean +0.0039 rms/eps 1.11 lev  13.7 med refl 1.59e+07 med t 4.5s
+  growbox_l0.1_d100.txt    n= 10 log(1/rho)=  59.78 mean +0.0174 rms/eps 0.79 lev  26.7 med refl 1.12e+08 med t 56.1s
+  growbox_l0.1_d200.txt    n= 10 log(1/rho)= 119.57 mean +0.0204 rms/eps 1.42 lev  53.0 med refl 8.56e+08 med t 842.0s
+fixed rho:
+  growbox_d10_r1e-01.txt   n= 25 log(1/rho)=   2.30 mean -0.0048 rms/eps 0.72 lev   1.6 med refl 6.95e+04 med t 0.0s
+  growbox_d20_r1e-01.txt   n= 25 log(1/rho)=   2.30 mean +0.0266 rms/eps 0.77 lev   1.6 med refl 1.5e+05 med t 0.0s
+  growbox_d50_r1e-01.txt   n= 25 log(1/rho)=   2.30 mean -0.0088 rms/eps 0.66 lev   1.6 med refl 3.77e+05 med t 0.1s
+  growbox_d100_r1e-01.txt  n= 25 log(1/rho)=   2.30 mean -0.0296 rms/eps 0.88 lev   1.6 med refl 7.52e+05 med t 0.3s
+  growbox_d200_r1e-01.txt  n= 25 log(1/rho)=   2.30 mean -0.0429 rms/eps 0.94 lev   1.3 med refl 8.93e+05 med t 1.1s
+  growbox_d10_r1e-03.txt   n= 25 log(1/rho)=   6.91 mean +0.0137 rms/eps 0.92 lev   3.8 med refl 2.4e+05 med t 0.0s
+  growbox_d20_r1e-03.txt   n= 25 log(1/rho)=   6.91 mean -0.0050 rms/eps 0.90 lev   3.5 med refl 4.98e+05 med t 0.1s
+  growbox_d50_r1e-03.txt   n= 25 log(1/rho)=   6.91 mean -0.0069 rms/eps 1.09 lev   3.7 med refl 1.36e+06 med t 0.4s
+  growbox_d100_r1e-03.txt  n= 25 log(1/rho)=   6.91 mean -0.0401 rms/eps 1.09 lev   3.7 med refl 2.7e+06 med t 1.2s
+  growbox_d200_r1e-03.txt  n= 25 log(1/rho)=   6.91 mean +0.0491 rms/eps 1.09 lev   3.4 med refl 4.36e+06 med t 4.0s
+  growbox_d10_r1e-06.txt   n= 25 log(1/rho)=  13.82 mean +0.0046 rms/eps 0.89 lev   6.6 med refl 5.98e+05 med t 0.1s
+  growbox_d20_r1e-06.txt   n= 25 log(1/rho)=  13.82 mean -0.0228 rms/eps 1.04 lev   6.4 med refl 1.35e+06 med t 0.2s
+  growbox_d50_r1e-06.txt   n= 25 log(1/rho)=  13.82 mean -0.0117 rms/eps 1.04 lev   6.7 med refl 4.06e+06 med t 1.1s
+  growbox_d100_r1e-06.txt  n= 25 log(1/rho)=  13.82 mean -0.0081 rms/eps 0.74 lev   6.7 med refl 7.97e+06 med t 3.7s
+  growbox_d200_r1e-06.txt  n= 25 log(1/rho)=  13.82 mean -0.0099 rms/eps 0.97 lev   6.6 med refl 1.53e+07 med t 13.9s
+  growbox_d10_r1e-10.txt   n= 25 log(1/rho)=  23.03 mean -0.0052 rms/eps 1.01 lev  10.5 med refl 1.27e+06 med t 0.1s
+  growbox_d20_r1e-10.txt   n= 25 log(1/rho)=  23.03 mean -0.0559 rms/eps 1.30 lev  10.4 med refl 2.75e+06 med t 0.5s
+  growbox_d50_r1e-10.txt   n= 25 log(1/rho)=  23.03 mean +0.0159 rms/eps 0.87 lev  10.6 med refl 9.9e+06 med t 2.8s
+  growbox_d100_r1e-10.txt  n= 25 log(1/rho)=  23.03 mean -0.0049 rms/eps 1.12 lev  10.6 med refl 1.92e+07 med t 9.1s
+  growbox_d200_r1e-10.txt  n= 25 log(1/rho)=  23.03 mean -0.0163 rms/eps 0.91 lev  10.6 med refl 3.66e+07 med t 34.1s
+all growbox: n 600 mean -0.0036 rms/eps 0.96 |e|>0.2 0.043

@@ -1,0 +1,132 @@
+v3 rows used 1821 of 1821; v3 rows not matched: []
+
+== tab:calib  hybrid RMSE/eps pooled over 5 families (n per cell; mean rel err)
+  eps=0.3  d= 10: 0.46 & 0.81 & 0.89 & 0.94   n=25,25,25,25   bias=+0.016,-0.097,+0.012,-0.058
+  eps=0.3  d= 20: 0.57 & 0.75 & 0.76 & 0.86   n=25,25,25,25   bias=+0.054,-0.023,-0.034,-0.037
+  eps=0.3  d= 50: 0.50 & 0.72 & 0.70 & 0.78   n=25,25,25,25   bias=+0.028,-0.096,+0.066,-0.015
+  eps=0.3  d=100: 0.47 & 0.73 & 1.11 & 0.94   n=25,25,25,25   bias=-0.003,-0.012,-0.000,-0.047
+  eps=0.3  d=200: 0.48 & 0.67 & 0.88 & 0.85   n=25,25,25,25   bias=-0.013,-0.065,-0.066,-0.003
+  eps=0.3: RMSE/eps range [0.46, 1.11]
+  eps=0.1  d= 10: 0.74 & 0.96 & 0.92 & 1.01   n=25,25,25,25   bias=-0.006,-0.002,-0.004,-0.003
+  eps=0.1  d= 20: 0.74 & 0.91 & 1.03 & 1.00   n=25,25,25,25   bias=+0.042,-0.017,+0.034,+0.032
+  eps=0.1  d= 50: 0.80 & 0.86 & 0.90 & 0.72   n=25,25,25,25   bias=-0.001,+0.020,+0.035,-0.005
+  eps=0.1  d=100: 0.92 & 0.83 & 0.99 & 1.19   n=25,25,25,25   bias=-0.009,-0.003,+0.018,+0.001
+  eps=0.1  d=200: 0.88 & 0.93 & 0.88 & 1.03   n=25,25,25,25   bias=-0.024,+0.007,-0.012,-0.012
+  eps=0.1: RMSE/eps range [0.72, 1.19]
+  eps=0.03 d= 10: 0.83 & 1.04 & 1.16 & 1.10   n=25,25,25,25   bias=+0.004,+0.009,+0.001,+0.005
+  eps=0.03 d= 20: 0.87 & 1.26 & 0.86 & 1.26   n=25,25,25,25   bias=+0.005,+0.019,+0.002,-0.003
+  eps=0.03 d= 50: 0.96 & 0.88 & 0.82 & 0.96   n=25,25,25,25   bias=+0.006,-0.005,-0.002,+0.003
+  eps=0.03 d=100: 0.97 & 1.08 & 0.71 & 1.05   n=15,15,15,15   bias=-0.004,-0.001,+0.005,+0.012
+  eps=0.03 d=200: 0.79 & 0.71 & 0.97 & 0.87   n=15,15,15,15   bias=+0.004,+0.002,+0.008,+0.004
+  eps=0.03: RMSE/eps range [0.71, 1.26]
+  eps<=0.1: mean rel err range [-0.024, +0.042]
+  eps=0.3: mean rel err range [-0.097, +0.066]
+  runs 1420, rows with failures>0: 0, timeouts 0
+
+== tab:tau  hybrid eps=0.03: tau^ = pass-2 steps / (9 n^2 / eps^2), n = levels (mean over runs); time
+   10 & 1.55 & 1.73 & 2.00 & 2.15 && 0.03\,s & 0.18\,s & 0.82\,s & 2.4\,s \\
+   20 & 1.46 & 1.77 & 2.18 & 2.45 && 0.14\,s & 0.69\,s & 2.9\,s & 8.3\,s \\
+   50 & 1.59 & 1.72 & 2.15 & 2.40 && 0.44\,s & 2.7\,s & 11\,s & 32\,s \\
+  100 & 1.59 & 1.78 & 2.14 & 2.38 && 1.4\,s & 8\,s & 33\,s & 99\,s \\
+  200 & 1.80 & 1.84 & 2.17 & 2.42 && 4.4\,s & 27\,s & 118\,s & 348\,s \\
+  tau range [1.46, 2.45]
+  time ratio eps 0.03/0.1: median 8.3 (range 2.4-10.7); pass-2 steps ratio median 11.0; predicted 11.1
+  d=10: reflections per step 8.67 = 0.87 d
+  d=20: reflections per step 15.44 = 0.77 d
+  d=50: reflections per step 35.54 = 0.71 d
+  d=100: reflections per step 68.38 = 0.68 d
+  d=200: reflections per step 135.58 = 0.68 d
+
+== tab:s10  S10 = mean steps * (RMSE/0.1)^2 (thousands), d = 10/50/200
+  1e-01: split 6 / 6 / 4   hybrid 2 / 3 / 2
+  1e-03: split 32 / 41 / 30   hybrid 18 / 17 / 10
+  1e-06: split 135 / 137 / 101   hybrid 98 / 57 / 80
+  1e-10: split 377 / 347 / 231   hybrid 253 / 227 / 187
+
+== tab:scaling  hybrid eps=0.1 at d=500 (Np=1000) and d=1000 (Np=2000): RMSE, steps, time; n
+  d=500: RMSE 0.068 & 0.098 & 0.087 & 0.126
+         steps 10k & 32k & 113k & 294k
+         time 30\,s & 49\,s & 120\,s & 278\,s
+         bias +0.007 & -0.010 & +0.012 & -0.018  n=15,15,15,15
+         RMSE/eps range [0.68, 1.26]
+         eps=0.3: pooled RMSE/eps 0.96 (60 runs), mean rel err +0.027 +- 0.037, max steps 0.1M, max time 2 min, steps range 0.00-0.1M
+         eps=0.03: pooled RMSE/eps 0.92 (40 runs), mean rel err -0.006 +- 0.004, max steps 3.8M, max time 60 min, steps range 0.04-3.8M
+         split k=3: RMSE 0.123 0.219 0.364 0.451  bias -0.034 -0.046 -0.161 -0.298
+         crhmc: 1e-01:n=6 rmse=0.120 t=24s 1e-03:n=6 rmse=0.104 t=122s 1e-06:n=6 rmse=0.107 t=433s 1e-10:n=4 rmse=0.050 t=770s
+         randhpoly_d500_f0.5.txt hybrid eps=0.1;Np=1000;kp=3;chains=4; log10rho=-0.5 levels=1 time=4min
+         randhpoly_d500_f0.5.txt split N=1000;p0=0.1;k=3 log10rho=-0.5 levels=1 time=4min
+         randhpoly_d500_f0.25.txt split N=1000;p0=0.1;k=3 log10rho=-55.8 levels=56 time=22min
+         randhpoly_d500_f0.5.txt hybrid eps=0.1;Np=1000;kp=3;chains=4; log10rho=-0.5 levels=1 time=4min
+         randhpoly_d500_f0.25.txt split N=1000;p0=0.1;k=3 log10rho=-56.0 levels=56 time=22min
+         randhpoly_d500_f0.5.txt split N=1000;p0=0.1;k=3 log10rho=-0.5 levels=1 time=4min
+         randhpoly_d500_f0.1.txt split N=1000;p0=0.1;k=3 log10rho=-191.6 levels=192 time=75min
+         randhpoly_d500_f0.1.txt split N=1000;p0=0.1;k=3 log10rho=-191.4 levels=192 time=74min
+  d=1000: RMSE 0.073 & 0.087 & 0.101 & 0.087
+         steps 12k & 42k & 120k & 298k
+         time 446\,s & 659\,s & 1201\,s & 2425\,s
+         bias +0.000 & +0.028 & -0.037 & -0.054  n=9,9,9,9
+         RMSE/eps range [0.73, 1.01]
+         split k=3: RMSE 0.041 0.127 0.185 0.235  bias +0.003 -0.033 -0.054 -0.114
+         split k=10: RMSE 0.057 0.081 0.144 0.192  bias +0.018 +0.017 +0.031 +0.005
+         crhmc: 1e-01:n=2 rmse=0.161 t=52s 1e-03:n=2 rmse=0.102 t=322s 1e-06:n=2 rmse=0.017 t=1151s 1e-10:n=1 rmse=0.100 t=2197s
+
+== tab:fixedgeom  mean steps (k) per run; hybrid eps=0.1, split
+  facetcube lambda=1e-3: d | log10 rho | hybrid n, levels, steps(k), RMSE, bias | split n, levels, steps(k), RMSE
+       10   -3.00 | 3   3.0     15 0.10 +0.01 | 3   3.3     10 0.11
+       20   -3.00 | 3   3.3     18 0.04 +0.02 | 3   3.3     10 0.09
+       50   -3.00 | 3   4.0     21 0.05 +0.01 | 3   3.7     11 0.12
+      100   -3.00 | 3   3.7     19 0.10 -0.04 | 3   3.3     10 0.16
+      200   -3.00 | 3   3.3     18 0.08 +0.01 | 3   3.0      9 0.17
+      500   -3.00 | 3   3.3     23 0.11 -0.02 | 3   3.3     10 0.07
+     1000   -3.00 | 3   3.3     33 0.06 -0.04 | 3   3.3     20 0.16
+  facetcube lambda=1e-6: d | log10 rho | hybrid n, levels, steps(k), RMSE, bias | split n, levels, steps(k), RMSE
+       10   -6.00 | 3   6.3     50 0.11 -0.09 | 3   6.7     20 0.12
+       20   -6.00 | 3   7.0     57 0.04 -0.00 | 3   6.0     18 0.09
+       50   -6.00 | 3   7.0     58 0.10 +0.03 | 3   6.3     19 0.30
+      100   -6.00 | 3   6.7     55 0.11 +0.08 | 3   6.7     20 0.13
+      200   -6.00 | 3   6.3     53 0.05 -0.00 | 3   6.3     19 0.21
+      500   -6.00 | 3   6.3     60 0.09 +0.08 | 3   6.3     19 0.29
+     1000   -6.00 | 3   6.3     82 0.10 -0.04 | 3   6.3     38 0.22
+  facetsimplex lambda=1e-3: d | log10 rho | hybrid n, levels, steps(k), RMSE, bias | split n, levels, steps(k), RMSE
+       10   -2.00 | 3   3.0     14 0.04 -0.04 | 3   2.7      8 0.05
+       20   -1.70 | 3   2.0      7 0.08 -0.06 | 3   2.0      6 0.12
+       50   -1.31 | 3   2.0      8 0.04 +0.02 | 3   2.0      6 0.08
+      100   -1.02 | 3   1.7      7 0.06 +0.05 | 3   1.7      5 0.06
+      200   -0.74 | 3   1.0      3 0.10 -0.07 | 3   1.0      3 0.09
+      500   -0.40 | 3   1.0      4 0.03 -0.03 | 3   1.0      3 0.05
+     1000   -0.20 | 3   1.0      7 0.04 -0.04 | 3   1.0      6 0.02
+  facetsimplex lambda=1e-6: d | log10 rho | hybrid n, levels, steps(k), RMSE, bias | split n, levels, steps(k), RMSE
+       10   -5.00 | 3   5.7     43 0.14 +0.05 | 3   5.3     16 0.12
+       20   -4.70 | 3   5.0     34 0.06 -0.02 | 3   5.0     15 0.24
+       50   -4.30 | 3   5.0     35 0.12 -0.00 | 3   5.0     15 0.12
+      100   -4.00 | 3   5.0     36 0.12 +0.11 | 3   4.7     14 0.13
+      200   -3.70 | 3   4.0     25 0.05 +0.03 | 3   4.0     12 0.15
+      500   -3.30 | 3   4.0     30 0.05 +0.04 | 3   4.0     12 0.17
+     1000   -3.00 | 3   3.3     36 0.09 -0.05 | 3   3.3     20 0.05
+  vertexcube lambda=0.4: d | log10 rho | hybrid n, levels, steps(k), RMSE, bias | split n, levels, steps(k), RMSE
+       10   -0.86 | 3   1.0      3 0.09 +0.08 | 3   1.0      3 0.08
+       20   -1.21 | 3   2.0      7 0.09 +0.05 | 3   2.0      6 0.14
+       50   -2.15 | 3   3.0     17 0.14 +0.02 | 3   3.0      9 0.20
+      100   -3.60 | 3   4.0     33 0.05 +0.02 | 3   4.0     12 0.14
+      200   -6.38 | 3   7.0    110 0.08 +0.04 | 3   7.0     21 0.13
+      500  -14.48 | 3  15.3    704 0.03 +0.01 | 3  15.3     46 0.61
+     1000  -27.82 | 3  29.0   2671 0.06 +0.06 | 3  29.0    174 0.65
+  vertexcube lambda=0.45: d | log10 rho | hybrid n, levels, steps(k), RMSE, bias | split n, levels, steps(k), RMSE
+       10   -0.53 | 3   1.0      2 0.03 +0.02 | 3   1.0      3 0.03
+       20   -0.66 | 3   1.0      2 0.03 -0.00 | 3   1.0      3 0.06
+       50   -0.96 | 3   1.0      3 0.09 -0.04 | 3   1.0      3 0.10
+      100   -1.38 | 3   2.0      7 0.12 -0.09 | 3   2.0      6 0.07
+      200   -2.15 | 3   3.0     15 0.12 -0.03 | 3   3.0      9 0.08
+      500   -4.28 | 3   5.0     58 0.13 -0.09 | 3   5.0     15 0.26
+     1000   -7.68 | 3   8.0    194 0.04 +0.01 | 3   8.0     48 0.19
+
+== extreme rho (v2_xrho)
+  hybrid rho=1e-30: n=24 steps 3.44e+05 (per d: 50:3.48e+05, 100:3.39e+05, 200:3.45e+05) RMSE 0.27 bias -0.068 time 3-61s
+  hybrid rho=1e-60: n=24 steps 1.33e+06 (per d: 50:1.34e+06, 100:1.3e+06, 200:1.34e+06) RMSE 0.23 bias -0.161 time 13-253s
+  split rho=1e-30: n=60 steps 9.18e+04 (per d: 50:9.18e+04, 100:9.18e+04, 200:9.2e+04) RMSE 0.54 bias -0.092 time 1-16s
+  split rho=1e-60: n=60 steps 1.82e+05 (per d: 50:1.82e+05, 100:1.82e+05, 200:1.83e+05) RMSE 0.90 bias -0.246 time 2-33s
+  split rho=1e-100: n=60 steps 3.03e+05 (per d: 50:3.02e+05, 100:3.03e+05, 200:3.03e+05) RMSE 0.82 bias -0.417 time 3-58s
+  hybrid pooled: RMSE/eps 0.83 (48 runs), mean rel err -0.115 +- 0.032
+  hybrid steps factor 1e-30 -> 1e-60: 3.86
+  failures/timeouts: 0
+
