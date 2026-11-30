@@ -1,0 +1,4 @@
+TIMEOUT 43200.0s cases_big/randhpoly_d500_f0.25.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+TIMEOUT 43200.0s cases_big/randhpoly_d500_f0.25.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+TIMEOUT 43200.0s cases_big/randhpoly_d500_f0.1.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+TIMEOUT 43200.0s cases_big/randhpoly_d500_f0.1.txt hybrid eps=0.1 Np=1000 target=pilot seed=2

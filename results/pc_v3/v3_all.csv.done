@@ -1819,3 +1819,7 @@ cases/cube_e1_d10_r1e-01.txt hybrid eps=0.3 target=pilot seed=1
 cases/cube_e1_d10_r1e-01.txt hybrid eps=0.3 target=pilot seed=5
 cases/cube_e1_d10_r1e-01.txt hybrid eps=0.3 target=pilot seed=3
 cases/cube_diag_d10_r1e-01.txt hybrid eps=0.3 target=pilot seed=4
+cases_big/randhpoly_d500_f0.25.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+cases_big/randhpoly_d500_f0.25.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
+cases_big/randhpoly_d500_f0.1.txt hybrid eps=0.1 Np=1000 target=pilot seed=1
+cases_big/randhpoly_d500_f0.1.txt hybrid eps=0.1 Np=1000 target=pilot seed=2
