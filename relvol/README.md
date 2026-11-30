@@ -80,10 +80,16 @@ It prints one CSV line (with `verbose=1`, stage messages go to stderr):
   - Pass 1 is a splitting pilot with `Np` points per level (500; use ≥ 2d) and `kp` steps per point (3). It fixes
     the thresholds (empirical p₀ = 0.1 quantiles) and gives stationary points of every body.
   - Pass 2, per level: `chains` chains (4) start from pilot points and record the indicator after every step.
-  - A level stops when the batch-means ESS reaches (1 − r)/(r εᵢ²), with εᵢ = `eps`/√n, and R̂ < `Rmax` (1.05).
+  - The pilot stops at a level when at least `Np`·p₀ + 1 of its points satisfy the cut (the (n_s+1)-th order
+    statistic is ≤ c0), so that continuing depends on that order statistic alone.
+  - A level stops when the pooled ESS reaches (1 − r)/(r εᵢ²), with εᵢ = `eps`/√n, and R̂ < `Rmax` (1.05). The pooled
+    ESS of the equally weighted mean of m chains is m²/Σⱼ(1/ESSⱼ), ESSⱼ by batch means.
   - `Lmax` caps the steps (10⁸).
-  - `target=pilot` evaluates r at the pilot's ratio instead of the running estimate. This removes the small upward
-    bias at ε = 0.3 (paper, calibration section).
+  - `target` (`pilot`): `pilot` evaluates r at the pilot's ratio, `rhat` at the running estimate. `pilot` removes the
+    small upward bias at ε = 0.3 (paper, calibration section).
+  - Code versions: v3 (2026-11-29) = the three rules above. Before (results `pc_v2/`): stop at ≥ n_s points, pooled ESS
+    = Σⱼ ESSⱼ, `target=pilot` given explicitly; `pc/` and `laptop/`: additionally `target=rhat` and the midpoint
+    threshold.
   - `preround` (0): rounds of sample-and-whiten on P before the pilot (Np points, kp steps apart, then whiten; the
     same mechanism as the per-level whitening). Use with `ellround=0`; 3 rounds sufficed up to d = 931.
 - **`split`:** `N` points per level (1000), `p0` (0.1), `k` (the paper uses 3).

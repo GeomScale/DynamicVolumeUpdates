@@ -26,7 +26,7 @@
 //            readtime (0; 1 = print the input-reading time to stderr, which time_s excludes), readonly (0; 1 = exit
 //            after reading)
 //   split  : N (1000), p0 (0.1)            direct: N, k          naive: eps, walk (abw|bw|cg_cdhr|cg_ball), round (1)
-//   hybrid : eps (0.1), Np (500), kp (3), chains (4), Rmax (1.05), Lmax (1e8 steps), target (rhat|pilot),
+//   hybrid : eps (0.1), Np (500), kp (3), chains (4), Rmax (1.05), Lmax (1e8 steps), target (pilot|rhat),
 //            preround (0: rounds of sample-and-whiten before the pilot)
 //   common (billiard methods): ellround (1; 0 = no volesti rounding, origin must be interior), lp (1; 0 = no LPs,
 //            numeric c0 required)
@@ -78,8 +78,17 @@ using Clock = std::chrono::steady_clock;
 
 #include "crhmc_chains.hpp"
 
-static bool g_target_pilot = false;   // hybrid: stopping target from the pilot ratio (bias fix, design section)
+static bool g_target_pilot = true;    // hybrid: stopping target from the pilot ratio (bias fix; default since v3, 2026-11-29)
 static int g_preround = 0;            // hybrid: rounds of sample-and-whiten on P before the pilot (preround=R)
+// hybrid pass-2 variants (review checks, 2026-11-29): start=fresh draws every chain's start independently of the pilot
+// sample (its own descent from level 0 through the fixed thresholds, fburn steps in every body); tau0>0 or Lfix>0
+// prescribe the chain lengths (no ESS stopping): L_i = tau0 (1-r)/(r eps_i^2)/m with r the pilot ratio, or Lfix;
+// taufile appends per-level estimates of the indicator's autocorrelation time.
+static bool g_start_fresh = false;
+static long g_fburn = 0;
+static double g_tau0 = 0;
+static long g_Lfix = 0;
+static std::string g_taufile;
 
 static double seconds_since(Clock::time_point t0) {
   return std::chrono::duration<double>(Clock::now() - t0).count();
@@ -294,7 +303,7 @@ struct Coords {
 };
 
 // new coordinates whitening pts (given in C's coordinates); pts are mapped to the new coordinates in place
-static Coords whiten(Coords const& C, std::vector<VT>& pts) {
+static Coords whiten(Coords const& C, std::vector<VT>& pts, VT* mu_out = nullptr, MT* L_out = nullptr) {
   int d = C.A.cols(), n = pts.size();
   VT mu = VT::Zero(d);
   for (auto const& p : pts) mu += p;
@@ -319,6 +328,8 @@ static Coords whiten(Coords const& C, std::vector<VT>& pts) {
   D.c = Lc.transpose() * C.c;
   D.off = C.off + C.c.dot(mu);
   for (auto& p : pts) p = Lc.triangularView<Eigen::Lower>().solve(p - mu);
+  if (mu_out) *mu_out = mu;
+  if (L_out) *L_out = Lc;
   return D;
 }
 
@@ -744,6 +755,15 @@ static double ess_batch_means(ChainStat const& s, double p_pool) {
   return double(a * b) / tau;
 }
 
+// ESS of the equally weighted pooled hit fraction of m chains of equal length: Var = (1/m^2) sum_j var_j, so
+// ESS = m^2 / sum_j (1/ESS_j) = m^2 L / sum_j tau_j (since v3, 2026-11-29; before: sum_j ESS_j, which is larger
+// whenever the per-chain estimates differ and is right only for an inverse-variance weighted mean)
+static double ess_pooled(std::vector<ChainStat> const& st, double p_pool) {
+  double inv = 0;
+  for (auto const& c : st) inv += 1.0 / ess_batch_means(c, p_pool);
+  return double(st.size()) * st.size() / inv;
+}
+
 static double rhat(std::vector<ChainStat> const& ch) {
   int m = ch.size();
   if (m < 2) return 1.0;
@@ -764,6 +784,26 @@ static double rhat(std::vector<ChainStat> const& ch) {
   return std::sqrt(var_plus / Wv);
 }
 
+// integrated autocorrelation time of one chain's indicator, Geyer's initial positive sequence (centred at the chain
+// mean); 1 for a constant chain
+static double tau_geyer(ChainStat const& c) {
+  long L = c.L;
+  double mu = double(c.hits) / L;
+  if (mu <= 0 || mu >= 1) return 1.0;
+  auto gam = [&](long k) {
+    double sacc = 0;
+    for (long t = 0; t + k < L; ++t) sacc += (c.ind[t] - mu) * (c.ind[t + k] - mu);
+    return sacc / L;
+  };
+  double g0 = gam(0), sum = 0;
+  for (long k = 0; 2 * k + 1 < L / 2; ++k) {
+    double G = gam(2 * k) + gam(2 * k + 1);
+    if (G <= 0) break;
+    sum += G;
+  }
+  return (-g0 + 2 * sum) / g0;
+}
+
 static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0, int nch, double Rmax, long Lmax,
                          int burn, std::mt19937_64& rng) {
   Result res;
@@ -774,6 +814,8 @@ static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0
     NT t_body;               // P_i = {c.x <= t_body} (INF for P)
     NT t_next;               // threshold of the next body (or t0 for the last)
     std::vector<VT> pts;     // pilot sample of P_i, in C's coordinates
+    VT mu;                   // map to the next level's coordinates, w' = Lc^{-1} (w - mu) (empty for the last)
+    MT Lc;
   };
   std::vector<Level> lev;
   Coords C{R.A, R.b, R.c, 0};
@@ -791,8 +833,10 @@ static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0
     std::vector<NT> z(pts.size());
     for (size_t j = 0; j < pts.size(); ++j) z[j] = zval(C, pts[j]);
     int below = std::count_if(z.begin(), z.end(), [&](NT v) { return v <= R.t0; });
-    if (below >= ns) {
-      lev.push_back({C, t_body, R.t0, pts});
+    // stop iff the (ns+1)-th order statistic is <= c0 (at least ns+1 points below c0): continuing then depends on that
+    // order statistic alone, so given it the ns seeds stay i.i.d. uniform below it (since v3; before: below >= ns)
+    if (below > ns) {
+      lev.push_back({C, t_body, R.t0, pts, VT(), MT()});
       break;
     }
     std::vector<int> idx(pts.size());
@@ -801,8 +845,8 @@ static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0
     // threshold = the (ns+1)-th smallest z: given it, the ns points below are i.i.d. uniform on the next body
     // (order statistics), so the seeds are exact starts (until 2026-11-12: midpoint of the ns-th and (ns+1)-th)
     NT t = std::max(R.t0, z[idx[ns]]);
-    lev.push_back({C, t_body, t, pts});
-    C = whiten(C, pts);
+    lev.push_back({C, t_body, t, pts, VT(), MT()});
+    C = whiten(C, pts, &lev.back().mu, &lev.back().Lc);
     std::vector<VT> seeds;
     for (int j = 0; j < ns; ++j) seeds.push_back(pts[idx[j]]);
     pts = repopulate(cut_body(C, t), seeds, Np, kp, 0, rng, res.cost);
@@ -814,6 +858,26 @@ static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0
   // pass 2: ESS-stopped chains per level
   double log_rho = 0;
   long total_L = 0;
+  std::vector<Body> bodies;
+  if (g_start_fresh)
+    for (auto const& Lv : lev) bodies.push_back(cut_body(Lv.C, Lv.t_body));
+  // start=fresh: a point of P_i independent of the pilot sample (given the thresholds and coordinates): from the origin
+  // of level 0, in every body k < i run fburn steps, then walk until c.x <= t_{k+1} and map to level k+1
+  auto fresh_start = [&](int i) {
+    VT x = VT::Zero(d);
+    for (int k = 0; k < i; ++k) {
+      Billiard w(bodies[k], 2.0 * std::sqrt(NT(d)), rng, res.cost);
+      w.start(x);
+      for (long q = 0; q < g_fburn; ++q) w.step();
+      long q = 0;
+      while (zval(lev[k].C, w.x) > lev[k].t_next) {
+        w.step();
+        if (++q > 100000000L) throw std::runtime_error("fresh start: no hit of the next body in 1e8 steps");
+      }
+      x = lev[k].Lc.triangularView<Eigen::Lower>().solve(w.x - lev[k].mu);
+    }
+    return x;
+  };
   for (int i = 0; i < n; ++i) {
     Level const& Lv = lev[i];
     Body B = cut_body(Lv.C, Lv.t_body);
@@ -826,7 +890,12 @@ static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0
     std::shuffle(pick.begin(), pick.end(), rng);
     for (int q = 0; q < nch; ++q) {
       walks.emplace_back(B, 2.0 * std::sqrt(NT(d)), rng, res.cost);
-      walks.back().start(Lv.pts[pick[q % pick.size()]]);
+      if (g_start_fresh) {
+        walks.back().start(fresh_start(i));
+        for (long u = 0; u < g_fburn; ++u) walks.back().step();
+      } else {
+        walks.back().start(Lv.pts[pick[q % pick.size()]]);
+      }
     }
     long block = 200;   // steps per chain before the first check; then the length doubles
     double r_hat = 0, ess = 0, rh = 0;
@@ -834,6 +903,14 @@ static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0
     double r_pilot = 0;
     for (auto const& pp : Lv.pts) r_pilot += (zval(Lv.C, pp) <= s);
     r_pilot /= std::max<size_t>(1, Lv.pts.size());
+    // prescribed length per chain (no ESS stopping)
+    long Lpre = 0;
+    if (g_Lfix > 0) Lpre = g_Lfix;
+    else if (g_tau0 > 0) {
+      double rp = (r_pilot > 0 && r_pilot < 1) ? r_pilot : p0;
+      Lpre = std::max(1L, (long)std::ceil(g_tau0 * (1 - rp) / (rp * eps_i * eps_i) / nch));
+    }
+    if (Lpre > 0) block = Lpre;
     while (true) {
       for (int q = 0; q < nch; ++q) {
         for (long u = 0; u < block; ++u) {
@@ -847,18 +924,32 @@ static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0
       long hits = 0, L = 0;
       for (auto const& c : st) { hits += c.hits; L += c.L; }
       r_hat = double(hits) / L;
-      ess = 0;
-      for (auto const& c : st) ess += ess_batch_means(c, r_hat);
+      ess = ess_pooled(st, r_hat);
       rh = rhat(st);
       double r_t = (g_target_pilot && r_pilot > 0) ? r_pilot : r_hat;   // target=pilot: no feedback from r_hat
       double need = (r_t > 0) ? (1 - r_t) / (r_t * eps_i * eps_i) : 1e300;
+      if (Lpre > 0) break;   // prescribed length reached
       if ((ess >= need && rh < Rmax) || st[0].L >= Lmax) break;
       // grow geometrically, but not far past the projected need
       double grow = (ess > 0 && r_hat > 0) ? std::min(1.0, std::max(0.1, need / ess - 1.0)) : 1.0;
       block = std::max(200L, (long)std::ceil(grow * st[0].L));
     }
-    if (st[0].L >= Lmax) ++res.cost.failures;   // budget cap hit: report through the failures column
+    if (Lpre == 0 && st[0].L >= Lmax) ++res.cost.failures;   // budget cap hit: report through the failures column
     total_L += (long)st[0].L * nch;
+    if (!g_taufile.empty()) {
+      // tau_between: L Var_j(chain means) / (r(1-r)) (needs many chains); tau_bm, tau_geyer: means over chains
+      double mbar = 0, vb = 0, tbm = 0, tg = 0;
+      for (auto const& c : st) mbar += double(c.hits) / c.L;
+      mbar /= nch;
+      for (auto const& c : st) { double p = double(c.hits) / c.L; vb += (p - mbar) * (p - mbar); }
+      vb /= std::max(1, nch - 1);
+      double vi = r_hat * (1 - r_hat);
+      for (auto const& c : st) { tbm += double(c.L) / ess_batch_means(c, r_hat); tg += tau_geyer(c); }
+      std::ofstream tf(g_taufile, std::ios::app);
+      tf << i << "," << n << "," << r_pilot << "," << r_hat << "," << st[0].L << "," << nch << ","
+         << (vi > 0 ? st[0].L * vb / vi : std::numeric_limits<double>::quiet_NaN()) << "," << tbm / nch << ","
+         << tg / nch << "," << (g_start_fresh ? "fresh" : "pilot") << "," << g_fburn << "\n";
+    }
     stage("hybrid level " + std::to_string(i) + " r=" + std::to_string(r_hat) + " L/chain=" +
           std::to_string(st[0].L) + " ess=" + std::to_string(ess) + " Rhat=" + std::to_string(rh));
     if (r_hat <= 0) { log_rho = -INF; break; }
@@ -937,6 +1028,7 @@ static Result run_hybrid_crhmc(OrigProb const& P, double eps, int Np, int kp, do
   struct Level {
     NT t_body, t_next;
     std::unique_ptr<CrhmcChains> ch;
+    double r_pilot;   // fraction of this level's pilot draws below t_next (target=pilot)
   };
   std::vector<Level> lev;
   int ns = std::max(1, int(std::lround(p0 * Np)));
@@ -945,14 +1037,14 @@ static Result run_hybrid_crhmc(OrigProb const& P, double eps, int Np, int kp, do
   for (int level = 0; level < 2000; ++level) {
     std::vector<NT> z = crhmc_draw(*ch, Np, res, kp);
     int below = std::count_if(z.begin(), z.end(), [&](NT v) { return v <= P.t0; });
-    if (below >= ns) {
-      lev.push_back({t_body, P.t0, std::move(ch)});
+    if (below > ns) {   // as in the billiard pilot (since v3)
+      lev.push_back({t_body, P.t0, std::move(ch), double(below) / Np});
       break;
     }
     std::vector<NT> zs = z;
     std::nth_element(zs.begin(), zs.begin() + ns, zs.end());
     NT t = std::max(P.t0, zs[ns]);   // the (ns+1)-th smallest z, as in the billiard pilot
-    lev.push_back({t_body, t, std::move(ch)});
+    lev.push_back({t_body, t, std::move(ch), double(std::count_if(z.begin(), z.end(), [&](NT v) { return v <= t; })) / Np});
     ch = crhmc_body(P, t, rng, res, burn);
     t_body = t;
     {
@@ -987,10 +1079,10 @@ static Result run_hybrid_crhmc(OrigProb const& P, double eps, int Np, int kp, do
       long hits = 0, L = 0;
       for (auto const& c : st) { hits += c.hits; L += c.L; }
       r_hat = double(hits) / L;
-      ess = 0;
-      for (auto const& c : st) ess += ess_batch_means(c, r_hat);
+      ess = ess_pooled(st, r_hat);
       rh = rhat(st);
-      double need = (r_hat > 0) ? (1 - r_hat) / (r_hat * eps_i * eps_i) : 1e300;
+      double r_t = (g_target_pilot && lev[i].r_pilot > 0) ? lev[i].r_pilot : r_hat;   // as in the billiard hybrid
+      double need = (r_t > 0) ? (1 - r_t) / (r_t * eps_i * eps_i) : 1e300;
       if ((ess >= need && rh < Rmax) || st[0].L >= Lmax) break;
       double grow = (ess > 0 && r_hat > 0) ? std::min(1.0, std::max(0.1, need / ess - 1.0)) : 1.0;
       block = std::max(200L, (long)std::ceil(grow * st[0].L));
@@ -1333,7 +1425,9 @@ int main(int argc, char** argv) {
         double Rmax = std::stod(get("Rmax", "1.05"));
         long Lmax = std::stol(get("Lmax", "25000000"));
         if (burn_c < 0) burn_c = std::stol(get("hburn", "5000"));   // steps after the warm-up; 5000: 500 left a -5% bias on deep cuts at d = 10 (e13e)
-        ps << "eps=" << eps << ";Np=" << Np << ";kp=" << kp << ";sampler=crhmc;box=" << get("box", "0");
+        g_target_pilot = get("target", "pilot") == "pilot";
+        ps << "eps=" << eps << ";Np=" << Np << ";kp=" << kp << ";sampler=crhmc;box=" << get("box", "0")
+           << (g_target_pilot ? ";target=pilot" : "");
         res = run_hybrid_crhmc(OP, eps, Np, kp, p0, Rmax, Lmax, burn_c, seed_c);
       } else if (method == "repo") {
         bool pre = get("prefill", "1") == "1";
@@ -1463,13 +1557,19 @@ int main(int argc, char** argv) {
       int Np = std::stoi(get("Np", "500")), kp = std::stoi(get("kp", "3")), nch = std::stoi(get("chains", "4"));
       double Rmax = std::stod(get("Rmax", "1.05"));
       long Lmax = std::stol(get("Lmax", "100000000"));
-      g_target_pilot = get("target", "rhat") == "pilot";
+      g_target_pilot = get("target", "pilot") == "pilot";
       g_preround = std::stoi(get("preround", "0"));
+      g_start_fresh = get("start", "pilot") == "fresh";
+      g_fburn = std::stol(get("fburn", "0"));
+      g_tau0 = std::stod(get("tau0", "0"));
+      g_Lfix = std::stol(get("Lfix", "0"));
+      g_taufile = get("taufile", "");
       // p0 is recorded when it is not the default (since 2026-11-14; the v2 p0 sweep rows lack it)
       ps << "eps=" << eps << ";Np=" << Np << ";kp=" << kp << ";chains=" << nch << (g_target_pilot ? ";target=pilot" : "")
          << (get("p0", "") != "" && p0 != 0.1 ? ";p0=" + get("p0", "") : "")
          << (g_preround ? ";preround=" + std::to_string(g_preround) : "") << (ellround ? "" : ";ellround=0")
-         << (use_lp ? "" : ";lp=0");
+         << (use_lp ? "" : ";lp=0") << (g_start_fresh ? ";start=fresh;fburn=" + std::to_string(g_fburn) : "")
+         << (g_tau0 > 0 ? ";tau0=" + get("tau0", "") : "") << (g_Lfix > 0 ? ";Lfix=" + std::to_string(g_Lfix) : "");
       res = run_hybrid(R, eps, Np, kp, p0, nch, Rmax, Lmax, burn, rng);
     } else if (method == "repo") {
       int nch = std::stoi(get("chains", "8"));
