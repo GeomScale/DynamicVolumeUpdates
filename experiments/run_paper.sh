@@ -59,6 +59,8 @@ spec() {
     v2_d1000)            echo "pc/v2_d1000.txt 10800" ;;
     v2_vertex1000)       echo "pc/v2_vertex1000.txt 43200" ;;
     v3_all)              echo "pc/v3_all.txt 43200" ;;
+    r2a)                 echo "pc/r2a_hybrid.txt,pc/r2a_tune.txt 7200" ;;
+    r2b)                 echo "pc/r2b_split_eval.txt 7200" ;;
     d3a_tau)             echo "laptop/d3a_tau.txt 14400" ;;
     d4_growbox)          echo "laptop/d4_growbox.txt 14400" ;;
     d3b_starts)          echo "laptop/d3b_starts.txt 7200" ;;
