@@ -1,0 +1,50 @@
+2026-11-30T23:28:11+02:00 P-cores free
+cube_diag_d200_r1e-06.txt: N=4000 k=3 pilot relRMSE=0.036 mean time=10.5s (target attained on pilot seeds); tuning time all configs=396s
+    N= 1000 k=  3 completed=5 timeouts=0 relRMSE=0.162 mean time=3.9s
+    N= 1000 k= 10 completed=5 timeouts=0 relRMSE=0.416 mean time=9.2s
+    N= 1000 k= 30 completed=5 timeouts=0 relRMSE=0.186 mean time=26.5s
+    N= 4000 k=  3 completed=5 timeouts=0 relRMSE=0.036 mean time=10.5s
+    N= 4000 k= 10 completed=5 timeouts=0 relRMSE=0.114 mean time=29.3s
+cube_diag_d200_r1e-10.txt: N=4000 k=3 pilot relRMSE=0.113 mean time=16.0s (target not attained on pilot seeds); tuning time all configs=637s
+    N= 1000 k=  3 completed=5 timeouts=0 relRMSE=0.333 mean time=5.6s
+    N= 1000 k= 10 completed=5 timeouts=0 relRMSE=0.722 mean time=14.7s
+    N= 1000 k= 30 completed=5 timeouts=0 relRMSE=0.216 mean time=42.9s
+    N= 4000 k=  3 completed=5 timeouts=0 relRMSE=0.113 mean time=16.0s
+    N= 4000 k= 10 completed=5 timeouts=0 relRMSE=0.144 mean time=48.1s
+cube_diag_d500_r1e-06.txt: N=4000 k=10 pilot relRMSE=0.104 mean time=253.3s (target not attained on pilot seeds); tuning time all configs=3399s
+    N= 1000 k=  3 completed=5 timeouts=0 relRMSE=0.219 mean time=37.4s
+    N= 1000 k= 10 completed=5 timeouts=0 relRMSE=0.170 mean time=81.0s
+    N= 1000 k= 30 completed=5 timeouts=0 relRMSE=0.137 mean time=215.7s
+    N= 4000 k=  3 completed=5 timeouts=0 relRMSE=0.221 mean time=92.4s
+    N= 4000 k= 10 completed=5 timeouts=0 relRMSE=0.104 mean time=253.3s
+cube_diag_d500_r1e-10.txt: N=1000 k=30 pilot relRMSE=0.201 mean time=347.8s (target not attained on pilot seeds); tuning time all configs=5308s
+    N= 1000 k=  3 completed=5 timeouts=0 relRMSE=0.450 mean time=50.0s
+    N= 1000 k= 10 completed=5 timeouts=0 relRMSE=0.221 mean time=127.6s
+    N= 1000 k= 30 completed=5 timeouts=0 relRMSE=0.201 mean time=347.8s
+    N= 4000 k=  3 completed=5 timeouts=0 relRMSE=0.320 mean time=134.9s
+    N= 4000 k= 10 completed=5 timeouts=0 relRMSE=0.234 mean time=401.3s
+simplexill_d200_r1e-06.txt: N=4000 k=3 pilot relRMSE=0.099 mean time=8.3s (target attained on pilot seeds); tuning time all configs=331s
+    N= 1000 k=  3 completed=5 timeouts=0 relRMSE=0.232 mean time=3.2s
+    N= 1000 k= 10 completed=5 timeouts=0 relRMSE=0.184 mean time=7.8s
+    N= 1000 k= 30 completed=5 timeouts=0 relRMSE=0.249 mean time=22.1s
+    N= 4000 k=  3 completed=5 timeouts=0 relRMSE=0.099 mean time=8.3s
+    N= 4000 k= 10 completed=5 timeouts=0 relRMSE=0.151 mean time=24.7s
+simplexill_d200_r1e-10.txt: N=4000 k=10 pilot relRMSE=0.128 mean time=39.0s (target not attained on pilot seeds); tuning time all configs=513s
+    N= 1000 k=  3 completed=5 timeouts=0 relRMSE=0.342 mean time=4.6s
+    N= 1000 k= 10 completed=5 timeouts=0 relRMSE=0.286 mean time=11.7s
+    N= 1000 k= 30 completed=5 timeouts=0 relRMSE=0.227 mean time=34.1s
+    N= 4000 k=  3 completed=5 timeouts=0 relRMSE=0.152 mean time=13.0s
+    N= 4000 k= 10 completed=5 timeouts=0 relRMSE=0.128 mean time=39.0s
+simplexill_d500_r1e-06.txt: N=4000 k=3 pilot relRMSE=0.111 mean time=67.1s (target not attained on pilot seeds); tuning time all configs=2572s
+    N= 1000 k=  3 completed=5 timeouts=0 relRMSE=0.191 mean time=33.6s
+    N= 1000 k= 10 completed=5 timeouts=0 relRMSE=0.244 mean time=66.5s
+    N= 1000 k= 30 completed=5 timeouts=0 relRMSE=0.297 mean time=163.5s
+    N= 4000 k=  3 completed=5 timeouts=0 relRMSE=0.111 mean time=67.1s
+    N= 4000 k= 10 completed=5 timeouts=0 relRMSE=0.198 mean time=183.6s
+simplexill_d500_r1e-10.txt: N=1000 k=10 pilot relRMSE=0.149 mean time=97.0s (target not attained on pilot seeds); tuning time all configs=3902s
+    N= 1000 k=  3 completed=5 timeouts=0 relRMSE=0.335 mean time=44.9s
+    N= 1000 k= 10 completed=5 timeouts=0 relRMSE=0.149 mean time=97.0s
+    N= 1000 k= 30 completed=5 timeouts=0 relRMSE=0.345 mean time=253.0s
+    N= 4000 k=  3 completed=5 timeouts=0 relRMSE=0.153 mean time=99.8s
+    N= 4000 k= 10 completed=5 timeouts=0 relRMSE=0.211 mean time=285.7s
+2026-12-01T01:18:47+02:00 review-2 runs done

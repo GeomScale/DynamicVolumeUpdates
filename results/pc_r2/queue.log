@@ -1,0 +1,33 @@
+2026-11-30T23:28:11+02:00 r2 queue start, cores 0,2,4,6,8,10,12,14, bin /home/vissarion/relvol_paper/build_v3/relvol
+2026-11-30T23:28:11+02:00 r2a: jobs/pc/r2a_hybrid.txt
+20/160 jobs, 849 s
+40/160 jobs, 1254 s
+60/160 jobs, 1878 s
+80/160 jobs, 2120 s
+100/160 jobs, 2221 s
+120/160 jobs, 2264 s
+140/160 jobs, 2345 s
+160/160 jobs, 2375 s
+2026-12-01T00:07:46+02:00 r2a: jobs/pc/r2a_tune.txt
+20/200 jobs, 713 s
+40/200 jobs, 805 s
+60/200 jobs, 1411 s
+80/200 jobs, 1492 s
+100/200 jobs, 1731 s
+120/200 jobs, 1763 s
+140/200 jobs, 1991 s
+160/200 jobs, 2022 s
+180/200 jobs, 2118 s
+200/200 jobs, 2138 s
+2026-12-01T00:43:23+02:00 r2 queue done
+2026-12-01T00:43:23+02:00 r2 queue start, cores 0,2,4,6,8,10,12,14, bin /home/vissarion/relvol_paper/build_v3/relvol
+2026-12-01T00:43:23+02:00 r2b: jobs/pc/r2b_split_eval.txt
+20/160 jobs, 796 s
+40/160 jobs, 1549 s
+60/160 jobs, 1732 s
+80/160 jobs, 1911 s
+100/160 jobs, 1966 s
+120/160 jobs, 1999 s
+140/160 jobs, 2020 s
+160/160 jobs, 2124 s
+2026-12-01T01:18:47+02:00 r2 queue done
