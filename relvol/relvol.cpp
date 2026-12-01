@@ -943,7 +943,9 @@ static Result run_hybrid(Rounded const& R, double eps, int Np, int kp, double p0
       double r_t = (g_target_pilot && r_pilot > 0) ? r_pilot : r_hat;   // target=pilot: no feedback from r_hat
       double need = (r_t > 0) ? (1 - r_t) / (r_t * eps_i * eps_i) : 1e300;
       if (Lpre > 0) break;   // prescribed length reached
-      if ((ess >= need && rh < Rmax) || st[0].L >= Lmax) break;
+      // a level with no hit never stops early (rho > 0; returning 0 would give relative error 1 and log 0); at Lmax it
+      // is reported unresolved. Constant chains that disagree have rhat() = 1e9 and continue; all-hit chains may stop.
+      if ((ess >= need && rh < Rmax && hits > 0) || st[0].L >= Lmax) break;
       // grow geometrically, but not far past the projected need
       double grow = (ess > 0 && r_hat > 0) ? std::min(1.0, std::max(0.1, need / ess - 1.0)) : 1.0;
       block = std::max(200L, (long)std::ceil(grow * st[0].L));
@@ -1095,7 +1097,9 @@ static Result run_hybrid_crhmc(OrigProb const& P, double eps, int Np, int kp, do
       rh = rhat(st);
       double r_t = (g_target_pilot && lev[i].r_pilot > 0) ? lev[i].r_pilot : r_hat;   // as in the billiard hybrid
       double need = (r_t > 0) ? (1 - r_t) / (r_t * eps_i * eps_i) : 1e300;
-      if ((ess >= need && rh < Rmax) || st[0].L >= Lmax) break;
+      // a level with no hit never stops early (rho > 0; returning 0 would give relative error 1 and log 0); at Lmax it
+      // is reported unresolved. Constant chains that disagree have rhat() = 1e9 and continue; all-hit chains may stop.
+      if ((ess >= need && rh < Rmax && hits > 0) || st[0].L >= Lmax) break;
       double grow = (ess > 0 && r_hat > 0) ? std::min(1.0, std::max(0.1, need / ess - 1.0)) : 1.0;
       block = std::max(200L, (long)std::ceil(grow * st[0].L));
     }
