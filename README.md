@@ -6,7 +6,7 @@ Relative Volumes of Polytopes* (A. Chalkis, V. Fisikopoulos, I. Janković, E. Ts
 Given a polytope `P` and a halfspace `H`, `relvol` estimates `rho = vol(P ∩ H) / vol(P)` without computing either
 volume: a schedule pass of multilevel splitting fixes a sequence of parallel cuts, and an estimation pass measures
 each ratio with Markov chains that stop on the effective sample size of the cut indicator. Samplers: billiard walk
-(default) or volesti's CRHMC on the sparse form of metabolic models.
+(default) or CRHMC on the sparse form of metabolic models.
 
 ## Quick start
 
