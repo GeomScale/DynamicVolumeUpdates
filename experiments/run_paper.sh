@@ -70,6 +70,8 @@ spec() {
     # metabolic models (PR #520 forms; cases_metabolic/ from generators/make_metabolic.py), 2026-11-12
     m1_metabolic)        echo "pc/m1_metabolic.txt 14400" ;;
     m2_metabolic_crhmc)  echo "pc/m2_metabolic_crhmc.txt 14400" ;;
+    # paired rerun with the released code: Table 2 metabolic rows + order-polytope sample (2026-12-02)
+    t1_rerun)            echo "pc/t1_rerun.txt 86400" ;;
     *) return 1 ;;
   esac
 }
@@ -77,7 +79,7 @@ ALL="e1_split e2_naive e3_note e4_direct e5_nonexact e6_ksens e7_heavy e8_extra 
 e11b_repo_cpp_eps e13_crhmc_cpp e13c_noweight e13e_burn e13f_hburn e15_ecoli e15b_ecoli_noweight n2_biasfix n6_ecoli_all
 abwbug pA1_hybrid pA2_split pA3_note pA4_crhmc pA5_ecoli pA6_naive pB1_d500 pB2_d1000 n1_fixedgeom n1b_vertex1000 n3_xrho
 n4_calib_d500 n5_naive_cg n7_note_d500
-v2_calib v2_split v2_xrho v2_d500 v2_ecoli v2_p0sweep v2_fixedgeom v2_d1000 v2_vertex1000 v2b_split v2b_xrho m1_metabolic m2_metabolic_crhmc"
+v2_calib v2_split v2_xrho v2_d500 v2_ecoli v2_p0sweep v2_fixedgeom v2_d1000 v2_vertex1000 v2b_split v2b_xrho m1_metabolic m2_metabolic_crhmc t1_rerun"
 
 if [ "$1" = list ] || [ $# -eq 0 ]; then
   for e in $ALL; do set -- $(spec $e); printf "%-20s timeout %6s s  %s\n" "$e" "$2" "$1"; done
