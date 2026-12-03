@@ -32,4 +32,7 @@ the exact `log(rho)`. Methods, options and the input format: [`relvol/README.md`
 
 ## License
 
-MIT, see [LICENSE](LICENSE). volesti is LGPL-3.0.
+Copyright (C) 2026 Apostolos Chalkis, Vissarion Fisikopoulos, Iva Janković, Elias Tsigaridas.
+
+GNU Lesser General Public License v3.0, the same as volesti: see [LICENSE](LICENSE) (LGPL-3.0) and
+[COPYING](COPYING) (the GPL-3.0 it extends).
