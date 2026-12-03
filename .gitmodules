@@ -1,6 +1,6 @@
 [submodule "PolytopeSamplerMatlab"]
 	path = PolytopeSamplerMatlab
-	url = git@github.com:ConstrainedSampler/PolytopeSamplerMatlab.git
+	url = https://github.com/ConstrainedSampler/PolytopeSamplerMatlab.git
 [submodule "volesti"]
 	path = volesti
 	url = https://github.com/GeomScale/volesti.git
